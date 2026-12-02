@@ -1,0 +1,12 @@
+models/*.gguf
+vendor/
+__pycache__/
+*.pyc
+.venv/
+tmp/
+.DS_Store
+Professor_Lectures/
+/*.docx
+.env
+.env.*
+!.env.example

@@ -1,0 +1,278 @@
+{
+  "kv_precision": "f16",
+  "ctx_total": 8192,
+  "server": {
+    "pid": 50118,
+    "args": [
+      "/Users/purudewan/Documents/IIT-B/3-HPC/vendor/llama-b12893/llama-server",
+      "-m",
+      "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18765",
+      "-ngl",
+      "99",
+      "-t",
+      "4",
+      "-tb",
+      "4",
+      "-c",
+      "8192",
+      "-np",
+      "4",
+      "-b",
+      "512",
+      "-ub",
+      "128",
+      "--cont-batching",
+      "--cache-ram",
+      "0",
+      "--metrics",
+      "--slots",
+      "--no-context-shift",
+      "-ctk",
+      "f16",
+      "-ctv",
+      "f16",
+      "--flash-attn",
+      "on",
+      "-lv",
+      "4"
+    ],
+    "startup_s": 0.8133414169999966,
+    "log": "logs/capacity_f16_8192.log",
+    "props": {
+      "default_generation_settings": {
+        "params": {
+          "seed": 4294967295,
+          "temperature": 0.800000011920929,
+          "dynatemp_range": 0.0,
+          "dynatemp_exponent": 1.0,
+          "top_k": 40,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1.0,
+          "xtc_probability": 0.0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "mirostat": 0,
+          "mirostat_tau": 5.0,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1.0,
+          "adaptive_decay": 0.8999999761581421,
+          "max_tokens": -1,
+          "n_predict": -1,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "n_probs": 0,
+          "min_keep": 0,
+          "chat_format": "Content-only",
+          "reasoning_format": "none",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "n_ctx": 2048
+      },
+      "total_slots": 4,
+      "model_alias": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "model_ftype": "Q4_K - Medium",
+      "model_path": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "modalities": {
+        "vision": false,
+        "video": false,
+        "audio": false
+      },
+      "media_marker": "<__media_0MCbJRRJKY48nIySaJO9ArSplmKoYiWN__>",
+      "endpoint_slots": true,
+      "endpoint_props": false,
+      "endpoint_metrics": true,
+      "ui": true,
+      "ui_settings": {},
+      "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}",
+      "chat_template_caps": {
+        "supports_object_arguments": true,
+        "supports_parallel_tool_calls": true,
+        "supports_preserve_reasoning": false,
+        "supports_reasoning_effort": false,
+        "supports_string_content": true,
+        "supports_system_role": true,
+        "supports_tool_calls": true,
+        "supports_tools": true,
+        "supports_typed_content": false,
+        "reasoning_effort_levels": [],
+        "reasoning_effort_rejected": []
+      },
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|im_end|>",
+      "build_info": "b12893-103b19e9f",
+      "is_sleeping": false,
+      "cors_proxy_enabled": false,
+      "ui_agent": false
+    }
+  },
+  "slots": [
+    {
+      "id": 0,
+      "n_ctx": 2048,
+      "speculative": false,
+      "is_processing": false,
+      "id_task": 0,
+      "n_prompt_tokens": 24,
+      "n_prompt_tokens_processed": 0,
+      "n_prompt_tokens_cache": 0,
+      "params": {
+        "seed": 4294967295,
+        "temperature": 0.0,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": 16,
+        "n_predict": 16,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": true,
+        "stream": true,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "deepseek",
+        "reasoning_in_content": false,
+        "generation_prompt": "",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      },
+      "next_token": [
+        {
+          "has_next_token": false,
+          "has_new_line": false,
+          "n_remain": -1,
+          "n_decoded": 0
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "n_ctx": 2048,
+      "speculative": false,
+      "is_processing": false
+    },
+    {
+      "id": 2,
+      "n_ctx": 2048,
+      "speculative": false,
+      "is_processing": false
+    },
+    {
+      "id": 3,
+      "n_ctx": 2048,
+      "speculative": false,
+      "is_processing": false
+    }
+  ],
+  "monitor": {
+    "samples": [
+      {
+        "time": 1796122157.42499,
+        "rss_mib": 1435.875,
+        "cpu_percent": 19.7
+      },
+      {
+        "time": 1796122158.435461,
+        "rss_mib": 1435.875,
+        "cpu_percent": 0.8
+      }
+    ],
+    "peak_rss_mib": 1435.875,
+    "vm_before": {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "code": 0,
+      "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     3871.\nPages active:                                  76982.\nPages inactive:                                70434.\nPages speculative:                              3059.\nPages throttled:                                   0.\nPages wired down:                             187109.\nPages purgeable:                                  10.\n\"Translation faults\":                     2051899045.\nPages copy-on-write:                        66810471.\nPages zero filled:                         723300830.\nPages reactivated:                         610923248.\nPages purged:                               63236417.\nFile-backed pages:                             56748.\nAnonymous pages:                               93727.\nPages stored in compressor:                   327349.\nPages occupied by compressor:                 147206.\nDecompressions:                            527162948.\nCompressions:                              595423240.\nPageins:                                   180972413.\nPageouts:                                    1513303.\nSwapins:                                     9728635.\nSwapouts:                                   11362747.\n"
+    },
+    "vm_after": {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "code": 0,
+      "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4283.\nPages active:                                  82090.\nPages inactive:                                79818.\nPages speculative:                              1684.\nPages throttled:                                   0.\nPages wired down:                             174842.\nPages purgeable:                                 845.\n\"Translation faults\":                     2051905997.\nPages copy-on-write:                        66811072.\nPages zero filled:                         723301537.\nPages reactivated:                         610924668.\nPages purged:                               63236423.\nFile-backed pages:                             55496.\nAnonymous pages:                              108096.\nPages stored in compressor:                   324462.\nPages occupied by compressor:                 145945.\nDecompressions:                            527166276.\nCompressions:                              595423991.\nPageins:                                   180972486.\nPageouts:                                    1513303.\nSwapins:                                     9728655.\nSwapouts:                                   11362747.\n"
+    },
+    "swap_before": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "code": 0,
+      "output": "vm.swapusage: total = 6144.00M  used = 5359.31M  free = 784.69M  (encrypted)\n"
+    },
+    "swap_after": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "code": 0,
+      "output": "vm.swapusage: total = 6144.00M  used = 5359.31M  free = 784.69M  (encrypted)\n"
+    }
+  },
+  "long_request_probe": null
+}
