@@ -12,6 +12,16 @@ import stepwise
 
 
 class StepwiseTest(unittest.TestCase):
+    def test_slot_sweep_changes_only_slots_and_rejects_wrong_controls(self):
+        base = {'precision': 'q4_k_m', 'slots': 1, 'cache_prompt': False}
+        trials = stepwise.slot_sweep_trials(base)
+        self.assertEqual([c['slots'] for _, c, _ in trials], [1, 2, 4])
+        for (_, before, _), (_, after, _) in zip(trials, trials[1:]):
+            stepwise.require_one_change(before, after, 'slots')
+        for bad in [dict(base, precision='q8_0'), dict(base, cache_prompt=True)]:
+            with self.assertRaises(ValueError):
+                stepwise.slot_sweep_trials(bad)
+
     def test_two_changes_are_rejected(self):
         before = {'precision': 'fp16', 'slots': 1, 'cache_prompt': False}
         after = dict(before, precision='q4_k_m', slots=4)
@@ -37,7 +47,7 @@ class StepwiseTest(unittest.TestCase):
         self.assertEqual(chosen['stage_id'], 'baseline')
 
     def test_cache_disabled_hit_is_rejected(self):
-        cell = json.loads((ROOT / 'results/q4_k_m_p1_short_unique_c1_r1.json').read_text())
+        cell = json.loads((ROOT / 'experiments/runs/m1-20261204-124235/02_batching/B0_one_slot/results/B0_one_slot_short_unique_c4_r1.json').read_text())
         stepwise.audit_cell(cell)
         cell['requests'][0]['final']['timings']['cache_n'] = 1
         with self.assertRaises(ValueError):
@@ -62,7 +72,7 @@ class StepwiseTest(unittest.TestCase):
         self.assertNotEqual(first[0]['prompt'], stepwise.WORKLOADS['long_shared'][0])
 
     def test_queue_gauges_come_from_samples(self):
-        cell = json.loads((ROOT / 'results/q4_k_m_p1_short_unique_c1_r1.json').read_text())
+        cell = json.loads((ROOT / 'experiments/runs/m1-20261204-124235/02_batching/B0_one_slot/results/B0_one_slot_short_unique_c4_r1.json').read_text())
         cell['workload'] = 'short_unique'
         cell['monitor']['samples'] = [{'server_metrics': {'requests_processing': 1, 'requests_deferred': 3}},
                                       {'server_metrics': {'requests_processing': 1, 'requests_deferred': 2}}]

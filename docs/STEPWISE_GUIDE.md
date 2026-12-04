@@ -1,6 +1,6 @@
 # Read the project as three experiments
 
-The original broad study is preserved in `results/`, `logs/` and the original files under `output/`. The current main experiment flow is `scripts/stepwise.py`. It reuses the established request timing and resource collection in `scripts/study.py`.
+The main experiment flow is `scripts/stepwise.py`. It uses the request timing and resource collection in `scripts/study.py`. The final report combines this study with the phase analysis and serving-slot follow-up.
 
 ## The three boundaries
 
@@ -15,6 +15,8 @@ The change from one client in A to four clients in B is a **new workload and a n
 All main stages keep total context capacity, KV precision, thread count, batch/microbatch limits, Flash Attention, prompt arrays, output-token count and sampling settings fixed. Model startup and preconditioning are outside the timer.
 
 Four clients are four outstanding API requests. Four slots allow four active sequences in **one model-serving process**; they do not load four model copies or mean four GPUs. The load generator and server run on the machine being measured, communicating over localhost.
+
+The [phase analysis and one/two/four-slot follow-up](PHASES_AND_SLOTS.md) explains the engine timing fields, illustrates Amdahl's partial-program speedup limit and reruns a fresh Q4_K_M/reuse-off slot sweep. It retains separate baselines for the main three-experiment study and the follow-up.
 
 ## The order inside one experiment
 
@@ -61,8 +63,11 @@ From the project directory on the current Apple Silicon Mac:
 # Fresh, complete three-experiment run. It does not overwrite the old study.
 /usr/bin/python3 scripts/stepwise.py run
 
-# Produce the journal, CSV comparisons, plots and PDF for the latest completed run.
+# Produce the journal, CSV comparisons and plots for the latest completed main run.
 MPLCONFIGDIR="$PWD/tmp/matplotlib" .venv/bin/python scripts/stepwise_report.py
+
+# Build the single final PDF from the completed main and slot-follow-up runs.
+MPLCONFIGDIR="$PWD/tmp/matplotlib" .venv/bin/python scripts/build_report.py
 ```
 
 To study just one block:
@@ -105,8 +110,10 @@ output/stepwise/<run-id>/
   comparisons.csv                  Signed adjacent and initial-baseline deltas
   stages.csv                       Absolute measurements for every stage
   figures/                         One comparison plot per experiment
-  HPC_LLM_Stepwise_Report.pdf       Concise report with evidence and limitations
   audit.json                       Request and control validation
+
+output/pdf/HPC_LLM_Inference_Report.pdf
+                                   Single final report covering both measured runs
 ```
 
 Positive percentages always mean the number increased. That is favourable for throughput, but a degradation for latency. Both the adjacent change and the change from the experiment's initial baseline appear in `comparisons.csv`. No percentage is computed across different experiment boundaries.

@@ -1,0 +1,31 @@
+{
+  "selected_stage": "S2_four_slots",
+  "selected_config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": false
+  },
+  "reason": "Choose the highest declared throughput score among quality-eligible stages. Report all per-workload latency tradeoffs and run variation; this is not a universal optimum.",
+  "scores": [
+    {
+      "stage_id": "S0_one_slot",
+      "throughput_score": 1.0,
+      "quality_eligible": true,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "S1_two_slots",
+      "throughput_score": 0.9851738854726686,
+      "quality_eligible": true,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "S2_four_slots",
+      "throughput_score": 1.3948746033548698,
+      "quality_eligible": true,
+      "quality_correct": 40
+    }
+  ],
+  "written_at": "2026-12-05T00:00:13.248279+05:30",
+  "next_step": "Conclude the predeclared one/two/four-slot extension. Report throughput, waiting and streaming tradeoffs without claiming a universal optimum."
+}

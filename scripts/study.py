@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Offline llama.cpp serving study. Python 3.8+, standard library only."""
-import argparse
 import concurrent.futures
 import contextlib
 import datetime
@@ -199,7 +198,7 @@ def server(q, slots, label, ctx=8192, kv='f16', log_dir=None, verbose=False):
             '--no-context-shift', '-ctk', kv, '-ctv', kv, '--flash-attn', 'on']
     if verbose or label.startswith(('capacity_', 'profile')):
         args += ['-lv', '4']
-    logpath = (Path(log_dir) if log_dir is not None else ROOT / 'logs') / (label + '.log')
+    logpath = (Path(log_dir) if log_dir is not None else ROOT / 'tmp/demo/logs') / (label + '.log')
     logpath.parent.mkdir(parents=True, exist_ok=True)
     with socket.socket() as sock:
         if sock.connect_ex(('127.0.0.1', PORT)) == 0:
@@ -266,10 +265,6 @@ def run_cell(meta, label, prompts, concurrency, cache, repeat, output=64,
     payloads = [dict(prompt=p, n_predict=output, temperature=0, seed=42,
                      ignore_eos=True, cache_prompt=cache, return_tokens=True)
                 for p in prompts]
-    # Cache studies use one explicit slot to make prefix reuse verifiable.
-    if label.startswith('cache_'):
-        for p in payloads:
-            p['id_slot'] = 0
     before = api('/slots')
     with Monitor(meta['pid'], collect_metrics=collect_server_metrics) as mon:
         begin = time.perf_counter()
@@ -301,7 +296,7 @@ def run_cell(meta, label, prompts, concurrency, cache, repeat, output=64,
               'timestamp_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'summary': summary, 'requests': rows, 'monitor': mon.result(),
               'slots_before': before, 'slots_after': api('/slots')}
-    directory = Path(result_dir) if result_dir is not None else ROOT / 'results'
+    directory = Path(result_dir) if result_dir is not None else ROOT / 'tmp/manual-results'
     path = directory / ('%s_c%d_r%d.json' % (label, concurrency, repeat))
     dump(path, result)
     print('%s c%d r%d: %.2f output tok/s; median TTFT %.1f ms; failures %d' %
@@ -341,155 +336,6 @@ def hardware(output_path=None):
     dump(output_path if output_path is not None else ROOT / 'data/hardware.json', data)
 
 
-def pilot():
-    hardware()
-    with server('q4_k_m', 4, 'pilot') as meta:
-        warmup()
-        workloads = prepare_workloads()
-        result = run_cell(meta, 'pilot_short', workloads['short_unique'][:4], 2, False, 0, 16)
-        dump(ROOT / 'data/pilot_response.json', result['requests'][0])
-
-
-def study(repeats=3, requests=12):
-    hardware()
-    w = json.loads((ROOT / 'data/workloads.json').read_text())['workloads']
-    # Interleave configurations across repetitions to reduce ordering/thermal bias.
-    for rep in range(1, repeats + 1):
-        configs = [('fp16', 1), ('q8_0', 1), ('q4_k_m', 1), ('q4_k_m', 4)]
-        random.Random(69 + rep).shuffle(configs)
-        for q, slots in configs:
-            with server(q, slots, '%s_p%d_r%d' % (q, slots, rep)) as meta:
-                warmup()
-                cells = []
-                if q != 'q4_k_m':
-                    cells = [(name, 1) for name in ('short_unique', 'long_unique')]
-                else:
-                    cells = [(name, c) for name in ('short_unique', 'long_unique')
-                             for c in (1, 2, 4)]
-                random.Random(rep * 100 + slots).shuffle(cells)
-                for name, c in cells:
-                    label = '%s_p%d_%s' % (q, slots, name)
-                    path = ROOT / 'results' / ('%s_c%d_r%d.json' % (label, c, rep))
-                    if not path.exists():
-                        run_cell(meta, label, w[name][:requests], c, False, rep)
-        # Prefix reuse: matched warm slots, common prefixes, unique suffixes, C=1.
-        with server('q4_k_m', 1, 'cache_r%d' % rep) as meta:
-            warmup()
-            cells = [(name, enabled) for name in w for enabled in (False, True)]
-            random.Random(rep + 200).shuffle(cells)
-            for name, enabled in cells:
-                label = 'cache_%s_%s' % ('on' if enabled else 'off', name)
-                path = ROOT / 'results' / ('%s_c1_r%d.json' % (label, rep))
-                if path.exists():
-                    continue
-                # Match preconditioning; disabled requests still fully recompute.
-                prime = stream_request(dict(prompt=w[name][0], n_predict=1, temperature=0,
-                                            ignore_eos=True, cache_prompt=False, id_slot=0))
-                if not prime['ok']:
-                    raise RuntimeError(str(prime))
-                # Exclude the exact primed request: measure common-prefix reuse, not an exact hit.
-                run_cell(meta, label, w[name][1:requests], 1, enabled, rep)
-        with server('q4_k_m', 4, 'combined_r%d' % rep) as meta:
-            warmup()
-            for slot in range(4):
-                prime = stream_request(dict(prompt=w['long_shared'][0], n_predict=1,
-                                            temperature=0, ignore_eos=True,
-                                            cache_prompt=False, id_slot=slot))
-                if not prime['ok']:
-                    raise RuntimeError(str(prime))
-            run_cell(meta, 'combined_long_shared', w['long_shared'][1:requests], 4, True, rep)
-
-
-def quality():
-    rng = random.Random(913)
-    tasks = []
-    for op in ('+', '-', '*'):
-        for i in range(8):
-            a, b = rng.randint(2, 30), rng.randint(2, 20)
-            expected = a + b if op == '+' else a - b if op == '-' else a * b
-            tasks.append({'category': 'arithmetic', 'prompt': 'Calculate %d %s %d.' % (a, op, b),
-                          'expected': str(expected)})
-    for country, capital in [('France', 'Paris'), ('Japan', 'Tokyo'), ('Italy', 'Rome'),
-                             ('India', 'New Delhi'), ('Spain', 'Madrid'), ('Germany', 'Berlin'),
-                             ('Canada', 'Ottawa'), ('Australia', 'Canberra')]:
-        tasks.append({'category': 'factual', 'prompt': 'What is the capital of %s?' % country,
-                      'expected': capital})
-    for i in range(8):
-        code = str(rng.randint(1000, 9999))
-        tasks.append({'category': 'extraction', 'prompt':
-                      'Extract the value of order_id from this record: {"status":"ready","order_id":%s,"items":3}' % code,
-                      'expected': code})
-    dump(ROOT / 'data/quality_tasks.json', tasks)
-    for q in ('fp16', 'q8_0', 'q4_k_m'):
-        target = ROOT / 'results' / ('quality_' + q + '.json')
-        if target.exists():
-            continue
-        with server(q, 1, 'quality_' + q) as meta:
-            warmup()
-            rows = []
-            for task in tasks:
-                reply = api('/v1/chat/completions', {'messages': [
-                    {'role': 'system', 'content': 'Reply with only the answer. Do not explain or add punctuation.'},
-                    {'role': 'user', 'content': task['prompt']}],
-                    'max_tokens': 32, 'temperature': 0, 'seed': 42, 'cache_prompt': False})
-                answer = reply['choices'][0]['message']['content'] or ''
-                correct = answer.strip().casefold() == task['expected'].casefold()
-                rows.append(dict(task, answer=answer, correct=correct, response=reply))
-            dump(target, {'model': q, 'server': meta, 'tasks': rows,
-                          'correct': sum(t['correct'] for t in rows), 'total': len(rows),
-                          'scope': 'Small exact-match sanity suite; not a general quality benchmark.'})
-            print('Quality %s: %d/%d exact match' % (q, sum(t['correct'] for t in rows), len(rows)), flush=True)
-
-
-def extras():
-    w = json.loads((ROOT / 'data/workloads.json').read_text())['workloads']
-    # Separate profiler run: sampling overhead is excluded from headline results.
-    with server('q4_k_m', 4, 'profile') as meta:
-        warmup()
-        sample = subprocess.Popen(['/usr/bin/sample', str(meta['pid']), '10', '1', '-file',
-                                   str(ROOT / 'logs/cpu_sample.txt')],
-                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        run_cell(meta, 'profile_long_unique', w['long_unique'], 4, False, 0)
-        output, _ = sample.communicate(timeout=30)
-        dump(ROOT / 'data/profiler_status.json', {'returncode': sample.returncode,
-                                                  'output': output.decode(errors='replace')})
-    # Capacity and KV precision are independent of weight precision.
-    for kv in ('f16', 'q8_0'):
-        for ctx in (4096, 8192, 16384):
-            with server('q4_k_m', 4, 'capacity_%s_%d' % (kv, ctx), ctx=ctx, kv=kv) as meta:
-                warmup()
-                with Monitor(meta['pid']) as mon:
-                    time.sleep(2)
-                    slots = api('/slots')
-                dump(ROOT / 'results' / ('capacity_%s_%d.json' % (kv, ctx)),
-                     {'kv_precision': kv, 'ctx_total': ctx, 'server': meta,
-                      'slots': slots, 'monitor': mon.result(),
-                      'long_request_probe': stream_request(dict(prompt=w['long_unique'][0],
-                          n_predict=64, ignore_eos=True, temperature=0, cache_prompt=False))
-                          if ctx == 4096 else None})
-    for rep in range(1, 4):
-        with server('q4_k_m', 4, 'kv_q8_r%d' % rep, kv='q8_0') as meta:
-            warmup()
-            run_cell(meta, 'kv_q8_long_unique', w['long_unique'], 4, False, rep)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['pilot', 'study', 'quality', 'extras'])
-    parser.add_argument('--repeats', type=int, default=3)
-    parser.add_argument('--requests', type=int, default=12)
-    args = parser.parse_args()
-    if not 2 <= args.requests <= 12:
-        parser.error('--requests must be between 2 and 12')
-    if args.mode == 'pilot':
-        pilot()
-    elif args.mode == 'study':
-        study(args.repeats, args.requests)
-    elif args.mode == 'quality':
-        quality()
-    else:
-        extras()
-
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit('Shared measurement helpers. Run scripts/stepwise.py or scripts/demo.py.')

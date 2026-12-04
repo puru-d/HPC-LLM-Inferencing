@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Package code and measured evidence without weights, runtimes or course PDFs."""
+"""Validate and package the single final report, code and measured evidence."""
+import hashlib
 import json
 from pathlib import Path
 import zipfile
@@ -8,36 +9,34 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    report = ROOT / 'output/HPC_LLM_Inference_Report.pdf'
-    audit = ROOT / 'output/audit.json'
-    if not report.exists() or not audit.exists():
-        raise SystemExit('Generate and review the report first.')
-    checks = json.loads(audit.read_text())
-    if checks['errors']:
-        raise SystemExit('Measurement audit failed.')
-    latest = ROOT / 'experiments/latest.json'
-    if latest.exists():
-        run_dir = ROOT / json.loads(latest.read_text())['run_directory']
+    manifest_path = ROOT / 'experiments/submission.json'
+    if not manifest_path.exists():
+        raise SystemExit('Build the final report with scripts/build_report.py first.')
+    manifest = json.loads(manifest_path.read_text())
+    report = ROOT / manifest['report']
+    evidence = json.loads((ROOT / manifest['evidence']).read_text())
+    if not report.exists() or hashlib.sha256(report.read_bytes()).hexdigest() != evidence['report_sha256']:
+        raise SystemExit('Final report is missing or differs from its recorded evidence. Rebuild it.')
+    for key in ['main_run', 'slot_run']:
+        run_dir = ROOT / manifest[key]
         run = json.loads((run_dir / 'run.json').read_text())
-        stepwise_audit = ROOT / 'output/stepwise' / run['run_id'] / 'audit.json'
-        if run['status'] != 'complete' or not stepwise_audit.exists():
-            raise SystemExit('Finish and analyse the latest stepwise run before packaging it.')
-        if json.loads(stepwise_audit.read_text())['errors']:
-            raise SystemExit('Stepwise audit failed.')
+        audit_path = ROOT / 'output/stepwise' / run['run_id'] / 'audit.json'
+        if run['status'] != 'complete' or not audit_path.exists():
+            raise SystemExit('Finish and analyse both measured runs before packaging.')
+        if json.loads(audit_path.read_text())['errors']:
+            raise SystemExit('Measurement audit failed: ' + run['run_id'])
+    published_pdfs = sorted((ROOT / 'output').rglob('*.pdf'))
+    if published_pdfs != [report]:
+        raise SystemExit('Expected exactly one final PDF under output/. Archive redundant reports first.')
     target = ROOT / 'output/HPC_LLM_Study_Submission.zip'
-    roots = ['scripts', 'tests', 'docs', 'licenses', 'data', 'results', 'logs',
-             'output/figures', 'experiments', 'output/stepwise']
+    roots = ['scripts', 'tests', 'docs', 'licenses', 'data', 'experiments', 'output/stepwise', 'output/pdf']
     files = [ROOT / name for name in ['README.md', 'requirements-analysis.txt',
                                       'requirements-analysis-lock.txt', '.gitignore']]
     for directory in roots:
-        path = ROOT / directory
-        if path.exists():
-            files.extend(p for p in path.rglob('*') if p.is_file()
-                         and p.name != '.DS_Store' and '__pycache__' not in p.parts
-                         and p.suffix not in ['.pyc', '.gguf', '.zip', '.tmp'])
-    files.extend(ROOT / 'output' / name for name in ['HPC_LLM_Inference_Report.pdf',
-                 'summary.csv', 'runs.csv', 'requests.csv', 'summary.json', 'audit.json',
-                 'capacity_validation.json'])
+        files.extend(p for p in (ROOT / directory).rglob('*') if p.is_file()
+                     and p.name not in ['.DS_Store', 'verified_models.json']
+                     and '__pycache__' not in p.parts
+                     and p.suffix not in ['.pyc', '.gguf', '.zip', '.tmp'])
     with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for p in sorted(set(files)):
             archive.write(p, 'HPC_LLM_Study/' + str(p.relative_to(ROOT)))

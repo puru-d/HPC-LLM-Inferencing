@@ -1,0 +1,7 @@
+{
+  "run_directory": "experiments/runs/m1-20261204-234907",
+  "completed_at": "2026-12-05T00:01:23.720786+05:30",
+  "experiments": [
+    "batching"
+  ]
+}

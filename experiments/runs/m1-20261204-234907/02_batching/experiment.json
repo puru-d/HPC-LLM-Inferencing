@@ -1,0 +1,19 @@
+{
+  "id": "02_batching",
+  "title": "Concurrent serving",
+  "clients": 4,
+  "workloads": [
+    "short_unique",
+    "long_unique"
+  ],
+  "change": "slots",
+  "boundary": "Carry forward the selected weights, then establish a NEW baseline at four clients. No speedup is claimed across the load change.",
+  "name": "batching",
+  "baseline_config": {
+    "precision": "q4_k_m",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "selection_objective": "Equal-weight geometric mean of output-throughput ratios, with no loss on the fixed sanity suite. Point-estimate selection does not establish significance or an SLO.",
+  "declared_before_baseline": "2026-12-04T23:49:12.339966+05:30"
+}

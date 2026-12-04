@@ -1,0 +1,32 @@
+{
+  "primary_requests": 216,
+  "reference_recheck_requests": 24,
+  "profile_requests_excluded": 18,
+  "primary_and_recheck_output_tokens": 15360,
+  "effective_slot_context_checked": true,
+  "gpu_offload_confirmed": true,
+  "hypothesis_timestamps_checked": true,
+  "errors": [],
+  "performance_sources": [
+    "experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/results/S0_one_slot_long_unique_c4_r1.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/results/S0_one_slot_long_unique_c4_r2.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/results/S0_one_slot_long_unique_c4_r3.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/results/S0_one_slot_short_unique_c4_r1.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/results/S0_one_slot_short_unique_c4_r2.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/results/S0_one_slot_short_unique_c4_r3.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S1_two_slots/results/S1_two_slots_long_unique_c4_r1.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S1_two_slots/results/S1_two_slots_long_unique_c4_r2.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S1_two_slots/results/S1_two_slots_long_unique_c4_r3.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S1_two_slots/results/S1_two_slots_short_unique_c4_r1.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S1_two_slots/results/S1_two_slots_short_unique_c4_r2.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S1_two_slots/results/S1_two_slots_short_unique_c4_r3.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S2_four_slots/results/S2_four_slots_long_unique_c4_r1.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S2_four_slots/results/S2_four_slots_long_unique_c4_r2.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S2_four_slots/results/S2_four_slots_long_unique_c4_r3.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S2_four_slots/results/S2_four_slots_short_unique_c4_r1.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S2_four_slots/results/S2_four_slots_short_unique_c4_r2.json",
+    "experiments/runs/m1-20261204-234907/02_batching/S2_four_slots/results/S2_four_slots_short_unique_c4_r3.json",
+    "experiments/runs/m1-20261204-234907/02_batching/reference_recheck/results/reference_recheck_long_unique_c4_r1.json",
+    "experiments/runs/m1-20261204-234907/02_batching/reference_recheck/results/reference_recheck_short_unique_c4_r1.json"
+  ]
+}

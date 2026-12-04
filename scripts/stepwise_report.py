@@ -163,7 +163,7 @@ def journal(experiments, destination, run):
     destination.write_text('\n'.join(lines))
 
 
-def pdf(experiments, directory, run, checked):
+def pdf(experiments, directory, run, checked, destination):
     styles = getSampleStyleSheet()
     styles['Normal'].fontSize = 9.5
     styles['Normal'].leading = 13
@@ -196,6 +196,8 @@ def pdf(experiments, directory, run, checked):
     title('LLM Serving Through Measured Changes')
     p('HPC Capstone Project 2 | Apple M1 MacBook Air | 8 GB unified memory', 'Heading2')
     p('Run: ' + run['run_id'] + '<br/>Scope: ' + run['requested_experiments'] + '<br/>Started: ' + run['started_at'] + '<br/>Completed: ' + run['completed_at'])
+    if run.get('followup_run_id'):
+        p('The serving-slot follow-up and phase analysis are included on pages 7-9. Follow-up run: ' + run['followup_run_id'] + '.')
     p('<b>Method:</b> establish a baseline, inspect a profile, state a hypothesis, change one setting, re-measure, record gains and degradations, then decide what to retain.')
     table([['Experiment', 'Fixed workload boundary', 'Only changed factor']] +
           [[EXPERIMENTS[e['name']]['title'], '%d clients; %s' % (EXPERIMENTS[e['name']]['clients'], ', '.join(NAMES[w] for w in EXPERIMENTS[e['name']]['workloads'])), EXPERIMENTS[e['name']]['change']]
@@ -203,11 +205,12 @@ def pdf(experiments, directory, run, checked):
     p('A workload change establishes a new baseline. No speedup is calculated across experiment boundaries. Candidates are declared in advance; regressions remain in the record. The requested sequence stops after its declared questions, rather than adding techniques until a favourable result appears.')
     title('Measurement controls')
     p('The same Qwen2.5-1.5B-Instruct model family, tokenizer and pinned llama.cpp b12893 engine are used. All timed performance requests generate exactly 64 tokens; input lengths are 128 or 1024 tokens. Each stage has three warm repetitions of 12 requests per workload. Error bars show sample SD across repetitions, not confidence intervals.')
-    p('All stages use GPU inference, four CPU threads, an 8192-position total context budget, FP16 KV, Flash Attention on, 512 logical batch tokens and 128 microbatch tokens. Concurrent-serving tests compare one versus four slots under the same four-client load. Prefix tests prime the same 960-token prefix into every slot for both configurations and exclude priming from timing.')
+    slot_path = 'one, two and four' if run['protocol'].get('slot_sweep') else 'one versus four'
+    p('All stages use GPU inference, four CPU threads, an 8192-position total context budget, FP16 KV, Flash Attention on, 512 logical batch tokens and 128 microbatch tokens. Concurrent-serving tests compare ' + slot_path + ' slots under the same four-client load. Prefix tests prime the same 960-token prefix into every slot for both configurations and exclude priming from timing.')
     p('Every main stage has a separate 5-second CPU stack profile and a 40-task natural-language quality sanity check. The benchmark samples server queue gauges and OS memory counters once per polling cycle. Heavy stack sampling and quality requests are outside timed benchmark summaries.')
     p('<b>Audit:</b> %d primary requests and %d reference-recheck requests passed token and cache-control checks. %d profiling requests are excluded from headline results. Cloud spending is zero.' %
       (checked['primary_requests'], checked['reference_recheck_requests'], checked['profile_requests_excluded']))
-    p('The previous broad study remains unchanged. This report uses only the fresh run named above. Complete hypotheses, raw request streams, profiles and signed metric changes are linked by stage in EXPERIMENT_JOURNAL.md.')
+    p('Complete hypotheses, raw request streams, profiles and signed metric changes are linked by stage in the experiment journals. The main study and serving-slot follow-up retain separate baselines; measurements are not pooled across runs.')
 
     for exp in experiments:
         story.append(PageBreak())
@@ -288,25 +291,19 @@ def pdf(experiments, directory, run, checked):
     p('The model is small and the workloads are synthetic token arrays with controlled lengths. The 40-task quality suite is easy and limited. There are too few requests for strong tail-latency or production-capacity claims. No open-loop arrival-rate, multi-GPU, distributed-serving or Windows measurement is included.')
     p('The Windows laptop should repeat the same workload and stage comparisons against its own baseline after its hardware/backend setup is known. M1 and Windows absolute numbers must not be combined into one speedup claim.')
     title('Code and source evidence')
-    p('Read scripts/stepwise.py in this order: experiment(), run_stage(), condition_slots(), then the existing study.run_cell() and study.stream_request(). scripts/stepwise_report.py reads the saved results and produces the journal, comparison CSVs, plots and this report. It never re-runs inference.')
+    p('Read scripts/stepwise.py in this order: experiment(), run_stage(), condition_slots(), then study.run_cell() and study.stream_request(). scripts/stepwise_report.py produces the journals, comparison CSVs and plots. scripts/build_report.py assembles this report from the saved measurements. Report generation does not run inference.')
     p('Primary technical reference: llama.cpp server documentation at pinned engine commit 103b19e9ffff215509c9066a128dfea86cf68069. Model source: Qwen/Qwen2.5-1.5B-Instruct-GGUF at revision 91cad51170dc346986eccefdc2dd33a9da36ead9. Course requirements motivate the baseline/profile/hypothesis/change/re-measure structure.')
-    p('Codex assisted implementation and analysis. All numerical results come from this saved local run; previous study measurements are not substituted. The presenter should review the controls, source code and limitations before the viva.')
     def footer(canvas, doc):
         canvas.setFont('Helvetica', 8)
         canvas.setFillColor(colors.HexColor('#647780'))
         canvas.drawString(42, 24, 'HPC Capstone | Stepwise M1 experiments | ' + run['run_id'])
         canvas.drawRightString(568, 24, str(doc.page))
-    SimpleDocTemplate(str(directory / 'HPC_LLM_Stepwise_Report.pdf'), pagesize=(612, 792),
+    SimpleDocTemplate(str(destination), pagesize=(612, 792),
                       leftMargin=42, rightMargin=42, topMargin=38, bottomMargin=42,
                       title='LLM Serving Through Measured Changes').build(story, onFirstPage=footer, onLaterPages=footer)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('run_directory', nargs='?')
-    args = parser.parse_args()
-    run_dir = Path(args.run_directory).resolve() if args.run_directory else ROOT / json.loads((ROOT / 'experiments/latest.json').read_text())['run_directory']
-    run = json.loads((run_dir / 'run.json').read_text())
+def write_analysis(run_dir, run):
     if run['status'] != 'complete':
         raise SystemExit('Run is incomplete. Keep the partial evidence; do not publish it as a complete study.')
     directory = ROOT / 'output/stepwise' / run['run_id']
@@ -325,8 +322,17 @@ def main():
         figures(exp, directory / 'figures')
     csv_output(directory / 'stages.csv', stage_rows)
     journal(run['experiments'], directory / 'EXPERIMENT_JOURNAL.md', run)
-    pdf(run['experiments'], directory, run, checked)
     (directory / 'source_run.json').write_text(json.dumps({'run_directory': str(run_dir.relative_to(ROOT))}, indent=2) + '\n')
+    return directory, checked
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run_directory', nargs='?')
+    args = parser.parse_args()
+    run_dir = Path(args.run_directory).resolve() if args.run_directory else ROOT / json.loads((ROOT / 'experiments/latest.json').read_text())['run_directory']
+    run = json.loads((run_dir / 'run.json').read_text())
+    directory, checked = write_analysis(run_dir, run)
     print('Report directory:', directory)
     print('Audit:', {k: v for k, v in checked.items() if k != 'performance_sources'})
 

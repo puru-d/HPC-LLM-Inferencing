@@ -1,0 +1,129 @@
+{
+  "stage_id": "S0_one_slot",
+  "experiment": "batching",
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "directory": "experiments/runs/m1-20261204-234907/02_batching/S0_one_slot",
+  "hypothesis": {
+    "stage_id": "S0_one_slot",
+    "experiment": "batching",
+    "written_at": "2026-12-04T23:49:12.340325+05:30",
+    "kind": "baseline",
+    "hypothesis": "At four clients and one active slot, queueing may dominate TTFT; establish a fresh reference.",
+    "evidence_before_change": {
+      "source": "Initial baseline: no previous measurements in this experiment."
+    },
+    "config": {
+      "precision": "q4_k_m",
+      "slots": 1,
+      "cache_prompt": false
+    },
+    "changed_fields": {},
+    "fixed": {
+      "context_tokens": 8192,
+      "kv_precision": "f16",
+      "cpu_threads": 4,
+      "batch_tokens": 512,
+      "microbatch_tokens": 128,
+      "flash_attention": "on",
+      "external_prompt_cache_mib": 0,
+      "temperature": 0,
+      "seed": 42
+    },
+    "clients": 4,
+    "workloads": [
+      "short_unique",
+      "long_unique"
+    ],
+    "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+    "output_tokens": 64,
+    "repeats": 3,
+    "observation": "Establish this experiment's reference under the declared workload before claiming any gain."
+  },
+  "workloads": {
+    "long_unique": {
+      "repeats": 3,
+      "requests": 36,
+      "output_tps": 19.394703951747314,
+      "output_tps_sd": 0.0826677417246559,
+      "ttft_median_ms": 11780.13775016667,
+      "ttft_median_ms_sd": 14.895609506675157,
+      "tpot_median_ms": 22.01535714021164,
+      "tpot_median_ms_sd": 0.06043895647643842,
+      "latency_median_ms": 13170.15925016667,
+      "latency_median_ms_sd": 18.34672751800699,
+      "peak_rss_mib": 1218.6510416666667,
+      "peak_rss_mib_sd": 50.72112385977817,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0.0,
+      "engine_prompt_mean_ms": 1910.6168333333333,
+      "engine_decode_mean_ms": 1388.3703055555557,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 3.0,
+      "queue_samples": 118,
+      "swapins_mib": 4.776041666666667,
+      "swapouts_mib": 0.0
+    },
+    "short_unique": {
+      "repeats": 3,
+      "requests": 36,
+      "output_tps": 39.814312979045916,
+      "output_tps_sd": 0.6445379075764531,
+      "ttft_median_ms": 5029.301298499997,
+      "ttft_median_ms_sd": 65.37867425087958,
+      "tpot_median_ms": 21.61784072222223,
+      "tpot_median_ms_sd": 0.32331418196526884,
+      "latency_median_ms": 6404.399729166665,
+      "latency_median_ms_sd": 99.17687306619888,
+      "peak_rss_mib": 1217.6458333333333,
+      "peak_rss_mib_sd": 50.915086454270444,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0.0,
+      "engine_prompt_mean_ms": 239.00708333333333,
+      "engine_decode_mean_ms": 1368.160138888889,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 3.0,
+      "queue_samples": 58,
+      "swapins_mib": 3.6458333333333335,
+      "swapouts_mib": 0.0
+    }
+  },
+  "profile": {
+    "tool": "macOS sample",
+    "sample_seconds": 5,
+    "exit_code": 0,
+    "output": "Sampling process 4047 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 4047 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/profile/cpu_sample.txt\n",
+    "workload": "long_unique",
+    "main_thread_samples": 3021,
+    "metal_wait_samples": 2064,
+    "performance_source": "profile/S0_one_slot_profile_c4_r0.json",
+    "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+  },
+  "quality_correct": 40,
+  "quality_total": 40,
+  "thermal_before": {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "code": 0,
+    "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+  },
+  "thermal_after": {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "code": 0,
+    "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+  },
+  "completed_at": "2026-12-04T23:52:49.119822+05:30",
+  "requests": 72,
+  "weight_file_bytes": 1117320736,
+  "excluded_profile_requests": 6
+}

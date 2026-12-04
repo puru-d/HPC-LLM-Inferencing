@@ -1,0 +1,36 @@
+{
+  "stage_id": "reference_recheck",
+  "experiment": "batching",
+  "written_at": "2026-12-05T00:00:13.248670+05:30",
+  "kind": "baseline_recheck",
+  "hypothesis": "Repeat the original reference once after the trials to expose time-dependent drift; do not pool it into the original baseline.",
+  "evidence_before_change": {
+    "source": "Initial baseline: no previous measurements in this experiment."
+  },
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "changed_fields": {},
+  "fixed": {
+    "context_tokens": 8192,
+    "kv_precision": "f16",
+    "cpu_threads": 4,
+    "batch_tokens": 512,
+    "microbatch_tokens": 128,
+    "flash_attention": "on",
+    "external_prompt_cache_mib": 0,
+    "temperature": 0,
+    "seed": 42
+  },
+  "clients": 4,
+  "workloads": [
+    "short_unique",
+    "long_unique"
+  ],
+  "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+  "output_tokens": 64,
+  "repeats": 1,
+  "observation": "Establish this experiment's reference under the declared workload before claiming any gain."
+}

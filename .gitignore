@@ -4,6 +4,8 @@ __pycache__/
 *.pyc
 .venv/
 tmp/
+.local-archive/
+data/verified_models.json
 .DS_Store
 Professor_Lectures/
 /*.docx

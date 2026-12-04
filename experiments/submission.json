@@ -1,0 +1,6 @@
+{
+  "report": "output/pdf/HPC_LLM_Inference_Report.pdf",
+  "evidence": "output/stepwise/m1-20261204-234907/phase_evidence.json",
+  "main_run": "experiments/runs/m1-20261204-124235",
+  "slot_run": "experiments/runs/m1-20261204-234907"
+}

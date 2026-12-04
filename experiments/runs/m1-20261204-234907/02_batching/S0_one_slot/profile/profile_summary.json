@@ -1,0 +1,11 @@
+{
+  "tool": "macOS sample",
+  "sample_seconds": 5,
+  "exit_code": 0,
+  "output": "Sampling process 4047 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 4047 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-234907/02_batching/S0_one_slot/profile/cpu_sample.txt\n",
+  "workload": "long_unique",
+  "main_thread_samples": 3021,
+  "metal_wait_samples": 2064,
+  "performance_source": "profile/S0_one_slot_profile_c4_r0.json",
+  "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+}

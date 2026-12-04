@@ -281,6 +281,8 @@ def experiment(run_dir, name, start_config, protocol):
     elif name == 'batching':
         trials = [('B0_one_slot', start_config, 'At four clients, one serving slot may create a queue. Measure deferred requests and first-token latency.'),
                   ('B1_four_slots', dict(start_config, slots=4), 'Admitting four active sequences may reduce queueing and increase total throughput, while each user may receive tokens more slowly.')]
+        if protocol.get('slot_sweep'):
+            trials = slot_sweep_trials(start_config)
     else:
         trials = [('C0_reuse_off', start_config, 'Measure long shared and unrelated inputs with identical slot priming, but no prompt reuse.'),
                   ('C1_reuse_on', dict(start_config, cache_prompt=True), 'Reusing the shared prefix may reduce prefill and TTFT. The unrelated-input control should have little reusable work; decoding remains necessary.')]
@@ -303,11 +305,23 @@ def experiment(run_dir, name, start_config, protocol):
                 'next_step': 'Carry selected weights into a NEW four-client baseline.' if name == 'quantization' else
                              'Carry selected weights and slots into a NEW shared-prefix baseline.' if name == 'batching' else
                              'Conclude the three-experiment study. No further techniques are required to force an improvement.'}
+    if protocol.get('slot_sweep'):
+        decision['next_step'] = 'Conclude the predeclared one/two/four-slot extension. Report throughput, waiting and streaming tradeoffs without claiming a universal optimum.'
     write(directory / 'decision.json', decision)
     print('DECISION %s: retain %s; all trial results remain recorded.' % (name, chosen['stage_id']), flush=True)
     recheck = run_stage(run_dir, name, 'reference_recheck', start_config, protocol,
                         'Repeat the original reference once after the trials to expose time-dependent drift; do not pool it into the original baseline.', recheck=True)
     return {'name': name, 'stages': stages, 'decision': decision, 'reference_recheck': recheck}
+
+
+def slot_sweep_trials(start_config):
+    """Four clients throughout; only active serving capacity changes."""
+    if start_config != {'precision': 'q4_k_m', 'slots': 1, 'cache_prompt': False}:
+        raise ValueError('Slot sweep requires Q4_K_M, one initial slot and reuse off')
+    return [
+        ('S0_one_slot', start_config.copy(), 'At four clients and one active slot, queueing may dominate TTFT; establish a fresh reference.'),
+        ('S1_two_slots', dict(start_config, slots=2), 'Two active slots may reduce queueing and increase total throughput, while increasing per-user TPOT. Test for an intermediate tradeoff.'),
+        ('S2_four_slots', dict(start_config, slots=4), 'Four active slots may further reduce queueing, but additional concurrent work may worsen TPOT or cease improving throughput. Retain any regression.')]
 
 
 def main():
@@ -317,7 +331,11 @@ def main():
     parser.add_argument('--experiment', choices=['all'] + list(EXPERIMENTS), default='all')
     parser.add_argument('--precision', choices=list(lab.FILES), default='q4_k_m')
     parser.add_argument('--slots', type=int, choices=[1, 4], default=4)
+    parser.add_argument('--slot-sweep', action='store_true',
+                        help='Fresh Q4_K_M/reuse-off batching extension: 1 -> 2 -> 4 slots, four clients; preserves main latest pointer')
     args = parser.parse_args()
+    if args.slot_sweep and (args.mode != 'run' or args.experiment != 'batching' or args.precision != 'q4_k_m'):
+        parser.error('--slot-sweep requires run --experiment batching --precision q4_k_m')
     if args.mode == 'plan':
         paths = {'quantization': 'A0 FP16 -> A1 Q8 -> A2 Q4 (one client, one slot, reuse off)',
                  'batching': 'B0 one slot -> B1 four slots (selected weights, four clients, reuse off)',
@@ -334,6 +352,9 @@ def main():
                 'workloads_sha256': digest(source), 'quality_tasks_sha256': digest(ROOT / 'data/quality_tasks.json'),
                 'fixed': FIXED, 'created_at': now(), 'machine': platform.platform(),
                 'profile': 'Separate 5-second CPU stack sample at each stage; 6 profile requests excluded from performance.'}
+    if args.slot_sweep:
+        protocol.update(slot_sweep=True, slot_sequence=[1, 2, 4], clients=4,
+                        selection_policy='Equal-weight geometric throughput ratio across short/long workloads, quality gate; report TTFT and TPOT separately. No universal optimum or SLO claimed.')
     run_id = 'm1-' + datetime.datetime.now(IST).strftime('%Y%m%d-%H%M%S')
     run_dir = ROOT / ('tmp/stepwise-smoke' if args.mode == 'smoke' else 'experiments/runs') / run_id
     run_dir.mkdir(parents=True)
@@ -373,7 +394,8 @@ def main():
         write(run_dir / 'run.json', manifest)
         raise
     write(run_dir / 'run.json', manifest)
-    write(ROOT / 'experiments/latest.json', {'run_directory': str(run_dir.relative_to(ROOT)),
+    pointer = 'experiments/latest-slot-sweep.json' if args.slot_sweep else 'experiments/latest.json'
+    write(ROOT / pointer, {'run_directory': str(run_dir.relative_to(ROOT)),
                                             'completed_at': manifest['completed_at'],
                                             'experiments': [e['name'] for e in manifest['experiments']]})
     print('COMPLETE:', run_dir, flush=True)
