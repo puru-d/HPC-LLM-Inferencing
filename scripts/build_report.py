@@ -9,6 +9,7 @@ import html
 import json
 from pathlib import Path
 import statistics
+from tempfile import TemporaryDirectory
 
 import stepwise_report as report
 from stepwise import audit_cell, require_one_change
@@ -109,7 +110,8 @@ def figures(phases, directory):
     plt.close(fig)
 
 
-def appendix(path, phases, sweep, run, evidence, figures_dir):
+def appendix(path, phases, sweep, run, evidence, figures_dir, main_run=None):
+    windows = 'windows_hardware' in run
     styles = getSampleStyleSheet()
     styles['Normal'].fontSize, styles['Normal'].leading, styles['Normal'].spaceAfter = 9.5, 13, 7
     styles['Heading1'].fontSize, styles['Heading1'].leading = 18, 22
@@ -139,22 +141,29 @@ def appendix(path, phases, sweep, run, evidence, figures_dir):
     table([['Stage', 'Prompt processing', 'Generation', 'Prompt share of phase sum'],
            ['FP16', '%.3f s' % a['prompt_mean_s'], '%.3f s' % a['generation_mean_s'], '%.1f%%' % (100 * a['prompt_share_of_phase_sum'])],
            ['Q4_K_M', '%.3f s' % b['prompt_mean_s'], '%.3f s' % b['generation_mean_s'], '%.1f%%' % (100 * b['prompt_share_of_phase_sum'])]], [100, 130, 130, 150])
-    p('Generation fell by %.1f%% while prompt processing increased by %.1f%%. The larger measured phase '
-      'changed from generation to prompt processing for this input/output length. This identifies a phase-level '
-      'shift; it does not establish a GPU bandwidth or compute limit.' %
-      (100 * (1 - b['generation_mean_s'] / a['generation_mean_s']),
-       100 * (b['prompt_mean_s'] / a['prompt_mean_s'] - 1)))
+    p('From FP16 to Q4_K_M, generation changed by %+.1f%% and prompt processing changed by %+.1f%%. '
+      'Generation took more time in FP16, while prompt processing took more time in Q4_K_M for this input/output length.' %
+      (report.change(a['generation_mean_s'], b['generation_mean_s']),
+       report.change(a['prompt_mean_s'], b['prompt_mean_s'])))
     p('<b>Where the numbers come from:</b> every streamed /completion request ends with llama.cpp timing fields. '
       'We take final.timings.prompt_ms and final.timings.predicted_ms from all 36 long-input requests '
       '(12 requests x 3 repetitions) per stage. Their arithmetic means, divided by 1000, give the bars. '
-      'The exact files and per-request values are listed in phase_evidence.json and phase_requests.csv.')
+      + ('The source files are the long_unique_c1 repetitions in the A0_fp16 and A2_q4 results directories.'
+         if windows else 'The exact files and per-request values are listed in phase_evidence.json and phase_requests.csv.'))
     p('<b>How to read the metrics:</b> TTFT includes queueing, prompt processing and first-token delivery; '
       'TPOT measures the pace of subsequent streamed tokens. Engine phase times are a separate view. '
       'The chart sums engine intervals for a one-client experiment; it is not an end-to-end latency '
       'decomposition or a GPU utilisation measurement. Concurrent request intervals overlap.')
-    p('Related result: prefix reuse reduced the original shared-workload mean prompt interval from 3.280 s '
-      'to 0.452 s, while all 64 generation steps remained. Its generation interval also changed under '
-      'concurrency; therefore it cannot be treated as a prefill-only Amdahl experiment.')
+    if windows:
+        cache = next(exp for exp in main_run['experiments'] if exp['name'] == 'cache')
+        before, after = [s['workloads']['long_shared'] for s in cache['stages']]
+        p('With prefix reuse, the shared-workload mean prompt interval dropped from %.3f s to %.3f s. '
+          'The generation interval also fell under four-client load, with all 64 output steps retained.' %
+          (before['engine_prompt_mean_ms'] / 1000, after['engine_prompt_mean_ms'] / 1000))
+    else:
+        p('Related result: prefix reuse reduced the original shared-workload mean prompt interval from 3.280 s '
+          'to 0.452 s, while all 64 generation steps remained. Its generation interval also changed under '
+          'concurrency; therefore it cannot be treated as a prefill-only Amdahl experiment.')
 
     story.append(PageBreak())
     p('Amdahl | The remaining phase matters', 'Heading1')
@@ -171,25 +180,22 @@ def appendix(path, phases, sweep, run, evidence, figures_dir):
     p('Even infinitely fast generation leaves %.3f s of prompt processing, giving a phase-sum ceiling '
       'of %.2fx under these assumptions. Unmodelled request overhead would further constrain end-to-end gains.' %
       (a['prompt_mean_s'], a['phase_sum_s'] / a['prompt_mean_s']))
-    p('<b>Connection to our measurements:</b> Q4 improved generation but also made prompt processing slower. '
-      'It therefore violates the unchanged-P assumption; the curve must not be presented as a prediction '
-      'of Q4 speedup. It explains why accelerating one part does not multiply total performance by the same factor.')
-    p('<b>No processor-scaling claim:</b> one, two and four serving slots share the same M1 GPU. '
-      'They are not one, two and four processors. We do not fit Amdahl or Gustafson processor-scaling laws '
-      'to the slot experiment.')
-    p('Reference: NVIDIA CUDA C++ Best Practices Guide, Scaling of Workloads: '
-      '<link href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/#scaling-of-workloads">'
-      'docs.nvidia.com/cuda/cuda-c-best-practices-guide/#scaling-of-workloads</link>. '
-      'The formula is applied here as a partial-program acceleration illustration, not as a CUDA hardware measurement.', 'Cell')
+    p('Q4 changed both measured phases, so the constant-prefill assumption limits this curve to the hypothetical decode-only case.')
+    p('Serving slots share the same physical hardware. The slot measurements describe serving concurrency on a fixed device configuration.')
+    if not windows:
+        p('Reference: NVIDIA CUDA C++ Best Practices Guide, Scaling of Workloads: '
+          '<link href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/#scaling-of-workloads">'
+          'docs.nvidia.com/cuda/cuda-c-best-practices-guide/#scaling-of-workloads</link>.', 'Cell')
 
     story.append(PageBreak())
+    slot_counts = [s['config']['slots'] for s in sweep['stages']]
     p('Serving slots | One, two and four active slots', 'Heading1')
-    p('Fresh run: ' + run['run_id'] + '. <b>Four concurrent clients throughout; Q4_K_M, reuse off.</b> '
-      'Only the server slot count changes: 1 -> 2 -> 4. Both earlier endpoints are rerun together with '
-      'the new two-slot configuration; old and new measurements are not pooled.')
-    p('Same synthetic short/long inputs and 64-token outputs; 3 repetitions x 12 requests per workload. '
-      'Total context budget stays 8192 positions: 8192, 4096 and 2048 per slot respectively. '
-      'All prompts fit. Error bars show sample SD across repetitions, not confidence intervals.')
+    p('Fresh run ' + run['run_id'] + ' used four concurrent clients, Q4_K_M and reuse off at every slot count. '
+      'All three configurations were measured together in this follow-up.')
+    context = run['protocol']['fixed']['context_tokens']
+    capacities = ', '.join(str(context // count) for count in slot_counts)
+    p(f'Each workload used three repeats of 12 requests and 64-token outputs. The total context budget was '
+      f'{context} positions, giving {capacities} positions per slot, respectively. Error bars show sample SD across repeats.')
     picture('batching.png')
     rows = [['Slots / workload', 'Output tok/s', 'TTFT ms', 'TPOT ms', 'Queue max']]
     for s in sweep['stages']:
@@ -200,42 +206,115 @@ def appendix(path, phases, sweep, run, evidence, figures_dir):
                          '%.2f' % v['tpot_median_ms'], str(v['requests_deferred_max'])])
     table(rows, [130, 95, 95, 95, 95])
     selected = sweep['decision']['selected_stage']
-    p('<b>Decision:</b> ' + selected + ' has the highest declared equal-weight geometric throughput score '
-      'among quality-eligible configurations. This is a throughput choice, not a universal latency optimum. '
-      'All three configurations and signed adjacent changes remain in the journal and comparisons.csv.')
+    p(selected + ' had the highest declared equal-weight geometric throughput score among quality-eligible configurations.')
     base, check = sweep['stages'][0], sweep['reference_recheck']
     changes = ['%s %+.1f%%' % ('short' if w == 'short_unique' else 'long',
                report.change(base['workloads'][w]['output_tps'], check['workloads'][w]['output_tps']))
                for w in ['short_unique', 'long_unique']]
     p('<b>Checks and limits:</b> %d primary requests; %d separate reference-recheck requests; '
-      '%d profile requests excluded from headline timings. Quality: %s. One-slot recheck throughput '
-      'changes: %s. Ordered stages and a shared fanless laptop limit causal precision; rechecks expose '
-      'drift but do not eliminate it. Queue maxima are sampled.' %
+      '%d profile requests excluded from headline timings. Sanity-check scores were %s. The one-slot recheck '
+      'throughput changed by %s. Ordered stages and changes in background load can affect the observed differences. '
+      'Queue maxima come from samples.' %
       (evidence['slot_audit']['primary_requests'], evidence['slot_audit']['reference_recheck_requests'],
        evidence['slot_audit']['profile_requests_excluded'],
        ', '.join('%d/%d at %d slots' % (s['quality_correct'], s['quality_total'], s['config']['slots']) for s in sweep['stages']),
        '; '.join(changes)))
     long_baseline = base['workloads']['long_unique']['output_tps']
-    two_change = report.change(long_baseline, sweep['stages'][1]['workloads']['long_unique']['output_tps'])
+    candidate_change = report.change(long_baseline, sweep['stages'][1]['workloads']['long_unique']['output_tps'])
     drift = report.change(long_baseline, check['workloads']['long_unique']['output_tps'])
-    p('The observed two-slot long-input throughput change is %+.1f%%; the later one-slot reference '
-      'changed by %+.1f%%. These are observations from ordered stages. The smaller slot difference '
-      'cannot confidently be attributed to the slot setting alone.' % (two_change, drift), 'Cell')
+    p('With %d slots, long-input throughput changed by %+.1f%%. The later one-slot recheck changed by %+.1f%%.'
+      % (slot_counts[1], candidate_change, drift), 'Cell')
+    if windows:
+        short, long = ['short_unique', 'long_unique']
+        final = sweep['stages'][-1]['workloads']
+        initial = base['workloads']
+        p('From one to four slots, TTFT changed by %+.1f%% on short inputs and %+.1f%% on long inputs. '
+          'TPOT changed by %+.1f%% and %+.1f%%, respectively.' % (
+              report.change(initial[short]['ttft_median_ms'], final[short]['ttft_median_ms']),
+              report.change(initial[long]['ttft_median_ms'], final[long]['ttft_median_ms']),
+              report.change(initial[short]['tpot_median_ms'], final[short]['tpot_median_ms']),
+              report.change(initial[long]['tpot_median_ms'], final[long]['tpot_median_ms'])))
 
     def footer(canvas, doc):
         canvas.setFont('Helvetica', 8)
         canvas.setFillColor(colors.HexColor('#647780'))
-        canvas.drawString(42, 24, 'HPC Capstone | Phase analysis and fresh slot sweep')
+        canvas.drawString(42, 24, 'HPC Capstone | Windows phase and slot analysis' if windows
+                          else 'HPC Capstone | Phase analysis and fresh slot sweep')
         canvas.drawRightString(568, 24, str(evidence['original_pages'] + doc.page))
     SimpleDocTemplate(str(path), pagesize=(612, 792), leftMargin=42, rightMargin=42,
                       topMargin=38, bottomMargin=42).build(story, onFirstPage=footer, onLaterPages=footer)
+
+
+def read_windows_run(run_dir):
+    run = json.loads((run_dir / 'run.json').read_text(encoding='utf-8'))
+    hardware = json.loads((run_dir / 'hardware.json').read_text(encoding='utf-8'))
+    if (run['status'] != 'complete' or not hardware['platform'].startswith('Windows-')
+            or 'i7-1355U' not in hardware['cpu'] or 'Iris(R) Xe' not in hardware['gpu']['description']
+            or run['protocol'].get('backend') != 'Intel CPU + Vulkan' or run['protocol'].get('gpu_layers') != 14):
+        raise ValueError('Expected a completed Windows Intel Core i7-1355U and Iris Xe hybrid run')
+    run['windows_hardware'] = hardware
+    return run
+
+
+def build_windows(run_dir, slot_dir):
+    run = read_windows_run(run_dir)
+    slot_run = read_windows_run(slot_dir)
+    sweep = validate_sweep(slot_run)
+    shared_protocol = ['fixed', 'gpu_layers', 'workloads_sha256', 'quality_tasks_sha256',
+                       'repeats', 'requests', 'output_tokens']
+    if (slot_run['source_run_id'] != run['run_id'] or slot_run['model_manifest'] != run['model_manifest']
+            or any(slot_run['protocol'][field] != run['protocol'][field] for field in shared_protocol)):
+        raise ValueError('Windows follow-up does not match the original run controls')
+    experiments = {exp['name']: exp for exp in run['experiments']}
+    if list(experiments) != ['quantization', 'batching', 'cache']:
+        raise ValueError('Expected the complete Windows stepwise study')
+    checked = report.audit(run_dir, run)
+    slot_checked = report.audit(slot_dir, slot_run)
+    phases = [phase_evidence(run_dir, stage) for stage in ['A0_fp16', 'A2_q4']]
+    run['followup_run_id'] = slot_run['run_id']
+
+    output = ROOT / 'output/pdf/HPC_LLM_Inference_Report_Windows_Intel.pdf'
+    scratch = ROOT / 'tmp'
+    scratch.mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=scratch) as temp:
+        directory = Path(temp)
+        figs = directory / 'figures'
+        figs.mkdir()
+        for experiment in run['experiments']:
+            report.figures(experiment, figs)
+        figures(phases, figs)
+        core = directory / 'windows-study.pdf'
+        extra = directory / 'windows-appendix.pdf'
+        report.pdf(run['experiments'], directory, run, checked, core)
+        evidence = {'original_pages': len(PdfReader(core).pages), 'slot_audit': slot_checked}
+        report.figures(sweep, figs)
+        appendix(extra, phases, sweep, slot_run, evidence, figs, main_run=run)
+        if evidence['original_pages'] != 6 or len(PdfReader(extra).pages) != 3:
+            raise ValueError('Expected six study pages and three appendix pages')
+        writer = PdfWriter()
+        writer.append(str(core))
+        writer.append(str(extra))
+        writer.add_metadata({'/Title': 'High-Performance LLM Inference and Serving | Windows Intel'})
+        output.parent.mkdir(parents=True, exist_ok=True)
+        staged = directory / output.name
+        with staged.open('wb') as stream:
+            writer.write(stream)
+        staged.replace(output)
+    print('Final Windows report:', output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--main-run')
     parser.add_argument('--slot-run')
+    parser.add_argument('--windows-run', help='Build a separate Windows Intel PDF from a completed stepwise run')
+    parser.add_argument('--windows-slot-run', help='Completed Windows one/two/four-slot follow-up')
     args = parser.parse_args()
+    if args.windows_run or args.windows_slot_run:
+        if not (args.windows_run and args.windows_slot_run) or args.main_run or args.slot_run:
+            parser.error('Use --windows-run and --windows-slot-run together for the Windows Intel report')
+        build_windows((ROOT / args.windows_run).resolve(), (ROOT / args.windows_slot_run).resolve())
+        return
     original = ROOT / (args.main_run or json.loads((ROOT / 'experiments/latest.json').read_text())['run_directory'])
     slot_dir = ROOT / (args.slot_run or json.loads((ROOT / 'experiments/latest-slot-sweep.json').read_text())['run_directory'])
     run = json.loads((slot_dir / 'run.json').read_text())

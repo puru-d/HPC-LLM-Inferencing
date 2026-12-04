@@ -1,0 +1,31 @@
+{
+  "selected_stage": "S2_four_slots",
+  "selected_config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": false
+  },
+  "reason": "Equal-weight geometric mean of output-throughput ratios with no loss on the fixed sanity suite.",
+  "scores": [
+    {
+      "stage_id": "S0_one_slot",
+      "throughput_score": 1.0,
+      "quality_eligible": true,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "S1_two_slots",
+      "throughput_score": 1.2846767018977268,
+      "quality_eligible": true,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "S2_four_slots",
+      "throughput_score": 1.3299669368903866,
+      "quality_eligible": true,
+      "quality_correct": 40
+    }
+  ],
+  "written_at": "2026-12-05T01:09:24.043003+05:30",
+  "next_step": "Report throughput, waiting and streaming tradeoffs."
+}

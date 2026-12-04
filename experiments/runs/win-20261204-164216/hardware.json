@@ -1,0 +1,26 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "client_python": "3.13.5",
+  "model_repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "engine_release": "b12893",
+  "engine_commit": "103b19e9ffff215509c9066a128dfea86cf68069",
+  "commands": [
+    {
+      "command": [
+        "D:\\HPC\\HPC-LLM-Inferencing\\vendor\\llama-b12893-win-vulkan\\llama-server.exe",
+        "--version"
+      ],
+      "code": 0,
+      "output": "version: 1.1.0-dev (build 12893, commit 103b19e9f)\nbuilt with Clang 22.1.8 for Windows x86_64"
+    }
+  ],
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "physical_cores": 10,
+  "logical_cores": 12,
+  "ram_bytes": 16876888064,
+  "gpu": {
+    "device": "Vulkan0",
+    "description": "Intel(R) Iris(R) Xe Graphics (8047 MiB, 7389 MiB free)"
+  }
+}

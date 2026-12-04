@@ -1,0 +1,19 @@
+{
+  "id": "03_cache",
+  "title": "Prefix reuse",
+  "clients": 4,
+  "workloads": [
+    "long_unique",
+    "long_shared"
+  ],
+  "change": "cache_prompt",
+  "boundary": "Carry forward selected weights and slots. Establish a NEW baseline including shared prefixes; the unrelated-input control remains.",
+  "name": "cache",
+  "baseline_config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": false
+  },
+  "selection_objective": "Lower shared-prefix mean median TTFT, with no loss on the fixed sanity suite; report the unrelated-input control separately.",
+  "declared_before_baseline": "2026-12-04T17:27:35.956983+05:30"
+}

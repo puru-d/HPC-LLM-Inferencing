@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "repeats": 3,
+  "requests": 12,
+  "output_tokens": 64,
+  "workloads_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+  "quality_tasks_sha256": "cfe91c9f5993358263db97ba71c0fd9fa6f61ec6060ff4dcc83a01f9d73b88e8",
+  "fixed": {
+    "context_tokens": 8192,
+    "kv_precision": "f16",
+    "cpu_threads": 4,
+    "batch_tokens": 512,
+    "microbatch_tokens": 128,
+    "flash_attention": "on",
+    "external_prompt_cache_mib": 0,
+    "temperature": 0,
+    "seed": 42
+  },
+  "created_at": "2026-12-04T16:42:16.709741+05:30",
+  "machine": "Windows-11-10.0.26200-SP0",
+  "backend": "Intel CPU + Vulkan",
+  "profile": "Separate 5-second Windows thread CPU-time profile at each stage; 6 profile requests excluded from performance.",
+  "gpu_layers": 14
+}

@@ -1,0 +1,25 @@
+{
+  "selected_stage": "B1_four_slots",
+  "selected_config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": false
+  },
+  "reason": "Choose the highest declared throughput score among quality-eligible stages. Report all per-workload latency tradeoffs and run variation; this is not a universal optimum.",
+  "scores": [
+    {
+      "stage_id": "B0_one_slot",
+      "throughput_score": 1.0,
+      "quality_eligible": true,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "B1_four_slots",
+      "throughput_score": 1.263499956376241,
+      "quality_eligible": true,
+      "quality_correct": 40
+    }
+  ],
+  "written_at": "2026-12-04T17:25:39.682073+05:30",
+  "next_step": "Carry selected weights and slots into a NEW shared-prefix baseline."
+}

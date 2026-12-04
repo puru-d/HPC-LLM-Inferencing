@@ -6,7 +6,7 @@ import datetime
 import html
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault('MPLCONFIGDIR', str(ROOT / 'tmp/matplotlib'))
@@ -54,9 +54,10 @@ def transitions(experiment):
 def audit(run_dir, run):
     main_requests = recheck_requests = profile_requests = 0
     sources = []
+    windows_vulkan = run['protocol'].get('backend') == 'Intel CPU + Vulkan'
     for exp in run['experiments']:
         for stage in exp['stages'] + [exp['reference_recheck']]:
-            directory = ROOT / stage['directory']
+            directory = ROOT.joinpath(*PureWindowsPath(stage['directory']).parts)
             declaration = stage['hypothesis']
             if stage in exp['stages'] and not stage['profile']:
                 raise ValueError('Stage lacks profiling evidence: ' + stage['stage_id'])
@@ -85,10 +86,16 @@ def audit(run_dir, run):
                 else:
                     main_requests += len(cell['requests'])
                 sources.append(str(path.relative_to(ROOT)))
+            if windows_vulkan or stage in exp['stages']:
+                log = (directory / 'logs/server.log').read_text(encoding='utf-8')
+                layers = run['protocol']['gpu_layers'] if windows_vulkan else 29
+                if f'offloaded {layers}/29 layers to GPU' not in log:
+                    raise ValueError(f'{layers}-layer GPU offload was not confirmed in {directory}')
+                if windows_vulkan and ('using device Vulkan0 (Intel(R) Iris(R) Xe Graphics)' not in log
+                                       or 'flash_attn            = enabled' not in log):
+                    raise ValueError(f'Intel Vulkan device or Flash Attention was not confirmed in {directory}')
             if stage in exp['stages']:
-                if 'offloaded 29/29 layers to GPU' not in (directory / 'logs/server.log').read_text():
-                    raise ValueError('All-layer GPU offload was not confirmed')
-                profile_path = directory / stage['profile']['performance_source']
+                profile_path = directory.joinpath(*PureWindowsPath(stage['profile']['performance_source']).parts)
                 profile_cell = json.loads(profile_path.read_text())
                 audit_cell(profile_cell)
                 profile_requests += len(profile_cell['requests'])
@@ -164,6 +171,7 @@ def journal(experiments, destination, run):
 
 
 def pdf(experiments, directory, run, checked, destination):
+    hardware = run.get('windows_hardware')
     styles = getSampleStyleSheet()
     styles['Normal'].fontSize = 9.5
     styles['Normal'].leading = 13
@@ -194,10 +202,15 @@ def pdf(experiments, directory, run, checked, destination):
     def signed(value):
         return '%+.1f%%' % value
     title('LLM Serving Through Measured Changes')
-    p('HPC Capstone Project 2 | Apple M1 MacBook Air | 8 GB unified memory', 'Heading2')
+    if hardware:
+        p('HPC Capstone Project 2 | Windows 11 | Intel CPU and integrated GPU', 'Heading2')
+        p('Intel Core i7-1355U | Intel Iris Xe Graphics | %.1f GiB system RAM' % (hardware['ram_bytes'] / 2**30))
+    else:
+        p('HPC Capstone Project 2 | Apple M1 MacBook Air | 8 GB unified memory', 'Heading2')
     p('Run: ' + run['run_id'] + '<br/>Scope: ' + run['requested_experiments'] + '<br/>Started: ' + run['started_at'] + '<br/>Completed: ' + run['completed_at'])
     if run.get('followup_run_id'):
-        p('The serving-slot follow-up and phase analysis are included on pages 7-9. Follow-up run: ' + run['followup_run_id'] + '.')
+        p('Pages 7-9 cover phase timing, an Amdahl illustration and the one-, two- and four-slot follow-up. '
+          'Follow-up run: ' + run['followup_run_id'] + '.')
     p('<b>Method:</b> establish a baseline, inspect a profile, state a hypothesis, change one setting, re-measure, record gains and degradations, then decide what to retain.')
     table([['Experiment', 'Fixed workload boundary', 'Only changed factor']] +
           [[EXPERIMENTS[e['name']]['title'], '%d clients; %s' % (EXPERIMENTS[e['name']]['clients'], ', '.join(NAMES[w] for w in EXPERIMENTS[e['name']]['workloads'])), EXPERIMENTS[e['name']]['change']]
@@ -206,17 +219,24 @@ def pdf(experiments, directory, run, checked, destination):
     title('Measurement controls')
     p('The same Qwen2.5-1.5B-Instruct model family, tokenizer and pinned llama.cpp b12893 engine are used. All timed performance requests generate exactly 64 tokens; input lengths are 128 or 1024 tokens. Each stage has three warm repetitions of 12 requests per workload. Error bars show sample SD across repetitions, not confidence intervals.')
     slot_path = 'one, two and four' if run['protocol'].get('slot_sweep') else 'one versus four'
-    p('All stages use GPU inference, four CPU threads, an 8192-position total context budget, FP16 KV, Flash Attention on, 512 logical batch tokens and 128 microbatch tokens. Concurrent-serving tests compare ' + slot_path + ' slots under the same four-client load. Prefix tests prime the same 960-token prefix into every slot for both configurations and exclude priming from timing.')
-    p('Every main stage has a separate 5-second CPU stack profile and a 40-task natural-language quality sanity check. The benchmark samples server queue gauges and OS memory counters once per polling cycle. Heavy stack sampling and quality requests are outside timed benchmark summaries.')
+    p('All stages use four CPU threads, an 8192-position total context budget, FP16 KV, Flash Attention on, 512 logical batch tokens and 128 microbatch tokens. Concurrent-serving tests compare ' + slot_path + ' slots under the same four-client load. Prefix tests prime the same 960-token prefix into every slot for both configurations and exclude priming from timing.')
+    if hardware:
+        p('llama.cpp offloaded 14 of 29 layers to the Intel Iris Xe integrated GPU through Vulkan. The Intel CPU handled the remaining layers. This split was fixed throughout the Windows study.')
+        p('Each stage has a separate Windows thread CPU-time diagnostic of about five seconds and a 40-task exact-match sanity check. Timed runs sample queue gauges and process working set.')
+    else:
+        p('Every main stage has a separate 5-second CPU stack profile and a 40-task natural-language quality sanity check. The benchmark samples server queue gauges and OS memory counters once per polling cycle. Heavy stack sampling and quality requests are outside timed benchmark summaries.')
     p('<b>Audit:</b> %d primary requests and %d reference-recheck requests passed token and cache-control checks. %d profiling requests are excluded from headline results. Cloud spending is zero.' %
       (checked['primary_requests'], checked['reference_recheck_requests'], checked['profile_requests_excluded']))
-    p('Complete hypotheses, raw request streams, profiles and signed metric changes are linked by stage in the experiment journals. The main study and serving-slot follow-up retain separate baselines; measurements are not pooled across runs.')
+    if not hardware:
+        p('Complete hypotheses, raw request streams, profiles and signed metric changes are linked by stage in the experiment journals. The main study and serving-slot follow-up retain separate baselines; measurements are not pooled across runs.')
 
     for exp in experiments:
         story.append(PageBreak())
         name = exp['name']
         title(EXPERIMENTS[name]['title'])
         p(EXPERIMENTS[name]['boundary'])
+        if hardware and name == 'batching' and run.get('followup_run_id'):
+            p('This page shows the original Windows slot experiment. Page 9 reports the fresh one-, two- and four-slot run.')
         configuration_labels = []
         for stage in exp['stages']:
             c = stage['config']
@@ -238,23 +258,31 @@ def pdf(experiments, directory, run, checked, destination):
         p('<b>Decision:</b> retain ' + exp['decision']['selected_stage'] + '. The declared selection policy and all candidate results remain in the journal.')
         if name == 'cache':
             hit = exp['stages'][-1]['workloads']
-            p('With reuse enabled, the engine reported %.1f reused tokens for unrelated inputs and %.1f for shared inputs. This verifies reuse rather than treating retained KV as a hit counter. Priming is warm in both stages; these are not cold-cache results.' %
+            p('With reuse enabled, the engine reused a mean of %.1f prompt tokens per unrelated request and %.1f per shared-prefix request. The benchmark averaged each final response\'s timings.cache_n across 12 requests per repeat and then across three repeats. Both configurations began with warm slot priming.' %
               (hit['long_unique']['mean_reused_prompt_tokens'], hit['long_shared']['mean_reused_prompt_tokens']))
         p('<b>Next boundary:</b> ' + exp['decision']['next_step'])
 
     story.append(PageBreak())
     title('Profiling evidence behind the hypotheses')
-    p('The table uses the representative long-input workload. Engine prompt/generation timings are per-request elapsed intervals: concurrent intervals can overlap and must not be summed as GPU time. Queue maxima are sampled; swap-in volume is a system-wide logical page-count delta, not physical disk bytes or process-specific I/O.')
-    rows = [['Stage', 'Prompt ms', 'Generation ms', 'Sampled queue max', 'Swap-in MiB/run', 'Metal wait / main samples']]
+    p('The table uses the representative long-input workload. Engine prompt and generation intervals can overlap across concurrent requests. Queue maxima come from periodic samples.')
+    profile_columns = ['Working set MiB', 'CPU time ms'] if hardware else ['Swap-in MiB/run', 'Metal wait / main samples']
+    rows = [['Stage', 'Prompt ms', 'Generation ms', 'Sampled queue max'] + profile_columns]
     for exp in experiments:
         for stage in exp['stages']:
             w = 'long_shared' if exp['name'] == 'cache' else 'long_unique'
             s, prof = stage['workloads'][w], stage['profile']
+            if hardware:
+                profile_values = ['%.1f' % s['peak_rss_mib'], '%.0f' % prof['cpu_ms']]
+            else:
+                profile_values = ['%.1f' % s['swapins_mib'] if s['swapins_mib'] is not None else 'unavailable',
+                                  '%s / %s' % (prof['metal_wait_samples'], prof['main_thread_samples'])]
             rows.append([stage['stage_id'], '%.1f' % s['engine_prompt_mean_ms'], '%.1f' % s['engine_decode_mean_ms'],
-                         s['requests_deferred_max'], '%.1f' % s['swapins_mib'] if s['swapins_mib'] is not None else 'unavailable',
-                         '%s / %s' % (prof['metal_wait_samples'], prof['main_thread_samples'])])
+                         s['requests_deferred_max']] + profile_values)
     table(rows, [95, 70, 85, 80, 80, 100])
-    p('CPU waits on Metal command completion locate time waiting for backend work. They do not prove whether the GPU is limited by bandwidth or arithmetic. No GPU hardware-counter or roofline measurement is claimed. Memory pressure and weight footprint motivate quantisation as a hypothesis; the matched re-measurement tests its end-to-end effect.')
+    if hardware:
+        p('The Windows diagnostic sums per-thread user and kernel CPU time. Working set is the mean of each repeat\'s peak process resident memory. These measurements describe host activity and memory. GPU occupancy, bandwidth and thermal behaviour remain unmeasured.')
+    else:
+        p('CPU waits on Metal command completion locate time waiting for backend work. They do not prove whether the GPU is limited by bandwidth or arithmetic. No GPU hardware-counter or roofline measurement is claimed. Memory pressure and weight footprint motivate quantisation as a hypothesis; the matched re-measurement tests its end-to-end effect.')
     p('TTFT includes queueing and prompt processing; TPOT describes streaming pace. In the shared-prefix test TPOT also fell, while all 64 generation steps remained. Reduced prefill interference under four-client load is a plausible explanation, not proof of a faster decode kernel.')
     p('Weight-file sizes are exact dependency properties: FP16 %.3f GiB, Q8 %.3f GiB and Q4 %.3f GiB. Sampled process RSS is recorded separately and must not be interpreted as total physical GPU memory.' %
       tuple(run['model_manifest']['qwen2.5-1.5b-instruct-' + q + '.gguf']['size'] / 2**30 for q in ['fp16', 'q8_0', 'q4_k_m']))
@@ -288,15 +316,20 @@ def pdf(experiments, directory, run, checked, destination):
                            change(before['ttft_median_ms'], after['ttft_median_ms'])))
         p('<b>%s:</b> retained %s. %s. The stage tables also retain the TPOT tradeoffs.' %
           (EXPERIMENTS[exp['name']]['title'], chosen['stage_id'], '; '.join(pieces)))
-    p('The model is small and the workloads are synthetic token arrays with controlled lengths. The 40-task quality suite is easy and limited. There are too few requests for strong tail-latency or production-capacity claims. No open-loop arrival-rate, multi-GPU, distributed-serving or Windows measurement is included.')
-    p('The Windows laptop should repeat the same workload and stage comparisons against its own baseline after its hardware/backend setup is known. M1 and Windows absolute numbers must not be combined into one speedup claim.')
+    p('The small model, synthetic inputs and 40-task quality suite limit how far these results generalise. The request count is too small to establish tail-latency or production capacity.')
+    if not hardware:
+        p('The Windows laptop should repeat the same workload and stage comparisons against its own baseline after its hardware/backend setup is known. M1 and Windows absolute numbers must not be combined into one speedup claim.')
     title('Code and source evidence')
-    p('Read scripts/stepwise.py in this order: experiment(), run_stage(), condition_slots(), then study.run_cell() and study.stream_request(). scripts/stepwise_report.py produces the journals, comparison CSVs and plots. scripts/build_report.py assembles this report from the saved measurements. Report generation does not run inference.')
+    if hardware:
+        p('Windows evidence is under experiments/runs/' + run['run_id'] + '/. Each stage stores raw request timings in results/ and the device and layer split in logs/server.log. scripts/build_report.py assembles this PDF from the saved measurements.')
+    else:
+        p('Read scripts/stepwise.py in this order: experiment(), run_stage(), condition_slots(), then study.run_cell() and study.stream_request(). scripts/stepwise_report.py produces the journals, comparison CSVs and plots. scripts/build_report.py assembles this report from the saved measurements. Report generation does not run inference.')
     p('Primary technical reference: llama.cpp server documentation at pinned engine commit 103b19e9ffff215509c9066a128dfea86cf68069. Model source: Qwen/Qwen2.5-1.5B-Instruct-GGUF at revision 91cad51170dc346986eccefdc2dd33a9da36ead9. Course requirements motivate the baseline/profile/hypothesis/change/re-measure structure.')
     def footer(canvas, doc):
         canvas.setFont('Helvetica', 8)
         canvas.setFillColor(colors.HexColor('#647780'))
-        canvas.drawString(42, 24, 'HPC Capstone | Stepwise M1 experiments | ' + run['run_id'])
+        platform = 'Windows Intel experiments' if hardware else 'Stepwise M1 experiments'
+        canvas.drawString(42, 24, 'HPC Capstone | ' + platform + ' | ' + run['run_id'])
         canvas.drawRightString(568, 24, str(doc.page))
     SimpleDocTemplate(str(destination), pagesize=(612, 792),
                       leftMargin=42, rightMargin=42, topMargin=38, bottomMargin=42,

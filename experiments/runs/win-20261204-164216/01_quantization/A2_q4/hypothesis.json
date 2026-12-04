@@ -1,0 +1,185 @@
+{
+  "stage_id": "A2_q4",
+  "experiment": "quantization",
+  "written_at": "2026-12-04T17:02:49.593856+05:30",
+  "kind": "one_change",
+  "hypothesis": "Further reducing weight bytes may improve throughput beyond Q8. Kernel overhead or quality changes could offset the saving.",
+  "evidence_before_change": {
+    "previous_stage": "A1_q8",
+    "workloads": {
+      "long_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 8.24145517402774,
+        "output_tps_sd": 0.1680035986837031,
+        "ttft_median_ms": 3939.8373833391815,
+        "ttft_median_ms_sd": 39.38471153497274,
+        "tpot_median_ms": 59.28074920774196,
+        "tpot_median_ms_sd": 0.8296611768318365,
+        "latency_median_ms": 7659.408016673599,
+        "latency_median_ms_sd": 82.12672394155418,
+        "peak_rss_mib": 2229.9401041666665,
+        "peak_rss_mib_sd": 0.46728830260064913,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 3950.831472222222,
+        "engine_decode_mean_ms": 3805.064361111111,
+        "requests_processing_max": 1.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 276,
+        "swapins_mib": null,
+        "swapouts_mib": null
+      },
+      "short_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 16.701805117943103,
+        "output_tps_sd": 0.12888244839076074,
+        "ttft_median_ms": 472.8942000074312,
+        "ttft_median_ms_sd": 2.8953028475311617,
+        "tpot_median_ms": 52.45467063369693,
+        "tpot_median_ms_sd": 0.7657919765984931,
+        "latency_median_ms": 3797.254199977033,
+        "latency_median_ms_sd": 17.507280619694534,
+        "peak_rss_mib": 2191.0794270833335,
+        "peak_rss_mib_sd": 63.58041868449774,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 471.0271388888889,
+        "engine_decode_mean_ms": 3349.4068888888887,
+        "requests_processing_max": 1.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 138,
+        "swapins_mib": null,
+        "swapouts_mib": null
+      }
+    },
+    "profile": {
+      "tool": "Windows per-thread CPU time via psutil",
+      "sample_seconds": 5.311590800061822,
+      "diagnostic_wall_seconds": 45.778962600044906,
+      "workload": "long_unique",
+      "cpu_ms": 18750.0,
+      "threads": [
+        {
+          "thread_id": 730212,
+          "cpu_ms": 5093.75
+        },
+        {
+          "thread_id": 719512,
+          "cpu_ms": 4984.375
+        },
+        {
+          "thread_id": 727480,
+          "cpu_ms": 4968.75
+        },
+        {
+          "thread_id": 730984,
+          "cpu_ms": 3671.875
+        },
+        {
+          "thread_id": 730720,
+          "cpu_ms": 15.625
+        },
+        {
+          "thread_id": 725076,
+          "cpu_ms": 15.625
+        },
+        {
+          "thread_id": 721624,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 722736,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 704892,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 730488,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 722088,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 725996,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 726832,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 727560,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 726720,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 726728,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 710652,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 730312,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 710984,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 729680,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 737780,
+          "cpu_ms": 0.0
+        }
+      ],
+      "performance_source": "profile/A1_q8_profile_c1_r0.json",
+      "interpretation": "CPU time accrued over about five seconds, including any idle time after the diagnostic requests finished. CPU time does not identify call stacks, wait causes or GPU occupancy."
+    },
+    "source_directory": "experiments\\runs\\win-20261204-164216\\01_quantization\\A1_q8"
+  },
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "changed_fields": {
+    "precision": {
+      "before": "q8_0",
+      "after": "q4_k_m"
+    }
+  },
+  "fixed": {
+    "context_tokens": 8192,
+    "kv_precision": "f16",
+    "cpu_threads": 4,
+    "batch_tokens": 512,
+    "microbatch_tokens": 128,
+    "flash_attention": "on",
+    "external_prompt_cache_mib": 0,
+    "temperature": 0,
+    "seed": 42
+  },
+  "clients": 1,
+  "workloads": [
+    "short_unique",
+    "long_unique"
+  ],
+  "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+  "output_tokens": 64,
+  "repeats": 3,
+  "observation": "Previous long-input results: 8.24 output tok/s; median TTFT 3939.8 ms; mean engine prompt 3950.8 ms and generation 3805.1 ms; sampled queue maximum 0.0; sampled peak server working set averaged 2229.9 MiB. The prior CPU profile is linked above."
+}
