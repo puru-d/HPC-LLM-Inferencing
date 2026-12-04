@@ -1,0 +1,11 @@
+{
+  "tool": "macOS sample",
+  "sample_seconds": 5,
+  "exit_code": 0,
+  "output": "Sampling process 93967 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 93967 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-124235/01_quantization/A2_q4/profile/cpu_sample.txt\n",
+  "workload": "long_unique",
+  "main_thread_samples": 2891,
+  "metal_wait_samples": 1854,
+  "performance_source": "profile/A2_q4_profile_c1_r0.json",
+  "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+}

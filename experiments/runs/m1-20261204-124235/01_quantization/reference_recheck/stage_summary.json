@@ -1,0 +1,119 @@
+{
+  "stage_id": "reference_recheck",
+  "experiment": "quantization",
+  "config": {
+    "precision": "fp16",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "directory": "experiments/runs/m1-20261204-124235/01_quantization/reference_recheck",
+  "hypothesis": {
+    "stage_id": "reference_recheck",
+    "experiment": "quantization",
+    "written_at": "2026-12-04T12:57:21.267466+05:30",
+    "kind": "baseline_recheck",
+    "hypothesis": "Repeat the original reference once after the trials to expose time-dependent drift; do not pool it into the original baseline.",
+    "evidence_before_change": {
+      "source": "Initial baseline: no previous measurements in this experiment."
+    },
+    "config": {
+      "precision": "fp16",
+      "slots": 1,
+      "cache_prompt": false
+    },
+    "changed_fields": {},
+    "fixed": {
+      "context_tokens": 8192,
+      "kv_precision": "f16",
+      "cpu_threads": 4,
+      "batch_tokens": 512,
+      "microbatch_tokens": 128,
+      "flash_attention": "on",
+      "external_prompt_cache_mib": 0,
+      "temperature": 0,
+      "seed": 42
+    },
+    "clients": 1,
+    "workloads": [
+      "short_unique",
+      "long_unique"
+    ],
+    "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+    "output_tokens": 64,
+    "repeats": 1,
+    "observation": "Establish this experiment's reference under the declared workload before claiming any gain."
+  },
+  "workloads": {
+    "long_unique": {
+      "repeats": 1,
+      "requests": 12,
+      "output_tps": 11.65112160616104,
+      "output_tps_sd": 0,
+      "ttft_median_ms": 1949.0587084999902,
+      "ttft_median_ms_sd": 0,
+      "tpot_median_ms": 55.703637896825185,
+      "tpot_median_ms_sd": 0,
+      "latency_median_ms": 5470.489584000006,
+      "latency_median_ms_sd": 0,
+      "peak_rss_mib": 534.671875,
+      "peak_rss_mib_sd": 0,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0,
+      "engine_prompt_mean_ms": 1941.4198333333334,
+      "engine_decode_mean_ms": 3546.059166666667,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 0.0,
+      "queue_samples": 65,
+      "swapins_mib": 286.078125,
+      "swapouts_mib": 184.5625
+    },
+    "short_unique": {
+      "repeats": 1,
+      "requests": 12,
+      "output_tps": 17.41622993038156,
+      "output_tps_sd": 0,
+      "ttft_median_ms": 212.0524375000059,
+      "ttft_median_ms_sd": 0,
+      "tpot_median_ms": 54.62623346825366,
+      "tpot_median_ms_sd": 0,
+      "latency_median_ms": 3655.6301459999645,
+      "latency_median_ms_sd": 0,
+      "peak_rss_mib": 578.3125,
+      "peak_rss_mib_sd": 0,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0,
+      "engine_prompt_mean_ms": 209.013,
+      "engine_decode_mean_ms": 3459.8413333333333,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 0.0,
+      "queue_samples": 44,
+      "swapins_mib": 281.21875,
+      "swapouts_mib": 248.25
+    }
+  },
+  "profile": null,
+  "quality_correct": null,
+  "quality_total": null,
+  "thermal_before": {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "code": 0,
+    "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+  },
+  "thermal_after": {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "code": 0,
+    "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+  },
+  "completed_at": "2026-12-04T12:59:20.326940+05:30",
+  "requests": 24,
+  "weight_file_bytes": 3560416288,
+  "excluded_profile_requests": 0
+}

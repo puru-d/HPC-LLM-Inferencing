@@ -1,0 +1,1728 @@
+{
+  "correct": 40,
+  "total": 40,
+  "clients": 1,
+  "tasks": [
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 5 + 2.",
+      "expected": "7",
+      "answer": "7",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "7"
+            }
+          }
+        ],
+        "created": 1796368682,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-WRp64HJLd79gPIMml1kP7P4KOAsEujoD",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 112.715,
+          "prompt_per_token_ms": 3.4156060606060605,
+          "prompt_per_second": 292.7738100519008,
+          "predicted_n": 2,
+          "predicted_ms": 54.437,
+          "predicted_per_token_ms": 54.437,
+          "predicted_per_second": 18.369858735786323
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 17 + 20.",
+      "expected": "37",
+      "answer": "37",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "37"
+            }
+          }
+        ],
+        "created": 1796368682,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-C7IgsdrBdCXnRRMcdi4f2Q6WV7Qj2Swx",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 104.931,
+          "prompt_per_token_ms": 2.9980285714285713,
+          "prompt_per_second": 333.55252499261417,
+          "predicted_n": 3,
+          "predicted_ms": 109.045,
+          "predicted_per_token_ms": 54.5225,
+          "predicted_per_second": 18.341051859324132
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 23 + 12.",
+      "expected": "35",
+      "answer": "35",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "35"
+            }
+          }
+        ],
+        "created": 1796368683,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-MhB0RGyBaJx0CXDD3EVw5snRTl7yIJIv",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 105.527,
+          "prompt_per_token_ms": 3.015057142857143,
+          "prompt_per_second": 331.66867247244784,
+          "predicted_n": 3,
+          "predicted_ms": 104.463,
+          "predicted_per_token_ms": 52.2315,
+          "predicted_per_second": 19.14553478265032
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 12 + 14.",
+      "expected": "26",
+      "answer": "26",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "26"
+            }
+          }
+        ],
+        "created": 1796368683,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ziFaaH2Rc5NK3EAmYMmryNMf806E7d13",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 104.371,
+          "prompt_per_token_ms": 2.9820285714285713,
+          "prompt_per_second": 335.34219275469246,
+          "predicted_n": 3,
+          "predicted_ms": 106.579,
+          "predicted_per_token_ms": 53.2895,
+          "predicted_per_second": 18.76542283188996
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 14 + 8.",
+      "expected": "22",
+      "answer": "22",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "22"
+            }
+          }
+        ],
+        "created": 1796368683,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-JC63qnLrfRmCFwofles994VE0MPdyaTW",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 105.613,
+          "prompt_per_token_ms": 3.106264705882353,
+          "prompt_per_second": 321.93006542755154,
+          "predicted_n": 3,
+          "predicted_ms": 108.989,
+          "predicted_per_token_ms": 54.4945,
+          "predicted_per_second": 18.350475736083457
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 23 + 11.",
+      "expected": "34",
+      "answer": "34",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "34"
+            }
+          }
+        ],
+        "created": 1796368683,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-BMfdXg72k0YWRCgH1AgxnA1xMpUBkZ23",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 106.294,
+          "prompt_per_token_ms": 3.0369714285714284,
+          "prompt_per_second": 329.2754059495362,
+          "predicted_n": 3,
+          "predicted_ms": 104.321,
+          "predicted_per_token_ms": 52.1605,
+          "predicted_per_second": 19.171595364308242
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 7 + 15.",
+      "expected": "22",
+      "answer": "22",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "22"
+            }
+          }
+        ],
+        "created": 1796368683,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-MKtyFPMvzbRWyZFptqIQDeWH2y5gCXBu",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 104.363,
+          "prompt_per_token_ms": 3.0695,
+          "prompt_per_second": 325.78595862518324,
+          "predicted_n": 3,
+          "predicted_ms": 108.345,
+          "predicted_per_token_ms": 54.1725,
+          "predicted_per_second": 18.459550509945082
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 + 3.",
+      "expected": "5",
+      "answer": "5",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5"
+            }
+          }
+        ],
+        "created": 1796368684,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ZwGCKlHRnmgMrbwMNUw3Yf5mEROfvzb1",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 106.509,
+          "prompt_per_token_ms": 3.2275454545454547,
+          "prompt_per_second": 309.8329718615328,
+          "predicted_n": 2,
+          "predicted_ms": 57.759,
+          "predicted_per_token_ms": 57.759,
+          "predicted_per_second": 17.313319136411643
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 18 - 20.",
+      "expected": "-2",
+      "answer": "-2",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-2"
+            }
+          }
+        ],
+        "created": 1796368684,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-UREiwAMgKf4S8VVsZ72g7uVRO1KCXYZx",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 106.199,
+          "prompt_per_token_ms": 3.0342571428571428,
+          "prompt_per_second": 329.56995828585957,
+          "predicted_n": 3,
+          "predicted_ms": 108.739,
+          "predicted_per_token_ms": 54.3695,
+          "predicted_per_second": 18.392665005195926
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 25 - 15.",
+      "expected": "10",
+      "answer": "10",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "10"
+            }
+          }
+        ],
+        "created": 1796368684,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-5Lduzhz1FAUaUsceAd74RVMMA9BYzddk",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 107.081,
+          "prompt_per_token_ms": 3.059457142857143,
+          "prompt_per_second": 326.8553711676207,
+          "predicted_n": 3,
+          "predicted_ms": 117.686,
+          "predicted_per_token_ms": 58.843,
+          "predicted_per_second": 16.994374861920704
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 8 - 16.",
+      "expected": "-8",
+      "answer": "-8",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-8"
+            }
+          }
+        ],
+        "created": 1796368684,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-OBEXL2hexvWSD5XUK9HJY5DY96ofQ0Ve",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 104.784,
+          "prompt_per_token_ms": 3.0818823529411765,
+          "prompt_per_second": 324.47701939227363,
+          "predicted_n": 3,
+          "predicted_ms": 113.172,
+          "predicted_per_token_ms": 56.586,
+          "predicted_per_second": 17.672215742409783
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 4 - 17.",
+      "expected": "-13",
+      "answer": "-13",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-13"
+            }
+          }
+        ],
+        "created": 1796368684,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-yH0xh2ztdzdMSZrPngEjFc7h0p3iWeiR",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 102.941,
+          "prompt_per_token_ms": 3.0276764705882355,
+          "prompt_per_second": 330.28628049076656,
+          "predicted_n": 4,
+          "predicted_ms": 160.547,
+          "predicted_per_token_ms": 53.51566666666667,
+          "predicted_per_second": 18.68611683805988
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 5 - 4.",
+      "expected": "1",
+      "answer": "1",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1"
+            }
+          }
+        ],
+        "created": 1796368685,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-BGclr3tJav52CbTGRUoOfMqOvqVqa4xo",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 103.301,
+          "prompt_per_token_ms": 3.130333333333333,
+          "prompt_per_second": 319.4547971462038,
+          "predicted_n": 2,
+          "predicted_ms": 60.317,
+          "predicted_per_token_ms": 60.317,
+          "predicted_per_second": 16.579073892932342
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 - 3.",
+      "expected": "-1",
+      "answer": "-1",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-1"
+            }
+          }
+        ],
+        "created": 1796368685,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-OzGMjcW4H8jSVHj6SpqBnMQNxpWy2RKj",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 106.637,
+          "prompt_per_token_ms": 3.2314242424242425,
+          "prompt_per_second": 309.4610688597766,
+          "predicted_n": 3,
+          "predicted_ms": 105.944,
+          "predicted_per_token_ms": 52.972,
+          "predicted_per_second": 18.877897757305746
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 - 13.",
+      "expected": "-11",
+      "answer": "-11",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-11"
+            }
+          }
+        ],
+        "created": 1796368685,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-5yJfnJGgM4FsHmWFvuhA3mMeb1X8ygAK",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 105.366,
+          "prompt_per_token_ms": 3.099,
+          "prompt_per_second": 322.6847370119393,
+          "predicted_n": 4,
+          "predicted_ms": 160.858,
+          "predicted_per_token_ms": 53.61933333333334,
+          "predicted_per_second": 18.649989431672655
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 23 - 10.",
+      "expected": "13",
+      "answer": "13",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "13"
+            }
+          }
+        ],
+        "created": 1796368685,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-YNespYcoTgXl2wbHRAbqq2tlbG5qXYwT",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 106.561,
+          "prompt_per_token_ms": 3.0446000000000004,
+          "prompt_per_second": 328.4503711489194,
+          "predicted_n": 3,
+          "predicted_ms": 109.284,
+          "predicted_per_token_ms": 54.642,
+          "predicted_per_second": 18.300940668350353
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 27 * 13.",
+      "expected": "351",
+      "answer": "351",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "351"
+            }
+          }
+        ],
+        "created": 1796368686,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 35,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-C0feUu5T688cZh0S15FtTea0BHK4AAoD",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 108.119,
+          "prompt_per_token_ms": 3.089114285714286,
+          "prompt_per_second": 323.7173854734135,
+          "predicted_n": 4,
+          "predicted_ms": 162.266,
+          "predicted_per_token_ms": 54.08866666666666,
+          "predicted_per_second": 18.488161413974588
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 * 13.",
+      "expected": "26",
+      "answer": "26",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "26"
+            }
+          }
+        ],
+        "created": 1796368686,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-sQhzHCEvPqGoiAMfD7SYOqzFkyjTnNeG",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 106.5,
+          "prompt_per_token_ms": 3.1323529411764706,
+          "prompt_per_second": 319.2488262910798,
+          "predicted_n": 3,
+          "predicted_ms": 109.721,
+          "predicted_per_token_ms": 54.8605,
+          "predicted_per_second": 18.228051147911522
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 28 * 6.",
+      "expected": "168",
+      "answer": "168",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "168"
+            }
+          }
+        ],
+        "created": 1796368686,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-LSMrq53L7fp0Od3DI8fHuD8PMqSgGBXI",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 106.737,
+          "prompt_per_token_ms": 3.1393235294117647,
+          "prompt_per_second": 318.5399627120868,
+          "predicted_n": 4,
+          "predicted_ms": 161.221,
+          "predicted_per_token_ms": 53.74033333333333,
+          "predicted_per_second": 18.607997717418947
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 27 * 20.",
+      "expected": "540",
+      "answer": "540",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "540"
+            }
+          }
+        ],
+        "created": 1796368686,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 35,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-vQSxFAQdEntqIVZ3L3MmshO3An6T19NA",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 106.697,
+          "prompt_per_token_ms": 3.0484857142857145,
+          "prompt_per_second": 328.03171598076796,
+          "predicted_n": 4,
+          "predicted_ms": 162.937,
+          "predicted_per_token_ms": 54.312333333333335,
+          "predicted_per_second": 18.412024279322683
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 22 * 18.",
+      "expected": "396",
+      "answer": "396",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "396"
+            }
+          }
+        ],
+        "created": 1796368687,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 35,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-dZilafOX3pb29His51vcBsCvneXmMJPP",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 106.836,
+          "prompt_per_token_ms": 3.052457142857143,
+          "prompt_per_second": 327.60492717810473,
+          "predicted_n": 4,
+          "predicted_ms": 165.972,
+          "predicted_per_token_ms": 55.324000000000005,
+          "predicted_per_second": 18.075338008820765
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 9 * 12.",
+      "expected": "108",
+      "answer": "108",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "108"
+            }
+          }
+        ],
+        "created": 1796368687,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-NgPNl5awcFfK7Qbk9YNXes7Y97JgxWhc",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 106.643,
+          "prompt_per_token_ms": 3.1365588235294117,
+          "prompt_per_second": 318.82073835132167,
+          "predicted_n": 4,
+          "predicted_ms": 161.969,
+          "predicted_per_token_ms": 53.989666666666665,
+          "predicted_per_second": 18.52206286388136
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 29 * 5.",
+      "expected": "145",
+      "answer": "145",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "145"
+            }
+          }
+        ],
+        "created": 1796368687,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-xjzXtET9dFjJWeO386fIPRX12dZVDUIg",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 106.183,
+          "prompt_per_token_ms": 3.123029411764706,
+          "prompt_per_second": 320.20191556087127,
+          "predicted_n": 4,
+          "predicted_ms": 161.478,
+          "predicted_per_token_ms": 53.826,
+          "predicted_per_second": 18.578382194478504
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 8 * 4.",
+      "expected": "32",
+      "answer": "32",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "32"
+            }
+          }
+        ],
+        "created": 1796368687,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-YCucCpX2w2z44VFMG4SuB4nmiM6zG3XS",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 106.389,
+          "prompt_per_token_ms": 3.223909090909091,
+          "prompt_per_second": 310.18244367368806,
+          "predicted_n": 3,
+          "predicted_ms": 111.352,
+          "predicted_per_token_ms": 55.676,
+          "predicted_per_second": 17.961060421007257
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of France?",
+      "expected": "Paris",
+      "answer": "Paris",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Paris"
+            }
+          }
+        ],
+        "created": 1796368688,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-EGbbTGBcRhEfFxLu6z9gExpWiRBhiQMp",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 106.207,
+          "prompt_per_token_ms": 3.2183939393939394,
+          "prompt_per_second": 310.71398307079573,
+          "predicted_n": 2,
+          "predicted_ms": 57.419,
+          "predicted_per_token_ms": 57.419,
+          "predicted_per_second": 17.415837963043593
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Japan?",
+      "expected": "Tokyo",
+      "answer": "Tokyo",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Tokyo"
+            }
+          }
+        ],
+        "created": 1796368688,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-L6Gw7qA8sWex8GEs9geACWKiEX8l5vE6",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 105.999,
+          "prompt_per_token_ms": 3.212090909090909,
+          "prompt_per_second": 311.32369173294086,
+          "predicted_n": 3,
+          "predicted_ms": 111.305,
+          "predicted_per_token_ms": 55.6525,
+          "predicted_per_second": 17.96864471497237
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Italy?",
+      "expected": "Rome",
+      "answer": "Rome",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Rome"
+            }
+          }
+        ],
+        "created": 1796368688,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ORmJuvuf9nRuv5TOAhWOVqyrjU8ZX7SH",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 107.521,
+          "prompt_per_token_ms": 3.258212121212121,
+          "prompt_per_second": 306.91678834832265,
+          "predicted_n": 3,
+          "predicted_ms": 111.763,
+          "predicted_per_token_ms": 55.8815,
+          "predicted_per_second": 17.89500997646806
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of India?",
+      "expected": "New Delhi",
+      "answer": "New Delhi",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "New Delhi"
+            }
+          }
+        ],
+        "created": 1796368688,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-xWA4ZuoUmwkeblSv1iqevPk0o563YRkb",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 107.105,
+          "prompt_per_token_ms": 3.2456060606060606,
+          "prompt_per_second": 308.10886513234675,
+          "predicted_n": 3,
+          "predicted_ms": 110.252,
+          "predicted_per_token_ms": 55.126,
+          "predicted_per_second": 18.140260494140698
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Spain?",
+      "expected": "Madrid",
+      "answer": "Madrid",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Madrid"
+            }
+          }
+        ],
+        "created": 1796368688,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-pN98FzCITxBVAc3nubKsEyemUttI0y69",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 108.161,
+          "prompt_per_token_ms": 3.2776060606060606,
+          "prompt_per_second": 305.1007294681077,
+          "predicted_n": 3,
+          "predicted_ms": 111.806,
+          "predicted_per_token_ms": 55.903,
+          "predicted_per_second": 17.888127649678907
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Germany?",
+      "expected": "Berlin",
+      "answer": "Berlin",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Berlin"
+            }
+          }
+        ],
+        "created": 1796368689,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-C9R8BaMP4f5PEJagCQAWr4gJNWP9Hqan",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 107.776,
+          "prompt_per_token_ms": 3.265939393939394,
+          "prompt_per_second": 306.1906175771972,
+          "predicted_n": 2,
+          "predicted_ms": 56.746,
+          "predicted_per_token_ms": 56.746,
+          "predicted_per_second": 17.622387481055934
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Canada?",
+      "expected": "Ottawa",
+      "answer": "Ottawa",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Ottawa"
+            }
+          }
+        ],
+        "created": 1796368689,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 33,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-CXGSbnPGUCUyanq1LnXaTjQjjGe9yhy5",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 107.495,
+          "prompt_per_token_ms": 3.2574242424242428,
+          "prompt_per_second": 306.99102283827153,
+          "predicted_n": 4,
+          "predicted_ms": 165.091,
+          "predicted_per_token_ms": 55.03033333333334,
+          "predicted_per_second": 18.171796160905195
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Australia?",
+      "expected": "Canberra",
+      "answer": "Canberra",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Canberra"
+            }
+          }
+        ],
+        "created": 1796368689,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-cptAslTa2sz5Gl1vBeFvySvEVmvC0s1l",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 107.749,
+          "prompt_per_token_ms": 3.265121212121212,
+          "prompt_per_second": 306.26734354843205,
+          "predicted_n": 3,
+          "predicted_ms": 112.104,
+          "predicted_per_token_ms": 56.052,
+          "predicted_per_second": 17.840576607435953
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":7769,\"items\":3}",
+      "expected": "7769",
+      "answer": "7769",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "7769"
+            }
+          }
+        ],
+        "created": 1796368689,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ZLVUUveLigY15MiIDpZpUguzHAN8xI9O",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 115.179,
+          "prompt_per_token_ms": 2.1731886792452833,
+          "prompt_per_second": 460.1533265612655,
+          "predicted_n": 5,
+          "predicted_ms": 216.93,
+          "predicted_per_token_ms": 54.2325,
+          "predicted_per_second": 18.439127829253675
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":6766,\"items\":3}",
+      "expected": "6766",
+      "answer": "6766",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "6766"
+            }
+          }
+        ],
+        "created": 1796368690,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-mAaSXvje4i8a1T44vI6DrTz1UZ8ebDFt",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 108.603,
+          "prompt_per_token_ms": 2.04911320754717,
+          "prompt_per_second": 488.01598482546524,
+          "predicted_n": 5,
+          "predicted_ms": 214.516,
+          "predicted_per_token_ms": 53.629,
+          "predicted_per_second": 18.64662775737008
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":6970,\"items\":3}",
+      "expected": "6970",
+      "answer": "6970",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "6970"
+            }
+          }
+        ],
+        "created": 1796368690,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-8jcdyt8msBlDAANCUC2gnHM6BANCAE7e",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 110.16,
+          "prompt_per_token_ms": 2.0784905660377357,
+          "prompt_per_second": 481.1183732752361,
+          "predicted_n": 5,
+          "predicted_ms": 213.59,
+          "predicted_per_token_ms": 53.3975,
+          "predicted_per_second": 18.72746851444356
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":2401,\"items\":3}",
+      "expected": "2401",
+      "answer": "2401",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "2401"
+            }
+          }
+        ],
+        "created": 1796368690,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-pTHs42KqYEuv0zDEjx3lvIdtM9nwldoD",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 110.51,
+          "prompt_per_token_ms": 2.085094339622642,
+          "prompt_per_second": 479.59460682291194,
+          "predicted_n": 5,
+          "predicted_ms": 209.024,
+          "predicted_per_token_ms": 52.256,
+          "predicted_per_second": 19.13655848132272
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":8997,\"items\":3}",
+      "expected": "8997",
+      "answer": "8997",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "8997"
+            }
+          }
+        ],
+        "created": 1796368691,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-C7GfgCFouEFC2rnnmF0bnIHs9sPzS8gS",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 111.738,
+          "prompt_per_token_ms": 2.108264150943396,
+          "prompt_per_second": 474.323864755052,
+          "predicted_n": 5,
+          "predicted_ms": 212.232,
+          "predicted_per_token_ms": 53.058,
+          "predicted_per_second": 18.847299182027214
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":9737,\"items\":3}",
+      "expected": "9737",
+      "answer": "9737",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "9737"
+            }
+          }
+        ],
+        "created": 1796368691,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-HMuVyiKnTLKTEHOF5U3ERkiWeW7P7gyQ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 109.796,
+          "prompt_per_token_ms": 2.071622641509434,
+          "prompt_per_second": 482.71339575212204,
+          "predicted_n": 5,
+          "predicted_ms": 216.296,
+          "predicted_per_token_ms": 54.074,
+          "predicted_per_second": 18.49317601804934
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":1106,\"items\":3}",
+      "expected": "1106",
+      "answer": "1106",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1106"
+            }
+          }
+        ],
+        "created": 1796368691,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-uSO7byjojQtREEOo8FvsbtUubO50EB4j",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 108.28,
+          "prompt_per_token_ms": 2.0430188679245282,
+          "prompt_per_second": 489.47173993350566,
+          "predicted_n": 5,
+          "predicted_ms": 213.636,
+          "predicted_per_token_ms": 53.409,
+          "predicted_per_second": 18.72343612499766
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":7785,\"items\":3}",
+      "expected": "7785",
+      "answer": "7785",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "7785"
+            }
+          }
+        ],
+        "created": 1796368692,
+        "model": "/Users/purudewan/Documents/IIT-B/3-HPC/models/qwen2.5-1.5b-instruct-fp16.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-lOExX5ZL8sSEiXxAKsGJwokai99yCMHu",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 110.103,
+          "prompt_per_token_ms": 2.0774150943396226,
+          "prompt_per_second": 481.3674468452268,
+          "predicted_n": 5,
+          "predicted_ms": 212.619,
+          "predicted_per_token_ms": 53.15475,
+          "predicted_per_second": 18.812994135049077
+        }
+      }
+    }
+  ],
+  "scope": "Small exact-match sanity suite, not broad quality equivalence."
+}

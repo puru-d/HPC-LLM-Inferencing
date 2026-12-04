@@ -15,15 +15,26 @@ def main():
     checks = json.loads(audit.read_text())
     if checks['errors']:
         raise SystemExit('Measurement audit failed.')
+    latest = ROOT / 'experiments/latest.json'
+    if latest.exists():
+        run_dir = ROOT / json.loads(latest.read_text())['run_directory']
+        run = json.loads((run_dir / 'run.json').read_text())
+        stepwise_audit = ROOT / 'output/stepwise' / run['run_id'] / 'audit.json'
+        if run['status'] != 'complete' or not stepwise_audit.exists():
+            raise SystemExit('Finish and analyse the latest stepwise run before packaging it.')
+        if json.loads(stepwise_audit.read_text())['errors']:
+            raise SystemExit('Stepwise audit failed.')
     target = ROOT / 'output/HPC_LLM_Study_Submission.zip'
-    roots = ['scripts', 'tests', 'docs', 'licenses', 'data', 'results', 'logs', 'output/figures']
+    roots = ['scripts', 'tests', 'docs', 'licenses', 'data', 'results', 'logs',
+             'output/figures', 'experiments', 'output/stepwise']
     files = [ROOT / name for name in ['README.md', 'requirements-analysis.txt',
                                       'requirements-analysis-lock.txt', '.gitignore']]
     for directory in roots:
         path = ROOT / directory
         if path.exists():
             files.extend(p for p in path.rglob('*') if p.is_file()
-                         and '__pycache__' not in p.parts and p.suffix not in ['.pyc', '.gguf'])
+                         and p.name != '.DS_Store' and '__pycache__' not in p.parts
+                         and p.suffix not in ['.pyc', '.gguf', '.zip', '.tmp'])
     files.extend(ROOT / 'output' / name for name in ['HPC_LLM_Inference_Report.pdf',
                  'summary.csv', 'runs.csv', 'requests.csv', 'summary.json', 'audit.json',
                  'capacity_validation.json'])

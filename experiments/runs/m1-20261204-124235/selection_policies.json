@@ -1,0 +1,7 @@
+{
+  "written_at": "2026-12-04T12:48:26.588411+05:30",
+  "quantization": "Equal-weight geometric mean of short/long output-throughput ratios, subject to no loss on the baseline sanity suite.",
+  "batching": "Equal-weight geometric mean of short/long output-throughput ratios at four clients, subject to no loss on the baseline sanity suite.",
+  "cache": "Lower mean median TTFT for long shared inputs, subject to no loss on the baseline sanity suite; report the unrelated-input control separately.",
+  "note": "These clarify the existing selection branches in provenance/stepwise.py; they do not change the runner decisions. The generic cache experiment selection_objective label will be corrected using this pre-cache declaration."
+}

@@ -1,0 +1,101 @@
+{
+  "stage_id": "B1_four_slots",
+  "experiment": "batching",
+  "written_at": "2026-12-04T13:03:28.695013+05:30",
+  "kind": "one_change",
+  "hypothesis": "Admitting four active sequences may reduce queueing and increase total throughput, while each user may receive tokens more slowly.",
+  "evidence_before_change": {
+    "previous_stage": "B0_one_slot",
+    "workloads": {
+      "long_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 16.779319978224738,
+        "output_tps_sd": 0.3311162988849706,
+        "ttft_median_ms": 13699.878021000019,
+        "ttft_median_ms_sd": 292.2303098618929,
+        "tpot_median_ms": 24.23595734391468,
+        "tpot_median_ms_sd": 0.7780766582183495,
+        "latency_median_ms": 15226.133972333326,
+        "latency_median_ms_sd": 344.33582906603795,
+        "peak_rss_mib": 1422.4791666666667,
+        "peak_rss_mib_sd": 0.06314768569261532,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 2286.10975,
+        "engine_decode_mean_ms": 1528.26025,
+        "requests_processing_max": 1.0,
+        "requests_deferred_max": 3.0,
+        "queue_samples": 137,
+        "swapins_mib": 26.083333333333332,
+        "swapouts_mib": 0.0
+      },
+      "short_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 35.768864423057444,
+        "output_tps_sd": 1.3434975402639935,
+        "ttft_median_ms": 5656.9305831667025,
+        "ttft_median_ms_sd": 226.49032848337202,
+        "tpot_median_ms": 24.056976854496867,
+        "tpot_median_ms_sd": 0.9398107335122092,
+        "latency_median_ms": 7174.804611166697,
+        "latency_median_ms_sd": 283.41179517270416,
+        "peak_rss_mib": 1422.0052083333333,
+        "peak_rss_mib_sd": 0.8182389467376466,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 278.9181388888889,
+        "engine_decode_mean_ms": 1511.3629166666667,
+        "requests_processing_max": 1.0,
+        "requests_deferred_max": 3.0,
+        "queue_samples": 65,
+        "swapins_mib": 5.817708333333333,
+        "swapouts_mib": 0.0
+      }
+    },
+    "profile": {
+      "tool": "macOS sample",
+      "sample_seconds": 5,
+      "exit_code": 0,
+      "output": "Sampling process 94489 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 94489 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-124235/02_batching/B0_one_slot/profile/cpu_sample.txt\n",
+      "workload": "long_unique",
+      "main_thread_samples": 2903,
+      "metal_wait_samples": 1807,
+      "performance_source": "profile/B0_one_slot_profile_c4_r0.json",
+      "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+    },
+    "source_directory": "experiments/runs/m1-20261204-124235/02_batching/B0_one_slot"
+  },
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": false
+  },
+  "changed_fields": {
+    "slots": {
+      "before": 1,
+      "after": 4
+    }
+  },
+  "fixed": {
+    "context_tokens": 8192,
+    "kv_precision": "f16",
+    "cpu_threads": 4,
+    "batch_tokens": 512,
+    "microbatch_tokens": 128,
+    "flash_attention": "on",
+    "external_prompt_cache_mib": 0,
+    "temperature": 0,
+    "seed": 42
+  },
+  "clients": 4,
+  "workloads": [
+    "short_unique",
+    "long_unique"
+  ],
+  "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+  "output_tokens": 64,
+  "repeats": 3,
+  "observation": "Previous long-input results: 16.78 output tok/s; median TTFT 13699.9 ms; mean engine prompt 2286.1 ms and generation 1528.3 ms; sampled queue maximum 3.0; mean logical swap-in volume 26.083333333333332 MiB/run. The prior CPU profile is linked above; these observations motivate a test, not a claim of measured GPU bandwidth."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "03_cache",
+  "title": "Prefix reuse",
+  "clients": 4,
+  "workloads": [
+    "long_unique",
+    "long_shared"
+  ],
+  "change": "cache_prompt",
+  "boundary": "Carry forward selected weights and slots. Establish a NEW baseline including shared prefixes; the unrelated-input control remains.",
+  "name": "cache",
+  "baseline_config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": false
+  },
+  "selection_objective": "Lower mean median TTFT for long shared inputs, subject to no loss on the baseline sanity suite; report the unrelated-input control separately.",
+  "declared_before_baseline": "2026-12-04T13:08:46.782030+05:30",
+  "selection_objective_original_label": "Equal-weight geometric mean of output-throughput ratios, with no loss on the fixed sanity suite. Point-estimate selection does not establish significance or an SLO.",
+  "selection_objective_label_corrected_at": "2026-12-04T13:08:52.368138+05:30",
+  "selection_objective_source": "selection_policies.json, recorded before the cache experiment; the original runner already used the TTFT decision branch."
+}

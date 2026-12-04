@@ -1,0 +1,101 @@
+{
+  "stage_id": "A1_q8",
+  "experiment": "quantization",
+  "written_at": "2026-12-04T12:48:45.615867+05:30",
+  "kind": "one_change",
+  "hypothesis": "Reducing weight bytes may reduce memory pressure and generation time. Compare with the recorded FP16 profile and paging counters; check quality.",
+  "evidence_before_change": {
+    "previous_stage": "A0_fp16",
+    "workloads": {
+      "long_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 12.86654956740568,
+        "output_tps_sd": 0.07882919132638488,
+        "ttft_median_ms": 1580.7469858333327,
+        "ttft_median_ms_sd": 1.2933244353416733,
+        "tpot_median_ms": 53.61389429100525,
+        "tpot_median_ms_sd": 0.2869552629208702,
+        "latency_median_ms": 4960.400319333331,
+        "latency_median_ms_sd": 19.86019591985995,
+        "peak_rss_mib": 251.10416666666666,
+        "peak_rss_mib_sd": 0.1417776832168354,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 1579.9416111111111,
+        "engine_decode_mean_ms": 3389.40875,
+        "requests_processing_max": 1.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 177,
+        "swapins_mib": 127.13541666666667,
+        "swapouts_mib": 100.04166666666667
+      },
+      "short_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 17.96728269906011,
+        "output_tps_sd": 0.17313248625934496,
+        "ttft_median_ms": 201.84176366666642,
+        "ttft_median_ms_sd": 1.201694155978985,
+        "tpot_median_ms": 53.23280974338637,
+        "tpot_median_ms_sd": 0.5472523982635561,
+        "latency_median_ms": 3557.6461948333294,
+        "latency_median_ms_sd": 37.24770131285693,
+        "peak_rss_mib": 251.98958333333334,
+        "peak_rss_mib_sd": 2.9035745974071916,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 200.08277777777778,
+        "engine_decode_mean_ms": 3358.771388888889,
+        "requests_processing_max": 1.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 127,
+        "swapins_mib": 84.16666666666667,
+        "swapouts_mib": 78.75
+      }
+    },
+    "profile": {
+      "tool": "macOS sample",
+      "sample_seconds": 5,
+      "exit_code": 0,
+      "output": "Sampling process 92961 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 92961 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-124235/01_quantization/A0_fp16/profile/cpu_sample.txt\n",
+      "workload": "long_unique",
+      "main_thread_samples": 2979,
+      "metal_wait_samples": 2113,
+      "performance_source": "profile/A0_fp16_profile_c1_r0.json",
+      "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+    },
+    "source_directory": "experiments/runs/m1-20261204-124235/01_quantization/A0_fp16"
+  },
+  "config": {
+    "precision": "q8_0",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "changed_fields": {
+    "precision": {
+      "before": "fp16",
+      "after": "q8_0"
+    }
+  },
+  "fixed": {
+    "context_tokens": 8192,
+    "kv_precision": "f16",
+    "cpu_threads": 4,
+    "batch_tokens": 512,
+    "microbatch_tokens": 128,
+    "flash_attention": "on",
+    "external_prompt_cache_mib": 0,
+    "temperature": 0,
+    "seed": 42
+  },
+  "clients": 1,
+  "workloads": [
+    "short_unique",
+    "long_unique"
+  ],
+  "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+  "output_tokens": 64,
+  "repeats": 3,
+  "observation": "Previous long-input results: 12.87 output tok/s; median TTFT 1580.7 ms; mean engine prompt 1579.9 ms and generation 3389.4 ms; sampled queue maximum 0.0; mean logical swap-in volume 127.13541666666667 MiB/run. The prior CPU profile is linked above; these observations motivate a test, not a claim of measured GPU bandwidth."
+}

@@ -1,0 +1,101 @@
+{
+  "stage_id": "C1_reuse_on",
+  "experiment": "cache",
+  "written_at": "2026-12-04T13:14:21.876800+05:30",
+  "kind": "one_change",
+  "hypothesis": "Reusing the shared prefix may reduce prefill and TTFT. The unrelated-input control should have little reusable work; decoding remains necessary.",
+  "evidence_before_change": {
+    "previous_stage": "C0_reuse_off",
+    "workloads": {
+      "long_shared": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 19.386496810280015,
+        "output_tps_sd": 0.07538952569489436,
+        "ttft_median_ms": 4141.782291499983,
+        "ttft_median_ms_sd": 44.38983783455837,
+        "tpot_median_ms": 145.30495612963014,
+        "tpot_median_ms_sd": 0.8438088601947299,
+        "latency_median_ms": 13352.44775683331,
+        "latency_median_ms_sd": 113.31893808639093,
+        "peak_rss_mib": 1214.0052083333333,
+        "peak_rss_mib_sd": 22.593341181755484,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 3279.5315555555553,
+        "engine_decode_mean_ms": 8183.105611111111,
+        "requests_processing_max": 4.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 118,
+        "swapins_mib": 2.1302083333333335,
+        "swapouts_mib": 0.0
+      },
+      "long_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 19.350927436043985,
+        "output_tps_sd": 0.16022651871660934,
+        "ttft_median_ms": 4111.184527833302,
+        "ttft_median_ms_sd": 30.164587372180108,
+        "tpot_median_ms": 145.8215282142852,
+        "tpot_median_ms_sd": 1.228398728195391,
+        "latency_median_ms": 13291.919423666626,
+        "latency_median_ms_sd": 54.99941848158255,
+        "peak_rss_mib": 1259.6458333333333,
+        "peak_rss_mib_sd": 103.34107256384478,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 3286.3668333333335,
+        "engine_decode_mean_ms": 8189.350138888889,
+        "requests_processing_max": 4.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 118,
+        "swapins_mib": 3.2083333333333335,
+        "swapouts_mib": 0.0
+      }
+    },
+    "profile": {
+      "tool": "macOS sample",
+      "sample_seconds": 5,
+      "exit_code": 0,
+      "output": "Sampling process 95401 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 95401 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-124235/03_cache/C0_reuse_off/profile/cpu_sample.txt\n",
+      "workload": "long_shared",
+      "main_thread_samples": 2880,
+      "metal_wait_samples": 2277,
+      "performance_source": "profile/C0_reuse_off_profile_c4_r0.json",
+      "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+    },
+    "source_directory": "experiments/runs/m1-20261204-124235/03_cache/C0_reuse_off"
+  },
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": true
+  },
+  "changed_fields": {
+    "cache_prompt": {
+      "before": false,
+      "after": true
+    }
+  },
+  "fixed": {
+    "context_tokens": 8192,
+    "kv_precision": "f16",
+    "cpu_threads": 4,
+    "batch_tokens": 512,
+    "microbatch_tokens": 128,
+    "flash_attention": "on",
+    "external_prompt_cache_mib": 0,
+    "temperature": 0,
+    "seed": 42
+  },
+  "clients": 4,
+  "workloads": [
+    "long_unique",
+    "long_shared"
+  ],
+  "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+  "output_tokens": 64,
+  "repeats": 3,
+  "observation": "Previous long-input results: 19.39 output tok/s; median TTFT 4141.8 ms; mean engine prompt 3279.5 ms and generation 8183.1 ms; sampled queue maximum 0.0; mean logical swap-in volume 2.1302083333333335 MiB/run. The prior CPU profile is linked above; these observations motivate a test, not a claim of measured GPU bandwidth."
+}

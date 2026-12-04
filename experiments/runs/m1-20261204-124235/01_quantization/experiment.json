@@ -1,0 +1,19 @@
+{
+  "id": "01_quantization",
+  "title": "Weight precision",
+  "clients": 1,
+  "workloads": [
+    "short_unique",
+    "long_unique"
+  ],
+  "change": "precision",
+  "boundary": "One client; unrelated 128- and 1024-token inputs. This is the initial baseline.",
+  "name": "quantization",
+  "baseline_config": {
+    "precision": "fp16",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "selection_objective": "Equal-weight geometric mean of output-throughput ratios, with no loss on the fixed sanity suite. Point-estimate selection does not establish significance or an SLO.",
+  "declared_before_baseline": "2026-12-04T12:42:40.392323+05:30"
+}

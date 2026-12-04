@@ -1,0 +1,31 @@
+{
+  "selected_stage": "A2_q4",
+  "selected_config": {
+    "precision": "q4_k_m",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "reason": "Choose the highest declared throughput score among quality-eligible stages. Report all per-workload latency tradeoffs and run variation; this is not a universal optimum.",
+  "scores": [
+    {
+      "stage_id": "A0_fp16",
+      "throughput_score": 1.0,
+      "quality_eligible": true,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "A1_q8",
+      "throughput_score": 1.374048762049978,
+      "quality_eligible": true,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "A2_q4",
+      "throughput_score": 1.6577579565261757,
+      "quality_eligible": true,
+      "quality_correct": 40
+    }
+  ],
+  "written_at": "2026-12-04T12:57:21.267035+05:30",
+  "next_step": "Carry selected weights into a NEW four-client baseline."
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "descriptive label correction",
+  "before_cache_candidate": true,
+  "field": "cache experiment selection_objective",
+  "original": "Equal-weight geometric mean of output-throughput ratios, with no loss on the fixed sanity suite. Point-estimate selection does not establish significance or an SLO.",
+  "corrected": "Lower mean median TTFT for long shared inputs, subject to no loss on the baseline sanity suite; report the unrelated-input control separately.",
+  "reason": "Correct inherited throughput description; no settings, selection code, or measurements changed. The explicit TTFT policy was recorded before this experiment."
+}

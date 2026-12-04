@@ -4,7 +4,27 @@ HPC Capstone Project 2. A controlled serving study of quantisation, continuous b
 
 The research question is: **How do quantisation, batching and cache reuse affect LLM serving under limited memory, and which configuration works best for different workloads?**
 
-## Deliverables
+## Start here for the stepwise study
+
+The current experiment flow follows **baseline -> profile -> hypothesis -> one change -> re-measure -> decision**. It separates weight precision, concurrent serving and prefix reuse into three bounded experiments. Each has its own baseline and matched workloads, with gains and degradations retained. The original broad study and its report remain available below.
+
+Read [the stepwise guide](docs/STEPWISE_GUIDE.md) for the boundaries, code flow and commands. Fresh runs are stored under `experiments/runs/`; their journals, comparison CSVs, plots and reports are generated under `output/stepwise/`. `experiments/latest.json` points to the latest completed run. The runner currently targets Apple Silicon macOS; Windows execution will be set up separately.
+
+```sh
+/usr/bin/python3 scripts/stepwise.py plan
+/usr/bin/python3 scripts/stepwise.py run
+MPLCONFIGDIR="$PWD/tmp/matplotlib" .venv/bin/python scripts/stepwise_report.py
+```
+
+Latest complete M1 run (4 December 2026):
+
+- [Experiment journal with hypotheses and decisions](output/stepwise/m1-20261204-124235/EXPERIMENT_JOURNAL.md)
+- [Stepwise report PDF](output/stepwise/m1-20261204-124235/HPC_LLM_Stepwise_Report.pdf)
+- [Signed before/after comparisons](output/stepwise/m1-20261204-124235/comparisons.csv)
+- [Absolute stage measurements](output/stepwise/m1-20261204-124235/stages.csv)
+- [Raw stage results and profiles](experiments/runs/m1-20261204-124235)
+
+## Original broad study deliverables
 
 - `output/HPC_LLM_Inference_Report.pdf`: methods, results, interpretation and limitations.
 - `output/figures/`: PNG and SVG figures suitable for presentation or a report.

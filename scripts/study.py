@@ -117,10 +117,34 @@ def stream_request(payload):
         conn.close()
 
 
+def server_metrics():
+    """Read queue gauges without interpreting them as GPU utilisation."""
+    conn = http.client.HTTPConnection('127.0.0.1', PORT, timeout=2)
+    wanted = {'llamacpp:requests_processing', 'llamacpp:requests_deferred',
+              'llamacpp:n_busy_slots_per_decode'}
+    try:
+        conn.request('GET', '/metrics')
+        response = conn.getresponse()
+        body = response.read().decode()
+        if response.status != 200:
+            raise RuntimeError('Metrics HTTP %d' % response.status)
+        values = {}
+        for line in body.splitlines():
+            if line.startswith('#'):
+                continue
+            parts = line.split()
+            if len(parts) >= 2 and parts[0] in wanted:
+                values[parts[0].split(':', 1)[1]] = float(parts[1])
+        return values
+    finally:
+        conn.close()
+
+
 class Monitor:
     """RSS and system VM snapshots. RSS is not unique physical GPU memory."""
-    def __init__(self, pid):
+    def __init__(self, pid, collect_metrics=False):
         self.pid, self.samples = pid, []
+        self.collect_metrics = collect_metrics
         self.stop_event = threading.Event()
 
     def poll(self):
@@ -134,6 +158,11 @@ class Monitor:
                     rec.update(rss_mib=int(parts[0]) / 1024, cpu_percent=float(parts[1]))
             except Exception as e:
                 rec['error'] = str(e)
+            if self.collect_metrics:
+                try:
+                    rec['server_metrics'] = server_metrics()
+                except Exception as e:
+                    rec['metrics_error'] = str(e)
             self.samples.append(rec)
             self.stop_event.wait(1)
 
@@ -158,7 +187,7 @@ class Monitor:
 
 
 @contextlib.contextmanager
-def server(q, slots, label, ctx=8192, kv='f16'):
+def server(q, slots, label, ctx=8192, kv='f16', log_dir=None, verbose=False):
     expected = json.loads((ROOT / 'data/model_manifest.json').read_text())[FILES[q].name]
     if FILES[q].stat().st_size != expected['size']:
         raise RuntimeError('Model download is incomplete: ' + str(FILES[q]))
@@ -168,10 +197,10 @@ def server(q, slots, label, ctx=8192, kv='f16'):
             '-c', str(ctx), '-np', str(slots), '-b', '512', '-ub', '128',
             '--cont-batching', '--cache-ram', '0', '--metrics', '--slots',
             '--no-context-shift', '-ctk', kv, '-ctv', kv, '--flash-attn', 'on']
-    if label.startswith(('capacity_', 'profile')):
+    if verbose or label.startswith(('capacity_', 'profile')):
         args += ['-lv', '4']
-    logpath = ROOT / 'logs' / (label + '.log')
-    logpath.parent.mkdir(exist_ok=True)
+    logpath = (Path(log_dir) if log_dir is not None else ROOT / 'logs') / (label + '.log')
+    logpath.parent.mkdir(parents=True, exist_ok=True)
     with socket.socket() as sock:
         if sock.connect_ex(('127.0.0.1', PORT)) == 0:
             raise RuntimeError('Port %d is occupied; will not stop someone else\'s server' % PORT)
@@ -232,7 +261,8 @@ def prepare_workloads(n=12):
     return workloads
 
 
-def run_cell(meta, label, prompts, concurrency, cache, repeat, output=64):
+def run_cell(meta, label, prompts, concurrency, cache, repeat, output=64,
+             result_dir=None, collect_server_metrics=False):
     payloads = [dict(prompt=p, n_predict=output, temperature=0, seed=42,
                      ignore_eos=True, cache_prompt=cache, return_tokens=True)
                 for p in prompts]
@@ -241,7 +271,7 @@ def run_cell(meta, label, prompts, concurrency, cache, repeat, output=64):
         for p in payloads:
             p['id_slot'] = 0
     before = api('/slots')
-    with Monitor(meta['pid']) as mon:
+    with Monitor(meta['pid'], collect_metrics=collect_server_metrics) as mon:
         begin = time.perf_counter()
         with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
             rows = list(pool.map(stream_request, payloads))
@@ -271,7 +301,8 @@ def run_cell(meta, label, prompts, concurrency, cache, repeat, output=64):
               'timestamp_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'summary': summary, 'requests': rows, 'monitor': mon.result(),
               'slots_before': before, 'slots_after': api('/slots')}
-    path = ROOT / 'results' / ('%s_c%d_r%d.json' % (label, concurrency, repeat))
+    directory = Path(result_dir) if result_dir is not None else ROOT / 'results'
+    path = directory / ('%s_c%d_r%d.json' % (label, concurrency, repeat))
     dump(path, result)
     print('%s c%d r%d: %.2f output tok/s; median TTFT %.1f ms; failures %d' %
           (label, concurrency, repeat, summary['output_tps'],
@@ -293,7 +324,7 @@ def warmup():
     return r
 
 
-def hardware():
+def hardware(output_path=None):
     data = {'platform': platform.platform(), 'client_python': platform.python_version(),
             'model_repository': 'Qwen/Qwen2.5-1.5B-Instruct-GGUF', 'model_revision': MODEL_REV,
             'engine_release': 'b12893', 'engine_commit': '103b19e9ffff215509c9066a128dfea86cf68069',
@@ -307,7 +338,7 @@ def hardware():
         if 'output' in c:
             c['output'] = '\n'.join(l for l in c['output'].splitlines()
                                      if not any(k in l for k in ['Serial Number', 'Hardware UUID', 'UDID']))
-    dump(ROOT / 'data/hardware.json', data)
+    dump(output_path if output_path is not None else ROOT / 'data/hardware.json', data)
 
 
 def pilot():

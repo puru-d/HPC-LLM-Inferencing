@@ -1,0 +1,194 @@
+{
+  "stage_id": "A2_q4",
+  "experiment": "quantization",
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "directory": "experiments/runs/m1-20261204-124235/01_quantization/A2_q4",
+  "hypothesis": {
+    "stage_id": "A2_q4",
+    "experiment": "quantization",
+    "written_at": "2026-12-04T12:53:21.002949+05:30",
+    "kind": "one_change",
+    "hypothesis": "Further reducing weight bytes may improve throughput beyond Q8. Kernel overhead or quality changes could offset the saving.",
+    "evidence_before_change": {
+      "previous_stage": "A1_q8",
+      "workloads": {
+        "long_unique": {
+          "repeats": 3,
+          "requests": 36,
+          "output_tps": 15.978177373734988,
+          "output_tps_sd": 0.10761980508864402,
+          "ttft_median_ms": 2002.4936599999894,
+          "ttft_median_ms_sd": 8.507663304475772,
+          "tpot_median_ms": 31.61124680423275,
+          "tpot_median_ms_sd": 0.15960650896505116,
+          "latency_median_ms": 3999.863882000009,
+          "latency_median_ms_sd": 17.694313789315338,
+          "peak_rss_mib": 1793.5260416666667,
+          "peak_rss_mib_sd": 0.009021097956087902,
+          "mean_reused_prompt_tokens": 0,
+          "mean_reused_prompt_tokens_sd": 0.0,
+          "engine_prompt_mean_ms": 2007.1387777777777,
+          "engine_decode_mean_ms": 1994.6822222222222,
+          "requests_processing_max": 1.0,
+          "requests_deferred_max": 0.0,
+          "queue_samples": 143,
+          "swapins_mib": 11.401041666666666,
+          "swapouts_mib": 0.0
+        },
+        "short_unique": {
+          "repeats": 3,
+          "requests": 36,
+          "output_tps": 27.316279698662257,
+          "output_tps_sd": 2.5060932609359376,
+          "ttft_median_ms": 238.87567350002806,
+          "ttft_median_ms_sd": 2.6363761139488435,
+          "tpot_median_ms": 32.590968917989336,
+          "tpot_median_ms_sd": 1.8450639017924981,
+          "latency_median_ms": 2287.647187500028,
+          "latency_median_ms_sd": 112.47655132619555,
+          "peak_rss_mib": 1887.078125,
+          "peak_rss_mib_sd": 162.84030772604336,
+          "mean_reused_prompt_tokens": 0,
+          "mean_reused_prompt_tokens_sd": 0.0,
+          "engine_prompt_mean_ms": 235.7251388888889,
+          "engine_decode_mean_ms": 2117.572777777778,
+          "requests_processing_max": 1.0,
+          "requests_deferred_max": 0.0,
+          "queue_samples": 85,
+          "swapins_mib": 75.86458333333333,
+          "swapouts_mib": 0.0
+        }
+      },
+      "profile": {
+        "tool": "macOS sample",
+        "sample_seconds": 5,
+        "exit_code": 0,
+        "output": "Sampling process 93467 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 93467 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-124235/01_quantization/A1_q8/profile/cpu_sample.txt\n",
+        "workload": "long_unique",
+        "main_thread_samples": 2919,
+        "metal_wait_samples": 1554,
+        "performance_source": "profile/A1_q8_profile_c1_r0.json",
+        "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+      },
+      "source_directory": "experiments/runs/m1-20261204-124235/01_quantization/A1_q8"
+    },
+    "config": {
+      "precision": "q4_k_m",
+      "slots": 1,
+      "cache_prompt": false
+    },
+    "changed_fields": {
+      "precision": {
+        "before": "q8_0",
+        "after": "q4_k_m"
+      }
+    },
+    "fixed": {
+      "context_tokens": 8192,
+      "kv_precision": "f16",
+      "cpu_threads": 4,
+      "batch_tokens": 512,
+      "microbatch_tokens": 128,
+      "flash_attention": "on",
+      "external_prompt_cache_mib": 0,
+      "temperature": 0,
+      "seed": 42
+    },
+    "clients": 1,
+    "workloads": [
+      "short_unique",
+      "long_unique"
+    ],
+    "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+    "output_tokens": 64,
+    "repeats": 3,
+    "observation": "Previous long-input results: 15.98 output tok/s; median TTFT 2002.5 ms; mean engine prompt 2007.1 ms and generation 1994.7 ms; sampled queue maximum 0.0; mean logical swap-in volume 11.401041666666666 MiB/run. The prior CPU profile is linked above; these observations motivate a test, not a claim of measured GPU bandwidth."
+  },
+  "workloads": {
+    "long_unique": {
+      "repeats": 3,
+      "requests": 36,
+      "output_tps": 17.19872008337888,
+      "output_tps_sd": 0.08168872171571588,
+      "ttft_median_ms": 2233.7119375000043,
+      "ttft_median_ms_sd": 10.973607966711995,
+      "tpot_median_ms": 23.532774798942075,
+      "tpot_median_ms_sd": 0.0733971526596198,
+      "latency_median_ms": 3719.0458196666896,
+      "latency_median_ms_sd": 15.021659805974306,
+      "peak_rss_mib": 1339.515625,
+      "peak_rss_mib_sd": 0.027063293868263706,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0.0,
+      "engine_prompt_mean_ms": 2233.379138888889,
+      "engine_decode_mean_ms": 1484.2363055555556,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 0.0,
+      "queue_samples": 132,
+      "swapins_mib": 5.859375,
+      "swapouts_mib": 0.0
+    },
+    "short_unique": {
+      "repeats": 3,
+      "requests": 36,
+      "output_tps": 36.93946594720213,
+      "output_tps_sd": 0.13709389859279147,
+      "ttft_median_ms": 269.61001383330085,
+      "ttft_median_ms_sd": 1.2801183703470962,
+      "tpot_median_ms": 23.226219137566456,
+      "tpot_median_ms_sd": 0.08363433094543696,
+      "latency_median_ms": 1733.6590415000235,
+      "latency_median_ms_sd": 7.283978309748939,
+      "peak_rss_mib": 1338.9375,
+      "peak_rss_mib_sd": 0.671875,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0.0,
+      "engine_prompt_mean_ms": 266.64736111111114,
+      "engine_decode_mean_ms": 1463.3956944444444,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 0.0,
+      "queue_samples": 63,
+      "swapins_mib": 4.661458333333333,
+      "swapouts_mib": 0.0
+    }
+  },
+  "profile": {
+    "tool": "macOS sample",
+    "sample_seconds": 5,
+    "exit_code": 0,
+    "output": "Sampling process 93967 for 5 seconds with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 93967 written to file /Users/purudewan/Documents/IIT-B/3-HPC/experiments/runs/m1-20261204-124235/01_quantization/A2_q4/profile/cpu_sample.txt\n",
+    "workload": "long_unique",
+    "main_thread_samples": 2891,
+    "metal_wait_samples": 1854,
+    "performance_source": "profile/A2_q4_profile_c1_r0.json",
+    "interpretation": "Stack samples locate CPU-side waits; they do not measure GPU occupancy or bandwidth. Profiling requests are excluded from benchmark summaries."
+  },
+  "quality_correct": 40,
+  "quality_total": 40,
+  "thermal_before": {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "code": 0,
+    "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+  },
+  "thermal_after": {
+    "command": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "code": 0,
+    "output": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n"
+  },
+  "completed_at": "2026-12-04T12:57:21.264886+05:30",
+  "requests": 72,
+  "weight_file_bytes": 1117320736,
+  "excluded_profile_requests": 6
+}
