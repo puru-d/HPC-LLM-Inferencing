@@ -1,6 +1,6 @@
 # Prefill, decode and the one/two/four-slot follow-up
 
-The final report combines the main three experiments, their saved one-client phase timings, an Amdahl illustration and a fresh serving-slot comparison. It is a single nine-page PDF; raw measurements from the main study and follow-up remain separate.
+The final report combines the main three experiments, their saved one-client phase timings, an Amdahl illustration and a fresh serving-slot comparison. It is a single eleven-page cross-platform PDF; the Mac and Windows main/follow-up measurements remain separate.
 
 ## Where did 1.58 seconds and 3.39 seconds come from?
 
@@ -20,7 +20,7 @@ Mean prompt processing = 1579.941611... ms / 1000 = 1.579942 s
 Mean generation        = 3389.408750... ms / 1000 = 3.389409 s
 ```
 
-The aggregates were already saved under `workloads.long_unique.engine_prompt_mean_ms` and `engine_decode_mean_ms` in [the FP16 stage summary](../experiments/runs/m1-20261204-124235/01_quantization/A0_fp16/stage_summary.json). They appear on page 5 of the final report, in the profiling table. `stepwise.summarise()` computes them; `build_report.phase_evidence()` independently recomputes them from raw requests for the phase chart.
+The aggregates were already saved under `workloads.long_unique.engine_prompt_mean_ms` and `engine_decode_mean_ms` in [the FP16 stage summary](../experiments/runs/m1-20261204-124235/01_quantization/A0_fp16/stage_summary.json). They appear on page 7 of the final report, in the phase analysis, and on page 9 in the profiling table. `stepwise.summarise()` computes them; `build_report.phase_data()` independently recomputes them from raw requests for the phase chart.
 
 Recompute them without starting the model:
 
@@ -44,7 +44,7 @@ PY
 | FP16, one slot, reuse off | 1.580 s | 3.389 s |
 | Q4_K_M, one slot, reuse off | 2.233 s | 1.484 s |
 
-Q4 improves generation but makes prompt processing slower. The larger engine-measured phase changes from generation to prompt processing. **An optimisation can shift the bottleneck rather than improve every part of inference.** This conclusion is specific to this model, hardware and 1024-input/64-output workload. It does not prove a hardware compute or bandwidth limit.
+On the Mac, Q4 improves generation but makes prompt processing slower. The larger engine-measured phase changes from generation to prompt processing. **An optimisation can shift the bottleneck rather than improve every part of inference.** Windows reduced both phase durations and also shifted the larger phase from decode to prefill. These conclusions are specific to the measured model, configurations and 1024-input/64-output workload. It does not prove a hardware compute or bandwidth limit.
 
 TTFT and engine prompt time are different measurements. TTFT starts before the client sends the request and ends when it receives the first token. It includes queueing, prompt processing and first-token delivery. TPOT measures subsequent streamed-token pacing. Engine timings come from the server; their sum is not exactly client-observed end-to-end latency. Concurrent requests have overlapping phase intervals, so we use the one-client experiment for the phase-sum chart.
 
@@ -77,7 +77,7 @@ Four was initially a manageable test point, not a measured optimum. The extensio
 
 All three slot counts fit the prompts. They share one model process and the same GPU. More clients are a different experiment from more slots.
 
-The slot sweep reruns both endpoints as well as two slots, with a separate quality sanity check and CPU stack sample at every stage. It repeats the initial one-slot reference once at the end. The old and fresh slot results are not pooled or compared as a speedup.
+The slot sweep reruns both endpoints as well as two slots, with a separate quality sanity check and platform diagnostic at every stage: Mac stack samples or Windows thread CPU-time deltas. It repeats the initial one-slot reference once at the end. The old and fresh slot results are not pooled or compared as a speedup.
 
 The predeclared selection objective remains equal-weight geometric throughput improvement across short and long workloads, subject to the small quality gate. TTFT, TPOT, queues, negative changes and reference drift remain visible. There is no predeclared winner and no universal optimum claim.
 
@@ -89,4 +89,4 @@ The predeclared selection objective remains equal-weight geometric throughput im
 MPLCONFIGDIR="$PWD/tmp/matplotlib" .venv/bin/python scripts/build_report.py
 ```
 
-The extension writes a journal, signed comparisons, absolute measurements, charts, audit, per-request phase CSV and exact source-file provenance under `output/stepwise/<slot-run-id>/`. `experiments/submission.json` links the original run, slot run, evidence and final PDF. The final PDF is `output/pdf/HPC_LLM_Inference_Report.pdf`.
+Per-run journals, signed comparisons, measurements and audits are under `output/stepwise/<run-id>/`. Consolidated comparisons, phase means and all 144 phase-source requests are under `output/analysis/`; combined charts are under `output/figures/`. `experiments/submission.json` links all four runs and the final report. The final PDF is `output/pdf/HPC_LLM_Inference_Report.pdf`.

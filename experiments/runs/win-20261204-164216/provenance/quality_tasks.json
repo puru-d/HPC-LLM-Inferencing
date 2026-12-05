@@ -1,0 +1,202 @@
+[
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 5 + 2.",
+    "expected": "7"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 17 + 20.",
+    "expected": "37"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 23 + 12.",
+    "expected": "35"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 12 + 14.",
+    "expected": "26"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 14 + 8.",
+    "expected": "22"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 23 + 11.",
+    "expected": "34"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 7 + 15.",
+    "expected": "22"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 2 + 3.",
+    "expected": "5"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 18 - 20.",
+    "expected": "-2"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 25 - 15.",
+    "expected": "10"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 8 - 16.",
+    "expected": "-8"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 4 - 17.",
+    "expected": "-13"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 5 - 4.",
+    "expected": "1"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 2 - 3.",
+    "expected": "-1"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 2 - 13.",
+    "expected": "-11"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 23 - 10.",
+    "expected": "13"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 27 * 13.",
+    "expected": "351"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 2 * 13.",
+    "expected": "26"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 28 * 6.",
+    "expected": "168"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 27 * 20.",
+    "expected": "540"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 22 * 18.",
+    "expected": "396"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 9 * 12.",
+    "expected": "108"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 29 * 5.",
+    "expected": "145"
+  },
+  {
+    "category": "arithmetic",
+    "prompt": "Calculate 8 * 4.",
+    "expected": "32"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of France?",
+    "expected": "Paris"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of Japan?",
+    "expected": "Tokyo"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of Italy?",
+    "expected": "Rome"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of India?",
+    "expected": "New Delhi"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of Spain?",
+    "expected": "Madrid"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of Germany?",
+    "expected": "Berlin"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of Canada?",
+    "expected": "Ottawa"
+  },
+  {
+    "category": "factual",
+    "prompt": "What is the capital of Australia?",
+    "expected": "Canberra"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":7769,\"items\":3}",
+    "expected": "7769"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":6766,\"items\":3}",
+    "expected": "6766"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":6970,\"items\":3}",
+    "expected": "6970"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":2401,\"items\":3}",
+    "expected": "2401"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":8997,\"items\":3}",
+    "expected": "8997"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":9737,\"items\":3}",
+    "expected": "9737"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":1106,\"items\":3}",
+    "expected": "1106"
+  },
+  {
+    "category": "extraction",
+    "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":7785,\"items\":3}",
+    "expected": "7785"
+  }
+]

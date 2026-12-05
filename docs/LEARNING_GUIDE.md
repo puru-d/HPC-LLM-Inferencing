@@ -12,7 +12,7 @@ stepwise.experiment()
      -> study.run_cell(): send the fixed workload through client workers
         -> study.stream_request(): timestamp streamed token IDs
      -> quality(): separate natural-language sanity check
-     -> profile(): separate CPU stack sample
+     -> profile(): separate platform diagnostic
      -> summarise(): save stage observations
   -> select a configuration under the declared objective
   -> recheck the original baseline once
@@ -61,3 +61,7 @@ For each comparison, identify its baseline, previous profile, hypothesis, single
 Reference rechecks reveal some drift. Three within-stage repetitions do not eliminate stage-order, thermal or background-load effects. The forty easy quality tasks do not establish broad answer-quality equivalence. Synthetic token arrays control lengths but do not represent all real conversations.
 
 The Amdahl illustration assumes only generation accelerates while prompt time remains fixed. Actual quantisation changed both phases. Its curve explains a partial-program limit; it is not a prediction of measured Q4 speedup. See [the phase and slot guide](PHASES_AND_SLOTS.md) for the arithmetic and raw timing paths.
+
+## Compare the platforms carefully
+
+The main and slot experiments were repeated on Windows Intel CPU + Iris Xe Vulkan, with 14/29 layers offloaded. Mac uses Metal with 29/29 offloaded. Inputs, weight manifests and declared settings match, while backend and execution split differ. Use the consolidated tables for observed whole-setup comparisons, and each platform's own baseline for technique gains. Different outcomes, such as the direction of TTFT under quantisation or the long-input slot-throughput peak, are part of the analysis. The final builder validates all four runs and recomputes their raw metrics before generating its tables.

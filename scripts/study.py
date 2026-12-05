@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Offline llama.cpp serving study. Python 3.8+, standard library only."""
+"""Shared local server lifecycle, streaming timing and resource collection."""
 import concurrent.futures
 import contextlib
 import datetime
+import functools
 import hashlib
 import http.client
 import json
@@ -10,6 +11,7 @@ import os
 from pathlib import Path
 import platform
 import random
+import re
 import socket
 import statistics
 import subprocess
@@ -18,6 +20,15 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / 'vendor/llama-b12893'
+WINDOWS = platform.system() == 'Windows'
+if WINDOWS:
+    ENGINE = ROOT / 'vendor/llama-b12893-win-vulkan'
+    try:
+        import psutil
+    except ImportError as error:
+        raise RuntimeError('Install Windows dependencies: python -m pip install -r requirements-windows.txt') from error
+SERVER = ENGINE / ('llama-server.exe' if WINDOWS else 'llama-server')
+WINDOWS_GPU_LAYERS = 14
 MODEL_REV = '91cad51170dc346986eccefdc2dd33a9da36ead9'
 PORT = 18765
 FILES = {q: ROOT / ('models/qwen2.5-1.5b-instruct-' + q + '.gguf')
@@ -37,6 +48,16 @@ def command(args, timeout=15):
         return {'command': args, 'code': p.returncode, 'output': p.stdout}
     except Exception as e:
         return {'command': args, 'error': str(e)}
+
+
+@functools.lru_cache(maxsize=1)
+def intel_vulkan_device():
+    listed = command([str(SERVER), '--list-devices'])
+    output = listed.get('output', '')
+    devices = re.findall(r'^\s*(Vulkan\d+):\s+(Intel[^\r\n]+)', output, re.M)
+    if listed.get('code') != 0 or len(devices) != 1:
+        raise RuntimeError('Expected one Intel Vulkan device: ' + str(listed))
+    return devices[0]
 
 
 def api(path, data=None, timeout=180):
@@ -150,11 +171,15 @@ class Monitor:
         while not self.stop_event.is_set():
             rec = {'time': time.time()}
             try:
-                p = subprocess.run(['/bin/ps', '-o', 'rss=,%cpu=', '-p', str(self.pid)],
-                                   capture_output=True, text=True, timeout=5)
-                parts = p.stdout.split()
-                if len(parts) == 2:
-                    rec.update(rss_mib=int(parts[0]) / 1024, cpu_percent=float(parts[1]))
+                if WINDOWS:
+                    rec.update(rss_mib=self.process.memory_info().rss / 2**20,
+                               cpu_percent=self.process.cpu_percent())
+                else:
+                    p = subprocess.run(['/bin/ps', '-o', 'rss=,%cpu=', '-p', str(self.pid)],
+                                       capture_output=True, text=True, timeout=5)
+                    parts = p.stdout.split()
+                    if len(parts) == 2:
+                        rec.update(rss_mib=int(parts[0]) / 1024, cpu_percent=float(parts[1]))
             except Exception as e:
                 rec['error'] = str(e)
             if self.collect_metrics:
@@ -166,8 +191,9 @@ class Monitor:
             self.stop_event.wait(1)
 
     def __enter__(self):
-        self.vm_before = command(['/usr/bin/vm_stat'])
-        self.swap_before = command(['/usr/sbin/sysctl', 'vm.swapusage'])
+        if WINDOWS:
+            self.process = psutil.Process(self.pid)
+        self.vm_before, self.swap_before = self.memory_snapshot()
         self.thread = threading.Thread(target=self.poll, daemon=True)
         self.thread.start()
         return self
@@ -175,8 +201,13 @@ class Monitor:
     def __exit__(self, *exc):
         self.stop_event.set()
         self.thread.join(timeout=6)
-        self.vm_after = command(['/usr/bin/vm_stat'])
-        self.swap_after = command(['/usr/sbin/sysctl', 'vm.swapusage'])
+        self.vm_after, self.swap_after = self.memory_snapshot()
+
+    def memory_snapshot(self):
+        if WINDOWS:
+            return (psutil.virtual_memory()._asdict(),
+                    {'used_bytes': psutil.swap_memory().used})
+        return command(['/usr/bin/vm_stat']), command(['/usr/sbin/sysctl', 'vm.swapusage'])
 
     def result(self):
         rss = [s['rss_mib'] for s in self.samples if 'rss_mib' in s]
@@ -191,11 +222,14 @@ def server(q, slots, label, ctx=8192, kv='f16', log_dir=None, verbose=False):
     if FILES[q].stat().st_size != expected['size']:
         raise RuntimeError('Model download is incomplete: ' + str(FILES[q]))
     # A fixed total KV budget makes slot-count comparisons interpretable.
-    args = [str(ENGINE / 'llama-server'), '-m', str(FILES[q]), '--host', '127.0.0.1',
-            '--port', str(PORT), '-ngl', '99', '-t', '4', '-tb', '4',
+    layers = WINDOWS_GPU_LAYERS if WINDOWS else 99
+    args = [str(SERVER), '-m', str(FILES[q]), '--host', '127.0.0.1',
+            '--port', str(PORT), '-ngl', str(layers), '-t', '4', '-tb', '4',
             '-c', str(ctx), '-np', str(slots), '-b', '512', '-ub', '128',
             '--cont-batching', '--cache-ram', '0', '--metrics', '--slots',
             '--no-context-shift', '-ctk', kv, '-ctv', kv, '--flash-attn', 'on']
+    if WINDOWS:
+        args += ['--device', intel_vulkan_device()[0]]
     if verbose or label.startswith(('capacity_', 'profile')):
         args += ['-lv', '4']
     logpath = (Path(log_dir) if log_dir is not None else ROOT / 'tmp/demo/logs') / (label + '.log')
@@ -217,6 +251,14 @@ def server(q, slots, label, ctx=8192, kv='f16', log_dir=None, verbose=False):
                     time.sleep(.4)
             else:
                 raise RuntimeError('Server startup timeout; see %s' % logpath)
+            if WINDOWS:
+                startup = logpath.read_text(encoding='utf-8', errors='replace')
+                if not re.search(r'using device Vulkan\d+ \(Intel', startup):
+                    raise RuntimeError('Intel Vulkan device could not be verified; see %s' % logpath)
+                if 'offloaded %d/29 layers to GPU' % layers not in startup:
+                    raise RuntimeError('Hybrid layer split could not be verified; see %s' % logpath)
+                if not re.search(r'flash_attn\s*= enabled', startup):
+                    raise RuntimeError('Flash Attention could not be verified; see %s' % logpath)
             yield {'pid': proc.pid, 'args': args, 'startup_s': time.perf_counter() - begin,
                    'log': str(logpath.relative_to(ROOT)), 'props': api('/props')}
         finally:
@@ -323,17 +365,32 @@ def hardware(output_path=None):
     data = {'platform': platform.platform(), 'client_python': platform.python_version(),
             'model_repository': 'Qwen/Qwen2.5-1.5B-Instruct-GGUF', 'model_revision': MODEL_REV,
             'engine_release': 'b12893', 'engine_commit': '103b19e9ffff215509c9066a128dfea86cf68069',
-            'commands': [command(c) for c in [
+            'commands': [command([str(SERVER), '--version'])]}
+    if WINDOWS:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'HARDWARE\DESCRIPTION\System\CentralProcessor\0') as key:
+            cpu = winreg.QueryValueEx(key, 'ProcessorNameString')[0].strip()
+        device, description = intel_vulkan_device()
+        data.update(cpu=cpu, profiler_version=psutil.__version__, physical_cores=psutil.cpu_count(logical=False),
+                    logical_cores=os.cpu_count(), ram_bytes=psutil.virtual_memory().total,
+                    gpu={'device': device, 'description': description})
+    else:
+        data['commands'].extend(command(c) for c in [
                 ['/usr/sbin/sysctl', 'hw.memsize', 'hw.ncpu', 'machdep.cpu.brand_string'],
                 ['/usr/bin/sw_vers'], ['/usr/sbin/system_profiler', 'SPHardwareDataType', 'SPDisplaysDataType'],
-                [str(ENGINE / 'llama-server'), '--version'],
-                ['/usr/bin/pmset', '-g', 'therm'], ['/usr/bin/memory_pressure']]]}
+                ['/usr/bin/pmset', '-g', 'therm'], ['/usr/bin/memory_pressure']])
     # Serial numbers are irrelevant to reproducibility.
     for c in data['commands']:
         if 'output' in c:
             c['output'] = '\n'.join(l for l in c['output'].splitlines()
                                      if not any(k in l for k in ['Serial Number', 'Hardware UUID', 'UDID']))
     dump(output_path if output_path is not None else ROOT / 'data/hardware.json', data)
+
+
+def thermal():
+    if WINDOWS:
+        return {'status': 'unavailable', 'reason': 'No Intel thermal counter collected.'}
+    return command(['/usr/bin/pmset', '-g', 'therm'])
 
 
 

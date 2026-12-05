@@ -1,6 +1,6 @@
 # Read the project as three experiments
 
-The main experiment flow is `scripts/stepwise.py`. It uses the request timing and resource collection in `scripts/study.py`. The final report combines this study with the phase analysis and serving-slot follow-up.
+The main experiment flow is `scripts/stepwise.py`. It uses the request timing and resource collection in `scripts/study.py`. The final report combines the Mac and Windows main studies with phase analysis and separate serving-slot follow-ups.
 
 ## The three boundaries
 
@@ -37,9 +37,9 @@ Choose a configuration for the next experiment
     -> establish the next experiment's own baseline
 ```
 
-The hypotheses are written before the corresponding measurements. A five-second CPU sampling trace is taken at every main stage, separately from the benchmark. During benchmarks, a lightweight monitor records process residency, system VM counters, and the server's active/deferred-request gauges.
+The hypotheses are written before the corresponding measurements. A separate five-second diagnostic is taken at every main stage: CPU stack sampling on Mac, or per-thread CPU-time deltas on Windows. During benchmarks, a lightweight monitor records process residency, system VM counters, and the server's active/deferred-request gauges.
 
-The profile can identify CPU-side waiting on Metal work; it cannot measure GPU occupancy or prove that decode is bandwidth-bound. Queue gauges are sampled, so their maxima can miss brief peaks. Record those limits rather than turning a plausible mechanism into a claimed hardware-counter result.
+Mac profiles can identify CPU-side waiting on Metal work; Windows counters describe host CPU activity. Neither diagnostic measures GPU bandwidth; it cannot measure GPU occupancy or prove that decode is bandwidth-bound. Queue gauges are sampled, so their maxima can miss brief peaks. Record those limits rather than turning a plausible mechanism into a claimed hardware-counter result.
 
 ## How decisions work
 
@@ -80,7 +80,7 @@ To study just one block:
 
 Standalone blocks use the supplied starting configuration. They do not claim that a prior experiment selected it. A full run carries its measured selection into the next block automatically.
 
-Each run gets a timestamped directory under `experiments/runs/`. The `run.json` status distinguishes a complete run from partial evidence after a failure. Failed runs are kept; they are not silently reused as successful measurements. Re-running creates a new directory. The Windows runtime and profiler setup are a later task; the saved code, plan and results can be read on Windows now.
+Each run gets a timestamped directory under `experiments/runs/`. The `run.json` status distinguishes a complete run from partial evidence after a failure. Failed runs are kept; they are not silently reused as successful measurements. Re-running creates a new directory. The active runner supports Windows Intel Vulkan execution; see [Windows setup](WINDOWS.md). Windows and Mac use separate main/follow-up pointers. The original recorded source snapshots remain alongside their raw measurements.
 
 ## Connect the files to the reasoning
 
@@ -113,7 +113,7 @@ output/stepwise/<run-id>/
   audit.json                       Request and control validation
 
 output/pdf/HPC_LLM_Inference_Report.pdf
-                                   Single final report covering both measured runs
+                                   Single final report covering all four measured runs
 ```
 
 Positive percentages always mean the number increased. That is favourable for throughput, but a degradation for latency. Both the adjacent change and the change from the experiment's initial baseline appear in `comparisons.csv`. No percentage is computed across different experiment boundaries.

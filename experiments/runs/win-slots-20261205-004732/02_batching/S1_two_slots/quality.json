@@ -1,0 +1,1728 @@
+{
+  "correct": 40,
+  "total": 40,
+  "clients": 4,
+  "tasks": [
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 5 + 2.",
+      "expected": "7",
+      "answer": "7",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "7"
+            }
+          }
+        ],
+        "created": 1796412653,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-pHt93UTiTzdBW5vvZ4qMivPCKTDFP6BJ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 477.855,
+          "prompt_per_token_ms": 14.480454545454545,
+          "prompt_per_second": 69.0586056439715,
+          "predicted_n": 2,
+          "predicted_ms": 160.43,
+          "predicted_per_token_ms": 160.43,
+          "predicted_per_second": 6.233248145608677
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 17 + 20.",
+      "expected": "37",
+      "answer": "37",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "37"
+            }
+          }
+        ],
+        "created": 1796412653,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-P5cxYEyKFWCAZtKJbwVRBmTAG0663tLt",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 479.666,
+          "prompt_per_token_ms": 13.704742857142858,
+          "prompt_per_second": 72.9674398435578,
+          "predicted_n": 3,
+          "predicted_ms": 497.683,
+          "predicted_per_token_ms": 248.8415,
+          "predicted_per_second": 4.018622295718359
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 23 + 12.",
+      "expected": "35",
+      "answer": "35",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "35"
+            }
+          }
+        ],
+        "created": 1796412652,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Ynk4Mevr2278EyBJV4XgTf6OMCMFtuCQ",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 545.075,
+          "prompt_per_token_ms": 15.57357142857143,
+          "prompt_per_second": 64.21134706233087,
+          "predicted_n": 3,
+          "predicted_ms": 118.442,
+          "predicted_per_token_ms": 59.221,
+          "predicted_per_second": 16.885901960453218
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 12 + 14.",
+      "expected": "26",
+      "answer": "26",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "26"
+            }
+          }
+        ],
+        "created": 1796412652,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-XJsasj64cdfkZTwqPDpJ0GckKW5kzZj7",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 546.651,
+          "prompt_per_token_ms": 15.618599999999999,
+          "prompt_per_second": 64.02622514181809,
+          "predicted_n": 3,
+          "predicted_ms": 117.503,
+          "predicted_per_token_ms": 58.7515,
+          "predicted_per_second": 17.020842021054783
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 14 + 8.",
+      "expected": "22",
+      "answer": "22",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "22"
+            }
+          }
+        ],
+        "created": 1796412654,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-OvXkiBj6B0gH4sqUWQrKh53Fco1zLf8E",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 313.716,
+          "prompt_per_token_ms": 9.22694117647059,
+          "prompt_per_second": 108.37827844292289,
+          "predicted_n": 3,
+          "predicted_ms": 357.191,
+          "predicted_per_token_ms": 178.5955,
+          "predicted_per_second": 5.599245221744109
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 23 + 11.",
+      "expected": "34",
+      "answer": "34",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "34"
+            }
+          }
+        ],
+        "created": 1796412654,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-NgtWyfKihJjxlSBMmlT45HVUktro1MbW",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 337.314,
+          "prompt_per_token_ms": 9.637542857142858,
+          "prompt_per_second": 103.76088748169362,
+          "predicted_n": 3,
+          "predicted_ms": 372.68,
+          "predicted_per_token_ms": 186.34,
+          "predicted_per_second": 5.366534292154126
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 7 + 15.",
+      "expected": "22",
+      "answer": "22",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "22"
+            }
+          }
+        ],
+        "created": 1796412654,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-GWu0L5JTGnCpXWSJYpdztd2FXV16Z5OX",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 297.94,
+          "prompt_per_token_ms": 8.762941176470589,
+          "prompt_per_second": 114.1169362958985,
+          "predicted_n": 3,
+          "predicted_ms": 471.562,
+          "predicted_per_token_ms": 235.781,
+          "predicted_per_second": 4.24122384755345
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 + 3.",
+      "expected": "5",
+      "answer": "5",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "5"
+            }
+          }
+        ],
+        "created": 1796412654,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-lIfx8S0Ru4tF53gOSBsQVblCWlCvZqW6",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 411.713,
+          "prompt_per_token_ms": 12.476151515151516,
+          "prompt_per_second": 80.15292205978436,
+          "predicted_n": 2,
+          "predicted_ms": 59.221,
+          "predicted_per_token_ms": 59.221,
+          "predicted_per_second": 16.885901960453218
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 18 - 20.",
+      "expected": "-2",
+      "answer": "-2",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-2"
+            }
+          }
+        ],
+        "created": 1796412655,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-2W6Mojx5prWOyc9aM6ZaOGx8xlkgmBiV",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 407.834,
+          "prompt_per_token_ms": 11.6524,
+          "prompt_per_second": 85.819230373142,
+          "predicted_n": 3,
+          "predicted_ms": 110.986,
+          "predicted_per_token_ms": 55.493,
+          "predicted_per_second": 18.020290847494277
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 25 - 15.",
+      "expected": "10",
+      "answer": "10",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "10"
+            }
+          }
+        ],
+        "created": 1796412655,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-HEuKRyL4x3RRFITkWBN5cKjmqkeu9VyE",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 408.73,
+          "prompt_per_token_ms": 11.678,
+          "prompt_per_second": 85.63110121596164,
+          "predicted_n": 3,
+          "predicted_ms": 110.564,
+          "predicted_per_token_ms": 55.282,
+          "predicted_per_second": 18.08907058355342
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 8 - 16.",
+      "expected": "-8",
+      "answer": "-8",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-8"
+            }
+          }
+        ],
+        "created": 1796412656,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-nWlpDzh1HTx9dQyAnN0XzZ8R7ms1rmVb",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 398.468,
+          "prompt_per_token_ms": 11.71964705882353,
+          "prompt_per_second": 85.32680165032072,
+          "predicted_n": 3,
+          "predicted_ms": 112.839,
+          "predicted_per_token_ms": 56.4195,
+          "predicted_per_second": 17.724368347823006
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 4 - 17.",
+      "expected": "-13",
+      "answer": "-13",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-13"
+            }
+          }
+        ],
+        "created": 1796412656,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Hg6A320kJ5N3aHbu3WQnwPffXI3t66Wt",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 399.916,
+          "prompt_per_token_ms": 11.762235294117646,
+          "prompt_per_second": 85.01785374928735,
+          "predicted_n": 4,
+          "predicted_ms": 400.603,
+          "predicted_per_token_ms": 133.53433333333334,
+          "predicted_per_second": 7.488710768516462
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 5 - 4.",
+      "expected": "1",
+      "answer": "1",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1"
+            }
+          }
+        ],
+        "created": 1796412656,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ZqlBBZlGIqwuDBlYxGBVD33rHGzzLFFV",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 323.107,
+          "prompt_per_token_ms": 9.791121212121213,
+          "prompt_per_second": 102.13334901441317,
+          "predicted_n": 2,
+          "predicted_ms": 56.609,
+          "predicted_per_token_ms": 56.609,
+          "predicted_per_second": 17.665035595046724
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 - 3.",
+      "expected": "-1",
+      "answer": "-1",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-1"
+            }
+          }
+        ],
+        "created": 1796412656,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-oDnm21U0Bug0qv8cL7OG3kxNVew6VN2g",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 287.536,
+          "prompt_per_token_ms": 8.713212121212122,
+          "prompt_per_second": 114.76823771632074,
+          "predicted_n": 3,
+          "predicted_ms": 380.048,
+          "predicted_per_token_ms": 190.024,
+          "predicted_per_second": 5.262493158758893
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 - 13.",
+      "expected": "-11",
+      "answer": "-11",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "-11"
+            }
+          }
+        ],
+        "created": 1796412657,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-EV18Hv0abwsKqTVOfSI53Ocw9PlZom0B",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 432.246,
+          "prompt_per_token_ms": 12.713117647058823,
+          "prompt_per_second": 78.65891182335986,
+          "predicted_n": 4,
+          "predicted_ms": 445.132,
+          "predicted_per_token_ms": 148.37733333333333,
+          "predicted_per_second": 6.739573879208864
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 23 - 10.",
+      "expected": "13",
+      "answer": "13",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "13"
+            }
+          }
+        ],
+        "created": 1796412657,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 35,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-UzQo78NppgzzmAebGLksIOLktQJoFNyz",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 430.837,
+          "prompt_per_token_ms": 12.30962857142857,
+          "prompt_per_second": 81.23721964455234,
+          "predicted_n": 3,
+          "predicted_ms": 133.18,
+          "predicted_per_token_ms": 66.59,
+          "predicted_per_second": 15.01726986033939
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 27 * 13.",
+      "expected": "351",
+      "answer": "351",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "351"
+            }
+          }
+        ],
+        "created": 1796412657,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 35,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-R6lff36qwhDuwvRaFMboEwfosiX1sKSi",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 311.62,
+          "prompt_per_token_ms": 8.903428571428572,
+          "prompt_per_second": 112.31628265194789,
+          "predicted_n": 4,
+          "predicted_ms": 425.127,
+          "predicted_per_token_ms": 141.709,
+          "predicted_per_second": 7.056714816984101
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 2 * 13.",
+      "expected": "26",
+      "answer": "26",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "26"
+            }
+          }
+        ],
+        "created": 1796412657,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 34,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ds3nbTRpYShTd4bcxRsBstLWeVYXV7O0",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 315.065,
+          "prompt_per_token_ms": 9.266617647058823,
+          "prompt_per_second": 107.91423991874693,
+          "predicted_n": 3,
+          "predicted_ms": 109.43,
+          "predicted_per_token_ms": 54.715,
+          "predicted_per_second": 18.276523805172253
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 28 * 6.",
+      "expected": "168",
+      "answer": "168",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "168"
+            }
+          }
+        ],
+        "created": 1796412658,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-X0lG6tXA7QehVDMSnNaq6JNUkPh2O7zR",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 425.168,
+          "prompt_per_token_ms": 12.504941176470588,
+          "prompt_per_second": 79.96838896624394,
+          "predicted_n": 4,
+          "predicted_ms": 183.132,
+          "predicted_per_token_ms": 61.044000000000004,
+          "predicted_per_second": 16.381626367865803
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 27 * 20.",
+      "expected": "540",
+      "answer": "540",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "540"
+            }
+          }
+        ],
+        "created": 1796412658,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 35,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ZVezELJLIm4mxMekK69EHLaFqA9Ka4Yr",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 424.154,
+          "prompt_per_token_ms": 12.118685714285714,
+          "prompt_per_second": 82.51719894189375,
+          "predicted_n": 4,
+          "predicted_ms": 183.435,
+          "predicted_per_token_ms": 61.145,
+          "predicted_per_second": 16.354567012838334
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 22 * 18.",
+      "expected": "396",
+      "answer": "396",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "396"
+            }
+          }
+        ],
+        "created": 1796412659,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 35,
+          "total_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-L0IZLVPDeJkSY48vsyj0V1asSqW96BRH",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 35,
+          "prompt_ms": 431.703,
+          "prompt_per_token_ms": 12.334371428571428,
+          "prompt_per_second": 81.07425707025433,
+          "predicted_n": 4,
+          "predicted_ms": 172.448,
+          "predicted_per_token_ms": 57.48266666666667,
+          "predicted_per_second": 17.396548524772683
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 9 * 12.",
+      "expected": "108",
+      "answer": "108",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "108"
+            }
+          }
+        ],
+        "created": 1796412659,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-msqlnagYgrmuzCla7GuuxPb8GxywnxHu",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 432.724,
+          "prompt_per_token_ms": 12.727176470588235,
+          "prompt_per_second": 78.5720228136179,
+          "predicted_n": 4,
+          "predicted_ms": 172.096,
+          "predicted_per_token_ms": 57.36533333333333,
+          "predicted_per_second": 17.432130903681667
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 29 * 5.",
+      "expected": "145",
+      "answer": "145",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "145"
+            }
+          }
+        ],
+        "created": 1796412660,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-DS1zu2BsL0NTSMj7ukBdRPOXPIY3DYSl",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 34,
+          "prompt_ms": 428.252,
+          "prompt_per_token_ms": 12.59564705882353,
+          "prompt_per_second": 79.39250721537786,
+          "predicted_n": 4,
+          "predicted_ms": 461.641,
+          "predicted_per_token_ms": 153.88033333333334,
+          "predicted_per_second": 6.498556237422585
+        }
+      }
+    },
+    {
+      "category": "arithmetic",
+      "prompt": "Calculate 8 * 4.",
+      "expected": "32",
+      "answer": "32",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "32"
+            }
+          }
+        ],
+        "created": 1796412659,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ZjnE4YH4xieWVbvlWTHSKkwd2WrO7sny",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 429.168,
+          "prompt_per_token_ms": 13.00509090909091,
+          "prompt_per_second": 76.89296499273011,
+          "predicted_n": 3,
+          "predicted_ms": 111.033,
+          "predicted_per_token_ms": 55.5165,
+          "predicted_per_second": 18.01266290202012
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of France?",
+      "expected": "Paris",
+      "answer": "Paris",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Paris"
+            }
+          }
+        ],
+        "created": 1796412660,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Jv4cRmjz5ucFzqcUH9QLupI2l3EpifgP",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 351.132,
+          "prompt_per_token_ms": 10.640363636363636,
+          "prompt_per_second": 93.98175045282116,
+          "predicted_n": 2,
+          "predicted_ms": 316.003,
+          "predicted_per_token_ms": 316.003,
+          "predicted_per_second": 3.164526919048237
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Japan?",
+      "expected": "Tokyo",
+      "answer": "Tokyo",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Tokyo"
+            }
+          }
+        ],
+        "created": 1796412660,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-b73zqLXqEf6lUSdT5kX6nwfTX7TEG5pH",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 315.004,
+          "prompt_per_token_ms": 9.545575757575758,
+          "prompt_per_second": 104.76057446889563,
+          "predicted_n": 3,
+          "predicted_ms": 382.5,
+          "predicted_per_token_ms": 191.25,
+          "predicted_per_second": 5.228758169934641
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Italy?",
+      "expected": "Rome",
+      "answer": "Rome",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Rome"
+            }
+          }
+        ],
+        "created": 1796412661,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-CNceqPs088rGS3qmT8wP2HurFZK8jkXC",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 323.852,
+          "prompt_per_token_ms": 9.813696969696968,
+          "prompt_per_second": 101.89839803366972,
+          "predicted_n": 3,
+          "predicted_ms": 326.958,
+          "predicted_per_token_ms": 163.479,
+          "predicted_per_second": 6.116993619975654
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of India?",
+      "expected": "New Delhi",
+      "answer": "New Delhi",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "New Delhi"
+            }
+          }
+        ],
+        "created": 1796412661,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-4nqcq56W57K4hh2t6BwqLGJHaK5NBt5d",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 267.578,
+          "prompt_per_token_ms": 8.108424242424242,
+          "prompt_per_second": 123.32852476661013,
+          "predicted_n": 3,
+          "predicted_ms": 389.74,
+          "predicted_per_token_ms": 194.87,
+          "predicted_per_second": 5.131626212346693
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Spain?",
+      "expected": "Madrid",
+      "answer": "Madrid",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Madrid"
+            }
+          }
+        ],
+        "created": 1796412661,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-eIKgoe1OH23Ceycdob3ZyFC9AMDYq2Ro",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 330.838,
+          "prompt_per_token_ms": 10.02539393939394,
+          "prompt_per_second": 99.7467038248327,
+          "predicted_n": 3,
+          "predicted_ms": 355.977,
+          "predicted_per_token_ms": 177.9885,
+          "predicted_per_second": 5.618340510763336
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Germany?",
+      "expected": "Berlin",
+      "answer": "Berlin",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Berlin"
+            }
+          }
+        ],
+        "created": 1796412662,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 33,
+          "total_tokens": 35,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-8n5LK4Vjgd2GbIU5HEsaawTeanXsE2qO",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 296.498,
+          "prompt_per_token_ms": 8.984787878787879,
+          "prompt_per_second": 111.29923304710319,
+          "predicted_n": 2,
+          "predicted_ms": 349.007,
+          "predicted_per_token_ms": 349.007,
+          "predicted_per_second": 2.8652720432541465
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Canada?",
+      "expected": "Ottawa",
+      "answer": "Ottawa",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Ottawa"
+            }
+          }
+        ],
+        "created": 1796412662,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 33,
+          "total_tokens": 37,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-EjJ9eNpOVEMDBRPjaJlTveN32T8vUsuo",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 349.577,
+          "prompt_per_token_ms": 10.593242424242424,
+          "prompt_per_second": 94.39980319071336,
+          "predicted_n": 4,
+          "predicted_ms": 397.195,
+          "predicted_per_token_ms": 132.39833333333334,
+          "predicted_per_second": 7.552965168242299
+        }
+      }
+    },
+    {
+      "category": "factual",
+      "prompt": "What is the capital of Australia?",
+      "expected": "Canberra",
+      "answer": "Canberra",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Canberra"
+            }
+          }
+        ],
+        "created": 1796412662,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 33,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-OLLlShJ3wfgrK9c1DH1brcJ5URxrtjLc",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 33,
+          "prompt_ms": 280.376,
+          "prompt_per_token_ms": 8.496242424242423,
+          "prompt_per_second": 117.69908979370561,
+          "predicted_n": 3,
+          "predicted_ms": 114.985,
+          "predicted_per_token_ms": 57.4925,
+          "predicted_per_second": 17.39357307474888
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":7769,\"items\":3}",
+      "expected": "7769",
+      "answer": "7769",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "7769"
+            }
+          }
+        ],
+        "created": 1796412663,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-NnToqcFk4KqfozF5mV5x0MW317ZL492W",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 418.905,
+          "prompt_per_token_ms": 7.903867924528301,
+          "prompt_per_second": 126.52033277234698,
+          "predicted_n": 5,
+          "predicted_ms": 230.073,
+          "predicted_per_token_ms": 57.51825,
+          "predicted_per_second": 17.385786250450945
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":6766,\"items\":3}",
+      "expected": "6766",
+      "answer": "6766",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "6766"
+            }
+          }
+        ],
+        "created": 1796412663,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-NeSCnwYxA6f6fB8dViW0d62qXLjFk9Mf",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 417.224,
+          "prompt_per_token_ms": 7.8721509433962265,
+          "prompt_per_second": 127.03008455889403,
+          "predicted_n": 5,
+          "predicted_ms": 231.068,
+          "predicted_per_token_ms": 57.767,
+          "predicted_per_second": 17.310921460349334
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":6970,\"items\":3}",
+      "expected": "6970",
+      "answer": "6970",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "6970"
+            }
+          }
+        ],
+        "created": 1796412663,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-a6X0psSKSIKnnJm3PIPGE6oDzzKoj3wr",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 416.786,
+          "prompt_per_token_ms": 7.86388679245283,
+          "prompt_per_second": 127.1635803505876,
+          "predicted_n": 5,
+          "predicted_ms": 218.937,
+          "predicted_per_token_ms": 54.73425,
+          "predicted_per_second": 18.270095963679047
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":2401,\"items\":3}",
+      "expected": "2401",
+      "answer": "2401",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "2401"
+            }
+          }
+        ],
+        "created": 1796412663,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-KhmprUF4zZI585da5phbOG693DS1NoXq",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 417.821,
+          "prompt_per_token_ms": 7.8834150943396235,
+          "prompt_per_second": 126.84857869757623,
+          "predicted_n": 5,
+          "predicted_ms": 218.377,
+          "predicted_per_token_ms": 54.59425,
+          "predicted_per_second": 18.316947297563388
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":8997,\"items\":3}",
+      "expected": "8997",
+      "answer": "8997",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "8997"
+            }
+          }
+        ],
+        "created": 1796412664,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-ci0PEBrP8eVXIAIP36XkGGAORxZNTkd8",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 401.164,
+          "prompt_per_token_ms": 7.569132075471698,
+          "prompt_per_second": 132.11554376763618,
+          "predicted_n": 5,
+          "predicted_ms": 242.022,
+          "predicted_per_token_ms": 60.5055,
+          "predicted_per_second": 16.527423126823184
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":9737,\"items\":3}",
+      "expected": "9737",
+      "answer": "9737",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "9737"
+            }
+          }
+        ],
+        "created": 1796412664,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-88o1xN52wAO1eOzyEcoRZQCDm6cVXnpl",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 402.263,
+          "prompt_per_token_ms": 7.589867924528302,
+          "prompt_per_second": 131.75459835977955,
+          "predicted_n": 5,
+          "predicted_ms": 241.377,
+          "predicted_per_token_ms": 60.34425,
+          "predicted_per_second": 16.57158718519163
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":1106,\"items\":3}",
+      "expected": "1106",
+      "answer": "1106",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1106"
+            }
+          }
+        ],
+        "created": 1796412665,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-Q5fZ2aTMEe7V27Nu8ivZtGx9qnX2IUk9",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 425.238,
+          "prompt_per_token_ms": 8.023358490566038,
+          "prompt_per_second": 124.63608614470014,
+          "predicted_n": 5,
+          "predicted_ms": 231.024,
+          "predicted_per_token_ms": 57.756,
+          "predicted_per_second": 17.31421843617979
+        }
+      }
+    },
+    {
+      "category": "extraction",
+      "prompt": "Extract the value of order_id from this record: {\"status\":\"ready\",\"order_id\":7785,\"items\":3}",
+      "expected": "7785",
+      "answer": "7785",
+      "correct": true,
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "7785"
+            }
+          }
+        ],
+        "created": 1796412665,
+        "model": "D:\\HPC\\HPC-LLM-Inferencing\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "system_fingerprint": "b12893-103b19e9f",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 53,
+          "total_tokens": 58,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-lHwWPVXkTdNYDbJV4bKbQYFumilJeYg6",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 427.069,
+          "prompt_per_token_ms": 8.057905660377358,
+          "prompt_per_second": 124.10172595060752,
+          "predicted_n": 5,
+          "predicted_ms": 229.716,
+          "predicted_per_token_ms": 57.429,
+          "predicted_per_second": 17.4128053770743
+        }
+      }
+    }
+  ],
+  "scope": "Small exact-match sanity suite, not broad quality equivalence."
+}

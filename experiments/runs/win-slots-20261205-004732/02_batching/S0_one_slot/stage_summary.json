@@ -1,0 +1,203 @@
+{
+  "stage_id": "S0_one_slot",
+  "experiment": "batching",
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 1,
+    "cache_prompt": false
+  },
+  "directory": "experiments\\runs\\win-slots-20261205-004732\\02_batching\\S0_one_slot",
+  "hypothesis": {
+    "stage_id": "S0_one_slot",
+    "experiment": "batching",
+    "written_at": "2026-12-05T00:47:34.910877+05:30",
+    "kind": "baseline",
+    "hypothesis": "At four clients and one active slot, queueing may dominate TTFT; establish a fresh reference.",
+    "evidence_before_change": {
+      "source": "Initial baseline: no previous measurements in this experiment."
+    },
+    "config": {
+      "precision": "q4_k_m",
+      "slots": 1,
+      "cache_prompt": false
+    },
+    "changed_fields": {},
+    "fixed": {
+      "context_tokens": 8192,
+      "kv_precision": "f16",
+      "cpu_threads": 4,
+      "batch_tokens": 512,
+      "microbatch_tokens": 128,
+      "flash_attention": "on",
+      "external_prompt_cache_mib": 0,
+      "temperature": 0,
+      "seed": 42
+    },
+    "clients": 4,
+    "workloads": [
+      "short_unique",
+      "long_unique"
+    ],
+    "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+    "output_tokens": 64,
+    "repeats": 3,
+    "observation": "Establish this experiment's reference under the declared workload before claiming any gain."
+  },
+  "workloads": {
+    "long_unique": {
+      "repeats": 3,
+      "requests": 36,
+      "output_tps": 9.633905732324845,
+      "output_tps_sd": 0.30305307031118667,
+      "ttft_median_ms": 23156.73461665089,
+      "ttft_median_ms_sd": 620.4088896139367,
+      "tpot_median_ms": 47.5649298944821,
+      "tpot_median_ms_sd": 2.1684879205433325,
+      "latency_median_ms": 26184.59614991055,
+      "latency_median_ms_sd": 728.9008136721153,
+      "peak_rss_mib": 1412.375,
+      "peak_rss_mib_sd": 65.19570148550822,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0.0,
+      "engine_prompt_mean_ms": 3622.7235,
+      "engine_decode_mean_ms": 3023.343027777778,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 3.0,
+      "queue_samples": 238,
+      "swapins_mib": null,
+      "swapouts_mib": null
+    },
+    "short_unique": {
+      "repeats": 3,
+      "requests": 36,
+      "output_tps": 18.87019263004413,
+      "output_tps_sd": 0.10134121830752892,
+      "ttft_median_ms": 10403.377033382034,
+      "ttft_median_ms_sd": 262.58393026040835,
+      "tpot_median_ms": 44.48615132323491,
+      "tpot_median_ms_sd": 1.4197556489264473,
+      "latency_median_ms": 13225.536933362795,
+      "latency_median_ms_sd": 236.81178621285136,
+      "peak_rss_mib": 1448.3606770833333,
+      "peak_rss_mib_sd": 63.77040525498557,
+      "mean_reused_prompt_tokens": 0,
+      "mean_reused_prompt_tokens_sd": 0.0,
+      "engine_prompt_mean_ms": 516.6562222222223,
+      "engine_decode_mean_ms": 2873.999222222222,
+      "requests_processing_max": 1.0,
+      "requests_deferred_max": 3.0,
+      "queue_samples": 123,
+      "swapins_mib": null,
+      "swapouts_mib": null
+    }
+  },
+  "profile": {
+    "tool": "Windows per-thread CPU time via psutil",
+    "sample_seconds": 5.348207700066268,
+    "diagnostic_wall_seconds": 37.39125360012986,
+    "workload": "long_unique",
+    "cpu_ms": 18140.625,
+    "threads": [
+      {
+        "thread_id": 745068,
+        "cpu_ms": 4828.125
+      },
+      {
+        "thread_id": 762820,
+        "cpu_ms": 4781.25
+      },
+      {
+        "thread_id": 752904,
+        "cpu_ms": 4750.0
+      },
+      {
+        "thread_id": 756668,
+        "cpu_ms": 3734.375
+      },
+      {
+        "thread_id": 683012,
+        "cpu_ms": 31.25
+      },
+      {
+        "thread_id": 759816,
+        "cpu_ms": 15.625
+      },
+      {
+        "thread_id": 753796,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 708112,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 759196,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 762392,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 758528,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 751952,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 714068,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 746856,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 670244,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 754156,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 756764,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 750656,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 754152,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 758400,
+        "cpu_ms": 0.0
+      },
+      {
+        "thread_id": 753784,
+        "cpu_ms": 0.0
+      }
+    ],
+    "performance_source": "profile/S0_one_slot_profile_c4_r0.json",
+    "interpretation": "CPU time accrued over about five seconds, including any idle time after the diagnostic requests finished. CPU time does not identify call stacks, wait causes or GPU occupancy."
+  },
+  "quality_correct": 40,
+  "quality_total": 40,
+  "thermal_before": {
+    "status": "unavailable",
+    "reason": "No Intel thermal counter collected."
+  },
+  "thermal_after": {
+    "status": "unavailable",
+    "reason": "No Intel thermal counter collected."
+  },
+  "completed_at": "2026-12-05T00:55:09.874785+05:30",
+  "requests": 72,
+  "weight_file_bytes": 1117320736,
+  "excluded_profile_requests": 6
+}

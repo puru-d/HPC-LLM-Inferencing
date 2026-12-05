@@ -192,4 +192,4 @@ Prefer reuse for shared-prefix traffic only if its TTFT decreases without a sani
 
 ## Interpretation limits
 
-Profiles are separate CPU stack samples and do not measure GPU bandwidth. Queue gauges are sampled and can miss brief peaks. RSS is not unique physical GPU memory. Paging counters are system-wide logical page counts. Stages are ordered; baseline rechecks expose some drift but do not eliminate ordering or background-load confounding. Three repetitions and the small quality suite do not establish production SLOs or broad quality equivalence.
+Profiles are separate diagnostics: Mac CPU stack samples or Windows per-thread CPU time. Neither measures GPU bandwidth. Queue gauges are sampled and can miss brief peaks. RSS is not unique physical GPU memory. Paging counters are system-wide logical page counts. Stages are ordered; baseline rechecks expose some drift but do not eliminate ordering or background-load confounding. Three repetitions and the small quality suite do not establish production SLOs or broad quality equivalence.

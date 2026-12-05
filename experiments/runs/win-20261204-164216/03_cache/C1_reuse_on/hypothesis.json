@@ -1,0 +1,185 @@
+{
+  "stage_id": "C1_reuse_on",
+  "experiment": "cache",
+  "written_at": "2026-12-04T17:36:29.442660+05:30",
+  "kind": "one_change",
+  "hypothesis": "Reusing the shared prefix may reduce prefill and TTFT. The unrelated-input control should have little reusable work; decoding remains necessary.",
+  "evidence_before_change": {
+    "previous_stage": "C0_reuse_off",
+    "workloads": {
+      "long_shared": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 11.742016699431437,
+        "output_tps_sd": 0.14658510433055227,
+        "ttft_median_ms": 5885.16560002851,
+        "ttft_median_ms_sd": 109.3166727244895,
+        "tpot_median_ms": 245.27220582040076,
+        "tpot_median_ms_sd": 11.174872053907963,
+        "latency_median_ms": 21792.21389993715,
+        "latency_median_ms_sd": 346.4582140169014,
+        "peak_rss_mib": 1499.0716145833333,
+        "peak_rss_mib_sd": 0.13762719022628972,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 4574.170666666667,
+        "engine_decode_mean_ms": 14829.965805555556,
+        "requests_processing_max": 4.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 195,
+        "swapins_mib": null,
+        "swapouts_mib": null
+      },
+      "long_unique": {
+        "repeats": 3,
+        "requests": 36,
+        "output_tps": 11.814676335540405,
+        "output_tps_sd": 0.3714791058032809,
+        "ttft_median_ms": 6039.892050010773,
+        "ttft_median_ms_sd": 196.81060089789437,
+        "tpot_median_ms": 241.21753174612033,
+        "tpot_median_ms_sd": 2.5527191807043645,
+        "latency_median_ms": 21535.76270005821,
+        "latency_median_ms_sd": 670.1385396963898,
+        "peak_rss_mib": 1499.4817708333333,
+        "peak_rss_mib_sd": 23.375645048927538,
+        "mean_reused_prompt_tokens": 0,
+        "mean_reused_prompt_tokens_sd": 0.0,
+        "engine_prompt_mean_ms": 4789.474527777777,
+        "engine_decode_mean_ms": 14453.16111111111,
+        "requests_processing_max": 4.0,
+        "requests_deferred_max": 0.0,
+        "queue_samples": 193,
+        "swapins_mib": null,
+        "swapouts_mib": null
+      }
+    },
+    "profile": {
+      "tool": "Windows per-thread CPU time via psutil",
+      "sample_seconds": 5.343363699968904,
+      "diagnostic_wall_seconds": 31.94776050001383,
+      "workload": "long_shared",
+      "cpu_ms": 19203.125,
+      "threads": [
+        {
+          "thread_id": 726592,
+          "cpu_ms": 5265.625
+        },
+        {
+          "thread_id": 740208,
+          "cpu_ms": 5140.625
+        },
+        {
+          "thread_id": 741136,
+          "cpu_ms": 5125.0
+        },
+        {
+          "thread_id": 738384,
+          "cpu_ms": 3625.0
+        },
+        {
+          "thread_id": 734560,
+          "cpu_ms": 46.875
+        },
+        {
+          "thread_id": 699620,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 727608,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 721004,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 700924,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 740664,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 739800,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 706020,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 740540,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 722264,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 722052,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 740292,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 726928,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 741204,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 708144,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 740692,
+          "cpu_ms": 0.0
+        },
+        {
+          "thread_id": 725088,
+          "cpu_ms": 0.0
+        }
+      ],
+      "performance_source": "profile/C0_reuse_off_profile_c4_r0.json",
+      "interpretation": "CPU time accrued over about five seconds, including any idle time after the diagnostic requests finished. CPU time does not identify call stacks, wait causes or GPU occupancy."
+    },
+    "source_directory": "experiments\\runs\\win-20261204-164216\\03_cache\\C0_reuse_off"
+  },
+  "config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": true
+  },
+  "changed_fields": {
+    "cache_prompt": {
+      "before": false,
+      "after": true
+    }
+  },
+  "fixed": {
+    "context_tokens": 8192,
+    "kv_precision": "f16",
+    "cpu_threads": 4,
+    "batch_tokens": 512,
+    "microbatch_tokens": 128,
+    "flash_attention": "on",
+    "external_prompt_cache_mib": 0,
+    "temperature": 0,
+    "seed": 42
+  },
+  "clients": 4,
+  "workloads": [
+    "long_unique",
+    "long_shared"
+  ],
+  "input_dataset_sha256": "1e808f5a2ef69c9524ba8abaa96cdd5d1986d651f34b66d14e402b37942c2b9d",
+  "output_tokens": 64,
+  "repeats": 3,
+  "observation": "Previous long-input results: 11.74 output tok/s; median TTFT 5885.2 ms; mean engine prompt 4574.2 ms and generation 14830.0 ms; sampled queue maximum 0.0; sampled peak server working set averaged 1499.1 MiB. The prior CPU profile is linked above."
+}

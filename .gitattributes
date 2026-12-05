@@ -1,0 +1,2 @@
+# Preserve PDF byte offsets across Git checkouts on Windows.
+*.pdf binary

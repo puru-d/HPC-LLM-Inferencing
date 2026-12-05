@@ -6,6 +6,7 @@ __pycache__/
 tmp/
 .local-archive/
 data/verified_models.json
+/output/*.zip
 .DS_Store
 Professor_Lectures/
 /*.docx

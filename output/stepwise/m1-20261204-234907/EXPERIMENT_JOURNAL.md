@@ -82,13 +82,4 @@ Choose the highest declared throughput score among quality-eligible stages. Repo
 
 ## Interpretation limits
 
-Profiles are separate CPU stack samples and do not measure GPU bandwidth. Queue gauges are sampled and can miss brief peaks. RSS is not unique physical GPU memory. Paging counters are system-wide logical page counts. Stages are ordered; baseline rechecks expose some drift but do not eliminate ordering or background-load confounding. Three repetitions and the small quality suite do not establish production SLOs or broad quality equivalence.
-
-## Reference recheck: do not hide drift
-
-| Workload | Initial one-slot tok/s | Later one-slot tok/s | Change |
-| --- | ---: | ---: | ---: |
-| Long unrelated | 19.39 | 16.98 | -12.4% |
-| Short unrelated | 39.81 | 36.68 | -7.9% |
-
-The reference recheck is separate from the original three-repetition baseline. Small between-stage differences cannot confidently be assigned to slot count alone. See `phase_evidence.json` and `phase_requests.csv` for the exact source of the independent one-client prefill/decode chart. The Amdahl example is hypothetical.
+Profiles are separate diagnostics: Mac CPU stack samples or Windows per-thread CPU time. Neither measures GPU bandwidth. Queue gauges are sampled and can miss brief peaks. RSS is not unique physical GPU memory. Paging counters are system-wide logical page counts. Stages are ordered; baseline rechecks expose some drift but do not eliminate ordering or background-load confounding. Three repetitions and the small quality suite do not establish production SLOs or broad quality equivalence.

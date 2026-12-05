@@ -1,0 +1,3 @@
+# Dependencies for future Windows runs; the original psutil version was not recorded.
+-r requirements-analysis.txt
+psutil==7.0.0

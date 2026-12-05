@@ -54,6 +54,11 @@ def digest(path):
     return h.hexdigest()
 
 
+def dataset_digest(path):
+    import hashlib
+    return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+
 def differences(before, after):
     return {k: {'before': before.get(k), 'after': after.get(k)}
             for k in sorted(set(before) | set(after)) if before.get(k) != after.get(k)}
@@ -148,6 +153,8 @@ def quality(config, clients):
 def profile(meta, directory, stage_id, experiment, config, protocol):
     workload = 'long_shared' if experiment == 'cache' else 'long_unique'
     condition_slots(config, experiment, workload)
+    if lab.WINDOWS:
+        return windows_profile(meta, directory, stage_id, experiment, config, protocol, workload)
     path = directory / 'profile' / 'cpu_sample.txt'
     path.parent.mkdir(parents=True, exist_ok=True)
     sampler = subprocess.Popen(['/usr/bin/sample', str(meta['pid']), '5', '1', '-file', str(path)],
@@ -175,6 +182,34 @@ def profile(meta, directory, stage_id, experiment, config, protocol):
     write(path.parent / 'profile_summary.json', result)
     if result['exit_code'] != 0 or not text:
         raise RuntimeError('Profiler failed; preserve the evidence and investigate before continuing.')
+    return result
+
+
+def windows_profile(meta, directory, stage_id, experiment, config, protocol, workload):
+    directory = directory / 'profile'
+    clients = EXPERIMENTS[experiment]['clients']
+    label = stage_id + '_profile'
+    process = lab.psutil.Process(meta['pid'])
+    before = {thread.id: thread.user_time + thread.system_time for thread in process.threads()}
+    started = time.perf_counter()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        measured = pool.submit(lab.run_cell, meta, label, WORKLOADS[workload][:6],
+                               clients, config['cache_prompt'], 0, output=protocol['output_tokens'],
+                               result_dir=directory, collect_server_metrics=True)
+        time.sleep(5)
+        after = process.threads()
+        duration = time.perf_counter() - started
+        cell = measured.result()
+    audit_cell(cell)
+    threads = [{'thread_id': t.id, 'cpu_ms': 1000 * (t.user_time + t.system_time - before[t.id])}
+               for t in after if t.id in before]
+    result = {'tool': 'Windows per-thread CPU time via psutil', 'sample_seconds': duration,
+              'diagnostic_wall_seconds': cell['summary']['wall_s'], 'workload': workload,
+              'cpu_ms': sum(t['cpu_ms'] for t in threads),
+              'threads': sorted(threads, key=lambda t: t['cpu_ms'], reverse=True),
+              'performance_source': 'profile/%s_c%d_r0.json' % (label, clients),
+              'interpretation': 'CPU time accrued over about five seconds, including any idle time after the diagnostic requests finished. CPU time does not identify call stacks, wait causes or GPU occupancy.'}
+    write(directory / 'profile_summary.json', result)
     return result
 
 
@@ -215,7 +250,7 @@ def run_stage(run_dir, experiment, stage_id, config, protocol, hypothesis, previ
     cells = []
     with lab.server(config['precision'], config['slots'], 'server', log_dir=directory / 'logs', verbose=True) as meta:
         lab.warmup()
-        thermal_before = lab.command(['/usr/bin/pmset', '-g', 'therm'])
+        thermal_before = lab.thermal()
         for repeat in range(1, declaration['repeats'] + 1):
             workloads = exp['workloads'][:1] if smoke else list(exp['workloads'])
             random.Random(300 + repeat).shuffle(workloads)
@@ -237,7 +272,7 @@ def run_stage(run_dir, experiment, stage_id, config, protocol, hypothesis, previ
             write(directory / 'quality.json', checked_quality)
             print('%s quality: %d/%d' % (stage_id, checked_quality['correct'], checked_quality['total']), flush=True)
         sampled = None if recheck or smoke else profile(meta, directory, stage_id, experiment, config, protocol)
-        thermal_after = lab.command(['/usr/bin/pmset', '-g', 'therm'])
+        thermal_after = lab.thermal()
     result = {'stage_id': stage_id, 'experiment': experiment, 'config': config,
               'directory': str(directory.relative_to(ROOT)), 'hypothesis': declaration,
               'workloads': summarise(cells), 'profile': sampled,
@@ -344,18 +379,21 @@ def main():
             print(exp['id'], '|', exp['boundary'], '| only change:', exp['change'])
             print('  ' + paths[name])
         return
-    if platform.system() != 'Darwin' or platform.machine() != 'arm64':
-        parser.error('The current runner targets Apple Silicon macOS. Windows execution is a separate setup task; the plan and saved results remain readable there.')
+    if not lab.WINDOWS and (platform.system() != 'Darwin' or platform.machine() != 'arm64'):
+        parser.error('Use Apple Silicon macOS or Windows x64 with Intel Vulkan graphics.')
     source = ROOT / 'data/workloads.json'
     WORKLOADS = json.loads(source.read_text())['workloads']
     protocol = {'schema_version': 1, 'repeats': 3, 'requests': 12, 'output_tokens': 64,
-                'workloads_sha256': digest(source), 'quality_tasks_sha256': digest(ROOT / 'data/quality_tasks.json'),
+                'workloads_sha256': dataset_digest(source), 'quality_tasks_sha256': dataset_digest(ROOT / 'data/quality_tasks.json'),
                 'fixed': FIXED, 'created_at': now(), 'machine': platform.platform(),
                 'profile': 'Separate 5-second CPU stack sample at each stage; 6 profile requests excluded from performance.'}
+    protocol['backend'] = 'Intel CPU + Vulkan' if lab.WINDOWS else 'Metal'
+    if lab.WINDOWS:
+        protocol.update(gpu_layers=lab.WINDOWS_GPU_LAYERS, profile='Separate five-second Windows per-thread CPU-time diagnostic; six diagnostic requests excluded from primary measurements.')
     if args.slot_sweep:
         protocol.update(slot_sweep=True, slot_sequence=[1, 2, 4], clients=4,
                         selection_policy='Equal-weight geometric throughput ratio across short/long workloads, quality gate; report TTFT and TPOT separately. No universal optimum or SLO claimed.')
-    run_id = 'm1-' + datetime.datetime.now(IST).strftime('%Y%m%d-%H%M%S')
+    run_id = ('win-' if lab.WINDOWS else 'm1-') + datetime.datetime.now(IST).strftime('%Y%m%d-%H%M%S')
     run_dir = ROOT / ('tmp/stepwise-smoke' if args.mode == 'smoke' else 'experiments/runs') / run_id
     run_dir.mkdir(parents=True)
     write(run_dir / 'protocol.json', protocol)
@@ -363,6 +401,8 @@ def main():
     provenance.mkdir()
     for p in [Path(__file__), ROOT / 'scripts/study.py', source, ROOT / 'data/quality_tasks.json']:
         shutil.copy2(p, provenance / p.name)
+    for name in ['workloads.json', 'quality_tasks.json']:
+        (provenance / name).write_bytes((ROOT / 'data' / name).read_bytes().replace(b'\r\n', b'\n'))
     if args.mode == 'smoke':
         protocol.update(requests=4, output_tokens=16)
         run_stage(run_dir, 'batching', 'smoke', {'precision': 'q4_k_m', 'slots': 1, 'cache_prompt': False}, protocol, 'Check paths, token accounting and queue gauges before the real study.', smoke=True)
@@ -395,6 +435,8 @@ def main():
         raise
     write(run_dir / 'run.json', manifest)
     pointer = 'experiments/latest-slot-sweep.json' if args.slot_sweep else 'experiments/latest.json'
+    if lab.WINDOWS:
+        pointer = 'experiments/latest-windows-slot-sweep.json' if args.slot_sweep else 'experiments/latest-windows.json'
     write(ROOT / pointer, {'run_directory': str(run_dir.relative_to(ROOT)),
                                             'completed_at': manifest['completed_at'],
                                             'experiments': [e['name'] for e in manifest['experiments']]})

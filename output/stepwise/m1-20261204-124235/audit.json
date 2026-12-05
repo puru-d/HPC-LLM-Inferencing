@@ -6,6 +6,9 @@
   "effective_slot_context_checked": true,
   "gpu_offload_confirmed": true,
   "hypothesis_timestamps_checked": true,
+  "dataset_hashes_verified": true,
+  "raw_metrics_recomputed": true,
+  "quality_scores_recomputed": true,
   "errors": [],
   "performance_sources": [
     "experiments/runs/m1-20261204-124235/01_quantization/A0_fp16/results/A0_fp16_long_unique_c1_r1.json",

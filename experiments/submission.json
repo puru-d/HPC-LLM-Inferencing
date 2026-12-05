@@ -1,6 +1,35 @@
 {
   "report": "output/pdf/HPC_LLM_Inference_Report.pdf",
-  "evidence": "output/stepwise/m1-20261204-234907/phase_evidence.json",
-  "main_run": "experiments/runs/m1-20261204-124235",
-  "slot_run": "experiments/runs/m1-20261204-234907"
+  "report_sha256": "7e918c848444ab5e1e4b0f43684e526463488d0d0127b2961f0c8cafcb779efa",
+  "audit": "output/analysis/audit.json",
+  "cross_platform": "output/analysis/cross_platform.csv",
+  "phase_requests": "output/analysis/phase_requests.csv",
+  "runs": [
+    {
+      "platform": "Mac",
+      "study": "main",
+      "directory": "experiments/runs/m1-20261204-124235",
+      "run_manifest_sha256": "eb23475d0d39e413ed426e9b39ff395cb33597f9bc2ffe1d043d069711de0de5"
+    },
+    {
+      "platform": "Mac",
+      "study": "slots",
+      "directory": "experiments/runs/m1-20261204-234907",
+      "run_manifest_sha256": "c779a5edb8cc32d412898d2211bab93ba065b931b9e786829ef8254d0b97d898"
+    },
+    {
+      "platform": "Windows",
+      "study": "main",
+      "directory": "experiments/runs/win-20261204-164216",
+      "run_manifest_sha256": "006e692251121d0056846dd82952255c010751a60d43a1f27dc0142c64283198"
+    },
+    {
+      "platform": "Windows",
+      "study": "slots",
+      "directory": "experiments/runs/win-slots-20261205-004732",
+      "run_manifest_sha256": "6ba58b82b2c33da1526dc41e57cee04e5b95fc9b90c9b6e59f974469f832477a"
+    }
+  ],
+  "builder_sha256": "4651c0afd9d4c8ffe10249763615ca0dbf62080766291649dc83a1210ad9a373",
+  "text_hash_normalization": "CRLF converted to LF; report SHA-256 uses the original PDF bytes"
 }

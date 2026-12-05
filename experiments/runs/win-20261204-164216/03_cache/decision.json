@@ -1,0 +1,23 @@
+{
+  "selected_stage": "C1_reuse_on",
+  "selected_config": {
+    "precision": "q4_k_m",
+    "slots": 4,
+    "cache_prompt": true
+  },
+  "reason": "Prefer reuse for shared-prefix traffic only if its TTFT decreases without a sanity-suite regression; report the unrelated-input control separately.",
+  "scores": [
+    {
+      "stage_id": "C0_reuse_off",
+      "shared_ttft_ms": 5885.16560002851,
+      "quality_correct": 40
+    },
+    {
+      "stage_id": "C1_reuse_on",
+      "shared_ttft_ms": 1093.103100002433,
+      "quality_correct": 40
+    }
+  ],
+  "written_at": "2026-12-04T17:43:12.461125+05:30",
+  "next_step": "Conclude the three-experiment study. No further techniques are required to force an improvement."
+}

@@ -2,8 +2,6 @@
 """Read one completed stepwise run and explain each configuration transition."""
 import argparse
 import csv
-import datetime
-import html
 import json
 import os
 from pathlib import Path
@@ -14,11 +12,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-from reportlab.lib import colors
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle, Image, Spacer, PageBreak
 
-from stepwise import audit_cell, require_one_change, EXPERIMENTS
+from stepwise import require_one_change, EXPERIMENTS
 
 METRICS = ['output_tps', 'ttft_median_ms', 'tpot_median_ms', 'latency_median_ms']
 NAMES = {'short_unique': 'Short unrelated', 'long_unique': 'Long unrelated', 'long_shared': 'Long shared'}
@@ -52,51 +47,8 @@ def transitions(experiment):
 
 
 def audit(run_dir, run):
-    main_requests = recheck_requests = profile_requests = 0
-    sources = []
-    for exp in run['experiments']:
-        for stage in exp['stages'] + [exp['reference_recheck']]:
-            directory = ROOT / stage['directory']
-            declaration = stage['hypothesis']
-            if stage in exp['stages'] and not stage['profile']:
-                raise ValueError('Stage lacks profiling evidence: ' + stage['stage_id'])
-            files = sorted((directory / 'results').glob('*.json'))
-            expected = len(EXPERIMENTS[exp['name']]['workloads']) * declaration['repeats']
-            if len(files) != expected:
-                raise ValueError('Missing result cells: ' + str(directory))
-            for path in files:
-                cell = json.loads(path.read_text())
-                audit_cell(cell)
-                if cell['cache_prompt'] != stage['config']['cache_prompt']:
-                    raise ValueError('Cache setting changed within stage')
-                if cell['concurrency'] != EXPERIMENTS[exp['name']]['clients']:
-                    raise ValueError('Client load changed within experiment')
-                slots = cell['slots_before']
-                if len(slots) != stage['config']['slots'] or any(
-                        s['n_ctx'] != run['protocol']['fixed']['context_tokens'] // len(slots)
-                        for s in slots):
-                    raise ValueError('Effective slot/context configuration differs from declaration')
-                if cell['n_requests'] != run['protocol']['requests'] or cell['n_predict'] != run['protocol']['output_tokens']:
-                    raise ValueError('Request/output controls changed')
-                if datetime.datetime.fromisoformat(declaration['written_at']) > datetime.datetime.fromisoformat(cell['measurement_call_started_at']):
-                    raise ValueError('Hypothesis was written after measurement began')
-                if declaration['kind'] == 'baseline_recheck':
-                    recheck_requests += len(cell['requests'])
-                else:
-                    main_requests += len(cell['requests'])
-                sources.append(str(path.relative_to(ROOT)))
-            if stage in exp['stages']:
-                if 'offloaded 29/29 layers to GPU' not in (directory / 'logs/server.log').read_text():
-                    raise ValueError('All-layer GPU offload was not confirmed')
-                profile_path = directory / stage['profile']['performance_source']
-                profile_cell = json.loads(profile_path.read_text())
-                audit_cell(profile_cell)
-                profile_requests += len(profile_cell['requests'])
-    return {'primary_requests': main_requests, 'reference_recheck_requests': recheck_requests,
-            'profile_requests_excluded': profile_requests,
-            'primary_and_recheck_output_tokens': (main_requests + recheck_requests) * run['protocol']['output_tokens'],
-            'effective_slot_context_checked': True, 'gpu_offload_confirmed': True,
-            'hypothesis_timestamps_checked': True, 'errors': [], 'performance_sources': sources}
+    from evidence import audit_run_data
+    return audit_run_data(run_dir, run, ROOT)
 
 
 def figures(experiment, directory):
@@ -159,148 +111,8 @@ def journal(experiments, destination, run):
         lines += ['', '**Decision:** carry forward `' + exp['decision']['selected_stage'] + '`.', '',
                   exp['decision']['reason'], '', '**Next:** ' + exp['decision']['next_step'], '']
     lines += ['## Interpretation limits', '',
-              'Profiles are separate CPU stack samples and do not measure GPU bandwidth. Queue gauges are sampled and can miss brief peaks. RSS is not unique physical GPU memory. Paging counters are system-wide logical page counts. Stages are ordered; baseline rechecks expose some drift but do not eliminate ordering or background-load confounding. Three repetitions and the small quality suite do not establish production SLOs or broad quality equivalence.', '']
+              'Profiles are separate diagnostics: Mac CPU stack samples or Windows per-thread CPU time. Neither measures GPU bandwidth. Queue gauges are sampled and can miss brief peaks. RSS is not unique physical GPU memory. Paging counters are system-wide logical page counts. Stages are ordered; baseline rechecks expose some drift but do not eliminate ordering or background-load confounding. Three repetitions and the small quality suite do not establish production SLOs or broad quality equivalence.', '']
     destination.write_text('\n'.join(lines))
-
-
-def pdf(experiments, directory, run, checked, destination):
-    styles = getSampleStyleSheet()
-    styles['Normal'].fontSize = 9.5
-    styles['Normal'].leading = 13
-    styles['Normal'].spaceAfter = 7
-    styles['Heading1'].fontSize = 18
-    styles['Heading1'].leading = 22
-    styles['Heading1'].textColor = colors.HexColor('#183747')
-    styles.add(ParagraphStyle(name='SmallCell', fontSize=8, leading=10.5))
-    story = []
-    def p(text, style='Normal'):
-        story.append(Paragraph(text, styles[style]))
-    def title(text):
-        p(text, 'Heading1')
-    def table(rows, widths):
-        cells = [[Paragraph(html.escape(str(v)), styles['SmallCell']) for v in row] for row in rows]
-        t = Table(cells, colWidths=widths, repeatRows=1, hAlign='LEFT')
-        t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#edf2f5')),
-                              ('LINEBELOW', (0, 0), (-1, -1), .3, colors.HexColor('#c7d1d8')),
-                              ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-                              ('TOPPADDING', (0, 0), (-1, -1), 6),
-                              ('BOTTOMPADDING', (0, 0), (-1, -1), 6)]))
-        story.extend([t, Spacer(1, 10)])
-    def image(path):
-        img = Image(str(path))
-        aspect = img.imageHeight / img.imageWidth
-        img.drawWidth, img.drawHeight, img.hAlign = 510, 510 * aspect, 'LEFT'
-        story.extend([img, Spacer(1, 10)])
-    def signed(value):
-        return '%+.1f%%' % value
-    title('LLM Serving Through Measured Changes')
-    p('HPC Capstone Project 2 | Apple M1 MacBook Air | 8 GB unified memory', 'Heading2')
-    p('Run: ' + run['run_id'] + '<br/>Scope: ' + run['requested_experiments'] + '<br/>Started: ' + run['started_at'] + '<br/>Completed: ' + run['completed_at'])
-    if run.get('followup_run_id'):
-        p('The serving-slot follow-up and phase analysis are included on pages 7-9. Follow-up run: ' + run['followup_run_id'] + '.')
-    p('<b>Method:</b> establish a baseline, inspect a profile, state a hypothesis, change one setting, re-measure, record gains and degradations, then decide what to retain.')
-    table([['Experiment', 'Fixed workload boundary', 'Only changed factor']] +
-          [[EXPERIMENTS[e['name']]['title'], '%d clients; %s' % (EXPERIMENTS[e['name']]['clients'], ', '.join(NAMES[w] for w in EXPERIMENTS[e['name']]['workloads'])), EXPERIMENTS[e['name']]['change']]
-           for e in experiments], [100, 300, 110])
-    p('A workload change establishes a new baseline. No speedup is calculated across experiment boundaries. Candidates are declared in advance; regressions remain in the record. The requested sequence stops after its declared questions, rather than adding techniques until a favourable result appears.')
-    title('Measurement controls')
-    p('The same Qwen2.5-1.5B-Instruct model family, tokenizer and pinned llama.cpp b12893 engine are used. All timed performance requests generate exactly 64 tokens; input lengths are 128 or 1024 tokens. Each stage has three warm repetitions of 12 requests per workload. Error bars show sample SD across repetitions, not confidence intervals.')
-    slot_path = 'one, two and four' if run['protocol'].get('slot_sweep') else 'one versus four'
-    p('All stages use GPU inference, four CPU threads, an 8192-position total context budget, FP16 KV, Flash Attention on, 512 logical batch tokens and 128 microbatch tokens. Concurrent-serving tests compare ' + slot_path + ' slots under the same four-client load. Prefix tests prime the same 960-token prefix into every slot for both configurations and exclude priming from timing.')
-    p('Every main stage has a separate 5-second CPU stack profile and a 40-task natural-language quality sanity check. The benchmark samples server queue gauges and OS memory counters once per polling cycle. Heavy stack sampling and quality requests are outside timed benchmark summaries.')
-    p('<b>Audit:</b> %d primary requests and %d reference-recheck requests passed token and cache-control checks. %d profiling requests are excluded from headline results. Cloud spending is zero.' %
-      (checked['primary_requests'], checked['reference_recheck_requests'], checked['profile_requests_excluded']))
-    p('Complete hypotheses, raw request streams, profiles and signed metric changes are linked by stage in the experiment journals. The main study and serving-slot follow-up retain separate baselines; measurements are not pooled across runs.')
-
-    for exp in experiments:
-        story.append(PageBreak())
-        name = exp['name']
-        title(EXPERIMENTS[name]['title'])
-        p(EXPERIMENTS[name]['boundary'])
-        configuration_labels = []
-        for stage in exp['stages']:
-            c = stage['config']
-            configuration_labels.append('%s [%s / %d slots / reuse %s / quality %d/40]' %
-              (stage['stage_id'], c['precision'], c['slots'], 'on' if c['cache_prompt'] else 'off', stage['quality_correct']))
-        p('Configuration path: ' + ' to '.join(configuration_labels))
-        for stage in exp['stages'][1:]:
-            brief = stage['hypothesis']['hypothesis'].split('. ', 1)[0]
-            p('<b>%s hypothesis:</b> %s. Full observations and hypotheses are in the journal.' % (stage['stage_id'], html.escape(brief.rstrip('.'))))
-        image(directory / 'figures' / (name + '.png'))
-        rows = [['Adjacent transition / workload', 'Output tok/s before to after', 'TTFT ms before to after', 'TPOT ms before to after']]
-        for r in transitions(exp):
-            values = []
-            for metric in METRICS[:3]:
-                values.append('%.2f to %.2f (%s)' % (r[metric + '_before'], r[metric + '_after'], signed(r[metric + '_change_pct'])))
-            rows.append([r['from_stage'] + ' to ' + r['to_stage'] + ' / ' + NAMES[r['workload']]] + values)
-        table(rows, [180, 110, 110, 110])
-        p('Percentages are AFTER / BEFORE - 1: throughput increases are favourable; latency increases are degradations. Small changes can reflect run variation.', 'SmallCell')
-        p('<b>Decision:</b> retain ' + exp['decision']['selected_stage'] + '. The declared selection policy and all candidate results remain in the journal.')
-        if name == 'cache':
-            hit = exp['stages'][-1]['workloads']
-            p('With reuse enabled, the engine reported %.1f reused tokens for unrelated inputs and %.1f for shared inputs. This verifies reuse rather than treating retained KV as a hit counter. Priming is warm in both stages; these are not cold-cache results.' %
-              (hit['long_unique']['mean_reused_prompt_tokens'], hit['long_shared']['mean_reused_prompt_tokens']))
-        p('<b>Next boundary:</b> ' + exp['decision']['next_step'])
-
-    story.append(PageBreak())
-    title('Profiling evidence behind the hypotheses')
-    p('The table uses the representative long-input workload. Engine prompt/generation timings are per-request elapsed intervals: concurrent intervals can overlap and must not be summed as GPU time. Queue maxima are sampled; swap-in volume is a system-wide logical page-count delta, not physical disk bytes or process-specific I/O.')
-    rows = [['Stage', 'Prompt ms', 'Generation ms', 'Sampled queue max', 'Swap-in MiB/run', 'Metal wait / main samples']]
-    for exp in experiments:
-        for stage in exp['stages']:
-            w = 'long_shared' if exp['name'] == 'cache' else 'long_unique'
-            s, prof = stage['workloads'][w], stage['profile']
-            rows.append([stage['stage_id'], '%.1f' % s['engine_prompt_mean_ms'], '%.1f' % s['engine_decode_mean_ms'],
-                         s['requests_deferred_max'], '%.1f' % s['swapins_mib'] if s['swapins_mib'] is not None else 'unavailable',
-                         '%s / %s' % (prof['metal_wait_samples'], prof['main_thread_samples'])])
-    table(rows, [95, 70, 85, 80, 80, 100])
-    p('CPU waits on Metal command completion locate time waiting for backend work. They do not prove whether the GPU is limited by bandwidth or arithmetic. No GPU hardware-counter or roofline measurement is claimed. Memory pressure and weight footprint motivate quantisation as a hypothesis; the matched re-measurement tests its end-to-end effect.')
-    p('TTFT includes queueing and prompt processing; TPOT describes streaming pace. In the shared-prefix test TPOT also fell, while all 64 generation steps remained. Reduced prefill interference under four-client load is a plausible explanation, not proof of a faster decode kernel.')
-    p('Weight-file sizes are exact dependency properties: FP16 %.3f GiB, Q8 %.3f GiB and Q4 %.3f GiB. Sampled process RSS is recorded separately and must not be interpreted as total physical GPU memory.' %
-      tuple(run['model_manifest']['qwen2.5-1.5b-instruct-' + q + '.gguf']['size'] / 2**30 for q in ['fp16', 'q8_0', 'q4_k_m']))
-    p('The journal links each hypothesis to the previous numerical observations and profile. The audit checks that the hypothesis precedes the next measurement, and verifies effective slot capacity and GPU offload. Error bars describe within-stage variation; they do not capture all between-stage drift.')
-    title('Decision policy')
-    p('Precision and slot selection use the equal-weight geometric mean of throughput ratios across the two workloads, subject to no loss on the small quality suite. This objective is recorded before measurement. It selects a working configuration by point estimates; it does not imply statistical significance, an SLO, or broad answer-quality equivalence.')
-    p('Prefix reuse is retained for shared-prefix traffic if its mean median TTFT improves without a sanity-suite regression. Unrelated-input results are a control and are not hidden if they show no benefit or a slowdown. No additional techniques are required to make the project look successful.')
-
-    story.append(PageBreak())
-    title('Reference rechecks and interpretation')
-    p('Each original reference is measured once again after that experiment. These checks are kept separate from the original three-repetition baseline. They reveal some time-dependent drift; they do not eliminate ordering, background-load or thermal confounding.')
-    rows = [['Reference / workload', 'Initial tok/s', 'Recheck tok/s', 'Change', 'Initial TTFT ms', 'Recheck TTFT ms']]
-    for exp in experiments:
-        base, check = exp['stages'][0], exp['reference_recheck']
-        for w, before in base['workloads'].items():
-            after = check['workloads'][w]
-            rows.append([EXPERIMENTS[exp['name']]['title'] + ' / ' + NAMES[w], '%.2f' % before['output_tps'],
-                         '%.2f' % after['output_tps'], signed(change(before['output_tps'], after['output_tps'])),
-                         '%.1f' % before['ttft_median_ms'], '%.1f' % after['ttft_median_ms']])
-    table(rows, [160, 65, 65, 55, 80, 85])
-    p('Interpret changes together with their SD, queue gauges and memory counters. A baseline recheck that moves substantially is a reason to qualify the effect size, not to discard a slower run. The three repetitions are warm runs in the same loaded server; model startup, preconditioning, quality checks and sampling are excluded from benchmark timers.')
-    title('What this study establishes')
-    for exp in experiments:
-        base = exp['stages'][0]
-        chosen = next(s for s in exp['stages'] if s['stage_id'] == exp['decision']['selected_stage'])
-        pieces = []
-        for w in EXPERIMENTS[exp['name']]['workloads']:
-            before, after = base['workloads'][w], chosen['workloads'][w]
-            pieces.append('%s: throughput %+.1f%%; TTFT %+.1f%%' %
-                          (NAMES[w].lower(), change(before['output_tps'], after['output_tps']),
-                           change(before['ttft_median_ms'], after['ttft_median_ms'])))
-        p('<b>%s:</b> retained %s. %s. The stage tables also retain the TPOT tradeoffs.' %
-          (EXPERIMENTS[exp['name']]['title'], chosen['stage_id'], '; '.join(pieces)))
-    p('The model is small and the workloads are synthetic token arrays with controlled lengths. The 40-task quality suite is easy and limited. There are too few requests for strong tail-latency or production-capacity claims. No open-loop arrival-rate, multi-GPU, distributed-serving or Windows measurement is included.')
-    p('The Windows laptop should repeat the same workload and stage comparisons against its own baseline after its hardware/backend setup is known. M1 and Windows absolute numbers must not be combined into one speedup claim.')
-    title('Code and source evidence')
-    p('Read scripts/stepwise.py in this order: experiment(), run_stage(), condition_slots(), then study.run_cell() and study.stream_request(). scripts/stepwise_report.py produces the journals, comparison CSVs and plots. scripts/build_report.py assembles this report from the saved measurements. Report generation does not run inference.')
-    p('Primary technical reference: llama.cpp server documentation at pinned engine commit 103b19e9ffff215509c9066a128dfea86cf68069. Model source: Qwen/Qwen2.5-1.5B-Instruct-GGUF at revision 91cad51170dc346986eccefdc2dd33a9da36ead9. Course requirements motivate the baseline/profile/hypothesis/change/re-measure structure.')
-    def footer(canvas, doc):
-        canvas.setFont('Helvetica', 8)
-        canvas.setFillColor(colors.HexColor('#647780'))
-        canvas.drawString(42, 24, 'HPC Capstone | Stepwise M1 experiments | ' + run['run_id'])
-        canvas.drawRightString(568, 24, str(doc.page))
-    SimpleDocTemplate(str(destination), pagesize=(612, 792),
-                      leftMargin=42, rightMargin=42, topMargin=38, bottomMargin=42,
-                      title='LLM Serving Through Measured Changes').build(story, onFirstPage=footer, onLaterPages=footer)
 
 
 def write_analysis(run_dir, run):

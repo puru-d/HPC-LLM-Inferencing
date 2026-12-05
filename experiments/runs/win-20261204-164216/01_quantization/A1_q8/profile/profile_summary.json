@@ -1,0 +1,95 @@
+{
+  "tool": "Windows per-thread CPU time via psutil",
+  "sample_seconds": 5.311590800061822,
+  "diagnostic_wall_seconds": 45.778962600044906,
+  "workload": "long_unique",
+  "cpu_ms": 18750.0,
+  "threads": [
+    {
+      "thread_id": 730212,
+      "cpu_ms": 5093.75
+    },
+    {
+      "thread_id": 719512,
+      "cpu_ms": 4984.375
+    },
+    {
+      "thread_id": 727480,
+      "cpu_ms": 4968.75
+    },
+    {
+      "thread_id": 730984,
+      "cpu_ms": 3671.875
+    },
+    {
+      "thread_id": 730720,
+      "cpu_ms": 15.625
+    },
+    {
+      "thread_id": 725076,
+      "cpu_ms": 15.625
+    },
+    {
+      "thread_id": 721624,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 722736,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 704892,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 730488,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 722088,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 725996,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 726832,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 727560,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 726720,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 726728,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 710652,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 730312,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 710984,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 729680,
+      "cpu_ms": 0.0
+    },
+    {
+      "thread_id": 737780,
+      "cpu_ms": 0.0
+    }
+  ],
+  "performance_source": "profile/A1_q8_profile_c1_r0.json",
+  "interpretation": "CPU time accrued over about five seconds, including any idle time after the diagnostic requests finished. CPU time does not identify call stacks, wait causes or GPU occupancy."
+}
