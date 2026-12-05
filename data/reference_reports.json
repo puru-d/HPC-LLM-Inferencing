@@ -1,0 +1,23 @@
+[
+  {
+    "label": "Mac report",
+    "path": "output/pdf/Mac_M1_Report.pdf",
+    "source_commit": "fb8d62c480ddb9ad8ebb8405dc0ccd6a66f82dbe",
+    "source_path": "output/pdf/HPC_LLM_Inference_Report.pdf",
+    "sha256": "0e781e542c560b6f6d61e71e6899805771ac885c98a235c337a5fbfc2e461e76"
+  },
+  {
+    "label": "Windows report",
+    "path": "output/pdf/Windows_Intel_Report.pdf",
+    "source_commit": "8bed311b4b1843d0448f6b27da953e280f183904",
+    "source_path": "output/pdf/Windows_Intel_Report.pdf",
+    "sha256": "eeabf02022cb27d437d79e8ddb783c328bb67c508f52151f83f7d7c5115b5a45"
+  },
+  {
+    "label": "Windows–Mac comparison",
+    "path": "output/pdf/Windows_Mac_Comparison_Report.pdf",
+    "source_commit": "8bed311b4b1843d0448f6b27da953e280f183904",
+    "source_path": "output/pdf/HPC_LLM_Windows_Mac_Comparison.pdf",
+    "sha256": "17e2b025e1e042d61f520bfc686ada9dc0758eb0c952ad601a5173d9703abcbe"
+  }
+]

@@ -18,7 +18,11 @@ HPC Capstone Project 2. A controlled study of quantisation, concurrent serving a
 - [Cross-platform measurements](output/analysis/cross_platform.csv), [reference rechecks](output/analysis/reference_checks.csv), [phase means](output/analysis/phases.csv) and [144 per-request phase sources](output/analysis/phase_requests.csv).
 - [Combined PNG/SVG figures](output/figures) for presentation use.
 
-For code submission, use this repository's `main` branch or GitHub **Code -> Download ZIP**. A generated ZIP is not stored inside the repository. Weights, engine binaries, local archives and course materials are excluded. The presentation will be added in a separate commit.
+**Presentation:** [PowerPoint deck](output/presentation/HPC_LLM_Capstone_Presentation.pptx) and [speaker notes](output/presentation/SPEAKER_NOTES.md), with Puru Dewan and GV Nikhil. Twelve main slides target about seven minutes, followed by five backup slides. The original charts support the rehearsed speech.
+
+**Reference reports:** [Mac](output/pdf/Mac_M1_Report.pdf), [Windows](output/pdf/Windows_Intel_Report.pdf), and [Windows–Mac comparison](output/pdf/Windows_Mac_Comparison_Report.pdf). These three PDFs are restored unchanged. The [report index](output/pdf/README.md) explains which report to use.
+
+For code submission, use this repository's `main` branch or GitHub **Code -> Download ZIP**. A generated ZIP is not stored inside the repository. Weights, engine binaries, local archives and course materials are excluded. Presentation structure and rebuild information are in [the rehearsal guide](output/presentation/README.md).
 
 ## Experiments and saved evidence
 

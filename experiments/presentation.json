@@ -1,0 +1,92 @@
+{
+  "authors": [
+    "Puru Dewan",
+    "GV Nikhil"
+  ],
+  "primary_slides": 12,
+  "backup_slides": 5,
+  "target_speech_seconds": 415,
+  "artifacts": [
+    {
+      "path": "output/presentation/HPC_LLM_Capstone_Presentation.pptx",
+      "sha256": "80e7bf4146dc38559f9da811013d1a48a4db97695c084863c714b9f07d4e82bb"
+    },
+    {
+      "path": "output/presentation/deck_content.json",
+      "sha256": "38d0b3baedd1cde7b535f40a8f39a5e51b802d0d71c9896decbdcbc4d1af6632"
+    },
+    {
+      "path": "output/presentation/SPEAKER_NOTES.md",
+      "sha256": "17af1ef3e27fdb2da01bcdff4a8a6f919cc779f86e7598786bda0a1b516e837a"
+    }
+  ],
+  "reference_reports": [
+    {
+      "label": "Mac report",
+      "path": "output/pdf/Mac_M1_Report.pdf",
+      "source_commit": "fb8d62c480ddb9ad8ebb8405dc0ccd6a66f82dbe",
+      "source_path": "output/pdf/HPC_LLM_Inference_Report.pdf",
+      "sha256": "0e781e542c560b6f6d61e71e6899805771ac885c98a235c337a5fbfc2e461e76"
+    },
+    {
+      "label": "Windows report",
+      "path": "output/pdf/Windows_Intel_Report.pdf",
+      "source_commit": "8bed311b4b1843d0448f6b27da953e280f183904",
+      "source_path": "output/pdf/Windows_Intel_Report.pdf",
+      "sha256": "eeabf02022cb27d437d79e8ddb783c328bb67c508f52151f83f7d7c5115b5a45"
+    },
+    {
+      "label": "Windows\u2013Mac comparison",
+      "path": "output/pdf/Windows_Mac_Comparison_Report.pdf",
+      "source_commit": "8bed311b4b1843d0448f6b27da953e280f183904",
+      "source_path": "output/pdf/HPC_LLM_Windows_Mac_Comparison.pdf",
+      "sha256": "17e2b025e1e042d61f520bfc686ada9dc0758eb0c952ad601a5173d9703abcbe"
+    }
+  ],
+  "source_figures": [
+    {
+      "path": "output/presentation/source_figures/mac_quantization.png",
+      "sha256": "12c9567988eb404ac7d0981e48bdf1c166cab68756f8a418a47c5c0a699b880e"
+    },
+    {
+      "path": "output/presentation/source_figures/mac_batching.png",
+      "sha256": "bae2172c243f6f94d4e4e3850f6988e47baf30f3cb2355b980def4fdca66289d"
+    },
+    {
+      "path": "output/presentation/source_figures/mac_cache.png",
+      "sha256": "2e07f6609c21e7b4a6b272993f8790d7de82a36740b2a4049125c26a0dd304f0"
+    },
+    {
+      "path": "output/presentation/source_figures/windows_quantization.png",
+      "sha256": "85c73be0040654c7e134a8e485a8addd53956e3852869b0acc1639706418e5bd"
+    },
+    {
+      "path": "output/presentation/source_figures/windows_batching.png",
+      "sha256": "d3cb59abe85716264142055dd49414d973f93a1fd8d2f58f3b2d3c1052e4673b"
+    },
+    {
+      "path": "output/presentation/source_figures/windows_cache.png",
+      "sha256": "86ba975df7185569cdd5f120652a9e9f92f21f6c5c009c4fe13deaf45b0835d1"
+    },
+    {
+      "path": "output/presentation/source_figures/mac_prefill_decode.png",
+      "sha256": "78ec35b7b3ec3b875bba33563db2a3ab558626e0c95ab85590ab5ab8748eb5f4"
+    },
+    {
+      "path": "output/presentation/source_figures/mac_slots.png",
+      "sha256": "236c26f7831e5efdb6a4bed6f7dd83db0915938d993974e5f0830d3b82ba27f3"
+    },
+    {
+      "path": "output/presentation/source_figures/mac_amdahl.png",
+      "sha256": "244cd4741186ecc23e3b1dc4a393bfeeed3704179fa29ddc0759d6803d23015a"
+    },
+    {
+      "path": "output/presentation/source_figures/windows_prefill_decode.png",
+      "sha256": "28cad253d1af2d6e39e66fff70070111bdef46798e36f3a51dc9ea3f2cfe5702"
+    },
+    {
+      "path": "output/presentation/source_figures/windows_slots.png",
+      "sha256": "3ad139dd72dc9b8f734a9440f9875298a9d65217984477f4b40606b4a7264352"
+    }
+  ]
+}
